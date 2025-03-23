@@ -163,39 +163,51 @@ export const serviceItems = [
 export const industryItems = [
   {
     icon: 'truck',
-    title: 'Logistics & Transportation',
-    description: 'Optimize routes, monitor driver behavior, and ensure timely deliveries with our comprehensive logistics solutions.',
-    image: 'https://images.pexels.com/photos/2449454/pexels-photo-2449454.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
+    title: 'Logistics',
+    description: 'Optimize your fleet operations with real-time tracking and advanced analytics.',
+    image: 'https://images.unsplash.com/photo-1609520505218-7421fc67e75d?q=80&w=1974&auto=format&fit=crop'
+  },
+  {
+    icon: 'school',
+    title: 'Education',
+    description: 'Ensure student safety with advanced school bus tracking and monitoring.',
+    image: 'https://images.unsplash.com/photo-1583416750470-965b2707b355?q=80&w=1974&auto=format&fit=crop'
+  },
+  {
+    icon: 'hospital',
+    title: 'Healthcare',
+    description: 'Streamline medical transportation and equipment tracking for better patient care.',
+    image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop'
+  },
+  {
+    icon: 'shield',
+    title: 'Security',
+    description: 'Enhance security operations with advanced vehicle and personnel tracking.',
+    image: 'https://images.unsplash.com/photo-1639322537231-2f206e06af84?q=80&w=1964&auto=format&fit=crop'
+  },
+  {
+    icon: 'plane',
+    title: 'Aviation',
+    description: 'Optimize ground support equipment and airport vehicle management.',
+    image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop'
+  },
+  {
+    icon: 'factory',
+    title: 'Manufacturing',
+    description: 'Enhance production efficiency with comprehensive asset tracking.',
+    image: 'https://images.unsplash.com/photo-1621905252472-943afaa20e20?q=80&w=2069&auto=format&fit=crop'
   },
   {
     icon: 'building',
-    title: 'Corporate Fleets',
-    description: 'Manage company vehicles efficiently with detailed usage reports, maintenance tracking, and expense management.',
-    image: 'https://images.pexels.com/photos/327540/pexels-photo-327540.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
+    title: 'Construction',
+    description: 'Track and manage construction equipment and vehicles efficiently.',
+    image: 'https://images.unsplash.com/photo-1503594384566-461fe159fb5f?q=80&w=1974&auto=format&fit=crop'
   },
   {
-    icon: 'taxi',
-    title: 'Ride-Sharing & Taxis',
-    description: 'Enhance passenger safety, optimize driver assignments, and improve service quality with our advanced telematics.',
-    image: 'https://images.pexels.com/photos/2928854/pexels-photo-2928854.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
-  },
-  {
-    icon: 'bus',
-    title: 'Public Transportation',
-    description: 'Improve schedule adherence, passenger information systems, and fleet efficiency for public transport operations.',
-    image: 'https://images.pexels.com/photos/2148958/pexels-photo-2148958.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
-  },
-  {
-    icon: 'tractor',
-    title: 'Agriculture & Construction',
-    description: 'Track heavy equipment, monitor usage patterns, and prevent theft with specialized industry solutions.',
-    image: 'https://images.pexels.com/photos/5186437/pexels-photo-5186437.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
-  },
-  {
-    icon: 'ambulance',
-    title: 'Emergency Services',
-    description: 'Enhance response times, optimize resource allocation, and ensure reliable operations for critical service fleets.',
-    image: 'https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
+    icon: 'hammer',
+    title: 'Mining',
+    description: 'Optimize mining operations with advanced vehicle and equipment tracking.',
+    image: 'https://images.unsplash.com/photo-1619641805634-b867f947e31d?q=80&w=1964&auto=format&fit=crop'
   },
 ];
 
