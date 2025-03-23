@@ -50,12 +50,24 @@ export function ZohoForm({ open, onOpenChange }: ZohoFormProps) {
     setIsSubmitting(true);
     
     try {
-      // Here we would normally connect to Zoho CRM API
-      // For demonstration purposes, we'll simulate a successful submission
-      console.log("Form data to be submitted to Zoho CRM:", data);
+      console.log("Submitting form data to Zoho CRM:", data);
       
-      // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      // Send form data to our backend API endpoint
+      const response = await fetch('/api/zoho/lead', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to submit form');
+      }
+      
+      const result = await response.json();
+      console.log("Form submission result:", result);
       
       setIsSuccess(true);
       
