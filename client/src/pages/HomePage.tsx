@@ -1,0 +1,28 @@
+import HeroSlider from "@/components/home/HeroSlider";
+import PartnerSection from "@/components/home/PartnerSection";
+import ServicesSection from "@/components/home/ServicesSection";
+import IndustriesSection from "@/components/home/IndustriesSection";
+import SolutionsSection from "@/components/home/SolutionsSection";
+import TestimonialsSection from "@/components/home/TestimonialsSection";
+import AboutSection from "@/components/home/AboutSection";
+import ContactSection from "@/components/home/ContactSection";
+import CtaSection from "@/components/home/CtaSection";
+
+const HomePage = () => {
+
+  return (
+    <main className="overflow-hidden">
+      <HeroSlider />
+      <PartnerSection />
+      <ServicesSection />
+      <IndustriesSection />
+      <SolutionsSection />
+      <TestimonialsSection />
+      <AboutSection />
+      <ContactSection />
+      <CtaSection />
+    </main>
+  );
+};
+
+export default HomePage;
