@@ -311,77 +311,7 @@ export const globalOffices = [
   },
 ];
 
-export const caseStudies = [
-  {
-    id: 'transafrica-logistics',
-    title: 'TransAfrica Logistics Achieves 35% Cost Reduction',
-    brief: 'How a major African logistics company transformed operations across challenging terrains.',
-    image: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=2070&auto=format&fit=crop',
-    client: 'TransAfrica Logistics',
-    industry: 'Logistics & Transportation',
-    location: 'Pan-African Operations',
-    challenge: 'TransAfrica Logistics faced significant challenges managing their fleet across diverse African terrains. With operations spanning 12 countries, they struggled with vehicle theft, inefficient routes in remote areas, and high fuel costs due to harsh conditions.',
-    solution: 'onSAT implemented a comprehensive fleet management solution featuring satellite-based tracking that works in areas without cellular coverage, AI-powered route optimization for difficult terrain, and advanced security features including remote immobilization.',
-    results: [
-      '35% reduction in operational costs',
-      '28% improvement in fuel efficiency',
-      '4 stolen vehicles recovered within the first month',
-      '41% decrease in maintenance expenses through predictive maintenance',
-      'Real-time visibility across entire fleet regardless of location'
-    ],
-    testimonial: {
-      quote: 'The onSAT solution has revolutionized our operations. We now have complete visibility of our fleet across all African territories, even in the most remote areas where we previously had zero connectivity.',
-      author: 'Emmanuel Okafor',
-      position: 'Director of Operations, TransAfrica Logistics'
-    }
-  },
-  {
-    id: 'cameroon-mining',
-    title: 'Cameroon Mining Corp Enhances Safety & Efficiency',
-    brief: 'How AI-powered vehicle monitoring transformed safety protocols in mining operations.',
-    image: 'https://www.mining.com/wp-content/uploads/2023/09/AdobeStock_310088430-1024x728.jpeg',
-    client: 'Cameroon Mining Corporation',
-    industry: 'Mining',
-    location: 'Cameroon',
-    challenge: 'Cameroon Mining Corporation needed to improve safety standards and operational efficiency across their mining fleet. They faced challenges with monitoring driver behavior in hazardous conditions, tracking assets in remote mining sites, and preventing unauthorized vehicle use.',
-    solution: 'onSAT deployed their specialized mining solution featuring AI-powered driver monitoring systems, rugged tracking devices designed for extreme mining conditions, geofencing capabilities for restricted areas, and maintenance scheduling optimized for heavy equipment.',
-    results: [
-      '63% reduction in safety incidents',
-      '42% improvement in equipment utilization',
-      'Near-complete elimination of unauthorized vehicle use',
-      'Annual maintenance costs reduced by 37%',
-      'Extended equipment lifespan averaging 3 additional years'
-    ],
-    testimonial: {
-      quote: 'The implementation of onSAT\'s technology has transformed our mining operations. The early alerts for potential equipment failures alone have saved us millions in replacement costs and downtime.',
-      author: 'Jean-Paul Ndongo',
-      position: 'Head of Operations, Cameroon Mining Corporation'
-    }
-  },
-  {
-    id: 'government-fleet',
-    title: 'Government Fleet Security Transformation',
-    brief: 'How a government agency secured their sensitive operations with advanced telematics.',
-    image: 'https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?q=80&w=2070&auto=format&fit=crop',
-    client: 'West African Government Agency',
-    industry: 'Government & Security',
-    location: 'West Africa',
-    challenge: 'A government security agency needed to enhance the protection of their vehicle fleet used for sensitive operations. They required military-grade security, offline operations capability, and defense against tampering attempts.',
-    solution: 'onSAT implemented their government-grade security solution featuring tamper-proof hardware with multiple authentication layers, encrypted satellite communications, continuous vehicle health monitoring, and emergency response protocols with immobilization options.',
-    results: [
-      '100% success rate in preventing unauthorized access',
-      'All tampering attempts automatically detected and reported',
-      'Zero communication blackouts during critical operations',
-      'Complete audit trail for all vehicle movements',
-      'Significantly enhanced operational security posture'
-    ],
-    testimonial: {
-      quote: 'The security features provided by onSAT exceed our stringent requirements. The ability to maintain secure communications and total fleet visibility during sensitive operations has been invaluable.',
-      author: 'Security Official',
-      position: 'West African Government Agency'
-    }
-  }
-];
+
 
 export const footerLinks = {
   solutions: [
@@ -396,7 +326,6 @@ export const footerLinks = {
     { name: 'Careers', href: '#' },
     { name: 'Press', href: '#' },
     { name: 'Blog', href: '#' },
-    { name: 'Case Studies', href: '#case-studies' },
     { name: 'Contact', href: '#contact' },
   ],
   legal: [
