@@ -106,7 +106,7 @@ export const navLinks: NavLink[] = [
     ]
   },
   { title: 'About', path: '#about' },
-  { title: 'Contact', path: '#contact' },
+  { title: 'Contact', path: '/contact' },
 ];
 
 export const heroSlides = [

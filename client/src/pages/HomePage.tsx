@@ -6,7 +6,7 @@ import IndustriesSection from "@/components/home/IndustriesSection";
 import SolutionsSection from "@/components/home/SolutionsSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import AboutSection from "@/components/home/AboutSection";
-import ContactSection from "@/components/home/ContactSection";
+import WorldMapSection from "@/components/home/WorldMapSection";
 import CtaSection from "@/components/home/CtaSection";
 
 const HomePage = () => {
@@ -23,7 +23,7 @@ const HomePage = () => {
         <SolutionsSection />
         <TestimonialsSection />
         <AboutSection />
-        <ContactSection />
+        <WorldMapSection />
         <CtaSection />
       </div>
     </main>
