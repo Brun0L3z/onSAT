@@ -8,7 +8,7 @@ const mediaLogos = [
   },
   {
     name: "BBC",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/BBC_News_Collection_logo.png/800px-BBC_News_Collection_logo.png"
+    logo: "https://www.pngmart.com/files/23/Bbc-Logo-PNG-Clipart.png"
   },
   {
     name: "DW",
@@ -16,15 +16,15 @@ const mediaLogos = [
   },
   {
     name: "Africa News",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/c/c5/Logo_Africanews.svg"
+    logo: "https://cmflix.net/uploads/tv_image/africanews-en-wryfd5viphwb.png"
   },
   {
     name: "Business Insider",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Business_Insider_logo.svg/1200px-Business_Insider_logo.svg.png"
+    logo: "https://www.businessinsider.com/public/assets/logos/og-image-logo-social.png"
   },
   {
     name: "CRTV",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/b/b3/Logo_of_Cameroon_radio_television_%28CRTV%29.svg/800px-Logo_of_Cameroon_radio_television_%28CRTV%29.svg.png"
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/LOGO_CRTV.tif/lossy-page1-1200px-LOGO_CRTV.tif.jpg"
   }
 ];
 
