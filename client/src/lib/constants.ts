@@ -1,6 +1,7 @@
 export interface NavMenuItem {
   label: string;
   path: string;
+  icon?: string;
 }
 
 export interface MegaMenuSection {
@@ -22,25 +23,25 @@ export const navLinks: NavLink[] = [
       {
         title: 'Tracking Solutions',
         items: [
-          { label: 'Real-time GPS Tracking', path: '#' },
-          { label: 'Satellite Communication', path: '#' },
-          { label: 'Asset Monitoring', path: '#' },
+          { label: 'Real-time GPS Tracking', path: '#', icon: 'map-pin' },
+          { label: 'Satellite Communication', path: '#', icon: 'satellite' },
+          { label: 'Asset Monitoring', path: '#', icon: 'boxes' },
         ]
       },
       {
         title: 'Management Tools',
         items: [
-          { label: 'Fleet Dashboard', path: '#' },
-          { label: 'Maintenance Scheduler', path: '#' },
-          { label: 'Driver Management', path: '#' },
+          { label: 'Fleet Dashboard', path: '#', icon: 'layout-dashboard' },
+          { label: 'Maintenance Scheduler', path: '#', icon: 'calendar' },
+          { label: 'Driver Management', path: '#', icon: 'user' },
         ]
       },
       {
         title: 'Security Features',
         items: [
-          { label: 'Theft Recovery', path: '#' },
-          { label: 'Remote Immobilization', path: '#' },
-          { label: 'Security Alerts', path: '#' },
+          { label: 'Theft Recovery', path: '#', icon: 'shield-alert' },
+          { label: 'Remote Immobilization', path: '#', icon: 'car' },
+          { label: 'Security Alerts', path: '#', icon: 'bell' },
         ]
       }
     ]
@@ -52,25 +53,25 @@ export const navLinks: NavLink[] = [
       {
         title: 'Transportation',
         items: [
-          { label: 'Logistics & Shipping', path: '#' },
-          { label: 'Public Transit', path: '#' },
-          { label: 'Ride Sharing Services', path: '#' },
+          { label: 'Logistics & Shipping', path: '#', icon: 'truck' },
+          { label: 'Public Transit', path: '#', icon: 'bus' },
+          { label: 'Ride Sharing Services', path: '#', icon: 'car' },
         ]
       },
       {
         title: 'Specialized Sectors',
         items: [
-          { label: 'Construction', path: '#' },
-          { label: 'Agriculture', path: '#' },
-          { label: 'Emergency Services', path: '#' },
+          { label: 'Construction', path: '#', icon: 'hard-hat' },
+          { label: 'Agriculture', path: '#', icon: 'tractor' },
+          { label: 'Emergency Services', path: '#', icon: 'siren' },
         ]
       },
       {
         title: 'Government & Public',
         items: [
-          { label: 'Law Enforcement', path: '#' },
-          { label: 'Military Transport', path: '#' },
-          { label: 'Utility Vehicles', path: '#' },
+          { label: 'Law Enforcement', path: '#', icon: 'badge' },
+          { label: 'Military Transport', path: '#', icon: 'shield' },
+          { label: 'Utility Vehicles', path: '#', icon: 'truck-flatbed' },
         ]
       }
     ]
@@ -82,25 +83,25 @@ export const navLinks: NavLink[] = [
       {
         title: 'Data & Analytics',
         items: [
-          { label: 'AI-Powered Insights', path: '#' },
-          { label: 'Predictive Maintenance', path: '#' },
-          { label: 'Performance Reporting', path: '#' },
+          { label: 'AI-Powered Insights', path: '#', icon: 'brain-circuit' },
+          { label: 'Predictive Maintenance', path: '#', icon: 'wrench' },
+          { label: 'Performance Reporting', path: '#', icon: 'bar-chart' },
         ]
       },
       {
         title: 'Connectivity',
         items: [
-          { label: 'Global Coverage', path: '#' },
-          { label: 'IoT Integration', path: '#' },
-          { label: 'Custom API Solutions', path: '#' },
+          { label: 'Global Coverage', path: '#', icon: 'globe' },
+          { label: 'IoT Integration', path: '#', icon: 'chip' },
+          { label: 'Custom API Solutions', path: '#', icon: 'code' },
         ]
       },
       {
         title: 'Enterprise Solutions',
         items: [
-          { label: 'Large Fleet Management', path: '#' },
-          { label: 'Multi-location Tracking', path: '#' },
-          { label: 'Custom Implementation', path: '#' },
+          { label: 'Large Fleet Management', path: '#', icon: 'layers' },
+          { label: 'Multi-location Tracking', path: '#', icon: 'map' },
+          { label: 'Custom Implementation', path: '#', icon: 'settings' },
         ]
       }
     ]

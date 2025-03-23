@@ -4,12 +4,28 @@ import { navLinks } from "@/lib/constants";
 import { GlassButton } from "@/components/ui/glass-button";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
+import * as LucideIcons from "lucide-react";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<number | null>(null);
   const menuRefs = useRef<Array<HTMLDivElement | null>>([]);
+  
+  // Dynamic icon rendering function
+  const renderIcon = (iconName?: string) => {
+    if (!iconName) return null;
+    
+    // Convert kebab-case to PascalCase for lucide icons
+    const pascalCaseName = iconName
+      .split('-')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join('');
+      
+    const IconComponent = (LucideIcons as any)[pascalCaseName];
+    
+    return IconComponent ? <IconComponent className="h-4 w-4 mr-2 inline-block" /> : null;
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -91,8 +107,9 @@ const Navbar = () => {
                           <li key={itemIndex}>
                             <a
                               href={item.path}
-                              className="text-gray-600 hover:text-primary transition-colors block py-1"
+                              className="text-gray-600 hover:text-primary transition-colors block py-1 flex items-center"
                             >
+                              {renderIcon(item.icon)}
                               {item.label}
                             </a>
                           </li>
@@ -165,9 +182,10 @@ const Navbar = () => {
                             <li key={itemIndex}>
                               <a
                                 href={item.path}
-                                className="text-gray-600 hover:text-primary transition-colors block py-1 text-sm"
+                                className="text-gray-600 hover:text-primary transition-colors block py-1 text-sm flex items-center"
                                 onClick={() => setIsMobileMenuOpen(false)}
                               >
+                                {renderIcon(item.icon)}
                                 {item.label}
                               </a>
                             </li>
