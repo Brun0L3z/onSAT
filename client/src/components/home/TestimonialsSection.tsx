@@ -1,12 +1,50 @@
 import { testimonials } from "@/lib/constants";
 import { useInViewAnimation } from "@/lib/animations";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const TestimonialsSection = () => {
   useInViewAnimation('.testimonial-card');
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  
+  // Check if we can scroll in either direction
+  const checkScrollability = () => {
+    if (!containerRef.current) return;
+    
+    const { scrollLeft, scrollWidth, clientWidth } = containerRef.current;
+    setCanScrollLeft(scrollLeft > 0);
+    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10); // 10px buffer for rounding errors
+  };
+  
+  useEffect(() => {
+    const container = containerRef.current;
+    if (container) {
+      checkScrollability();
+      container.addEventListener('scroll', checkScrollability);
+      window.addEventListener('resize', checkScrollability);
+      
+      return () => {
+        container.removeEventListener('scroll', checkScrollability);
+        window.removeEventListener('resize', checkScrollability);
+      };
+    }
+  }, []);
+  
+  const scrollLeft = () => {
+    if (!containerRef.current) return;
+    containerRef.current.scrollBy({ left: -350, behavior: 'smooth' });
+  };
+  
+  const scrollRight = () => {
+    if (!containerRef.current) return;
+    containerRef.current.scrollBy({ left: 350, behavior: 'smooth' });
+  };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+    <section className="py-20 bg-gradient-to-b from-gray-50 to-white relative">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.h2 
@@ -28,29 +66,61 @@ const TestimonialsSection = () => {
             Hear from businesses that have transformed their fleet operations with onSAT
           </motion.p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <div
-              key={index}
-              className="testimonial-card opacity-0 bg-white rounded-xl shadow-lg p-8 relative"
-            >
-              <div className="text-primary text-4xl absolute -top-5 -left-2">"</div>
-              <p className="text-gray-600 mb-6 pt-4">{testimonial.quote}</p>
-              <div className="flex items-center">
-                <div className="w-12 h-12 bg-gray-200 rounded-full mr-4 flex items-center justify-center">
-                  <svg className="h-6 w-6 text-gray-400" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="font-bold">{testimonial.name}</h4>
-                  <p className="text-sm text-gray-500">{testimonial.position}</p>
+        
+        {/* Slider navigation buttons */}
+        <div className="relative">
+          <button 
+            onClick={scrollLeft} 
+            disabled={!canScrollLeft}
+            className={`absolute left-0 top-1/2 transform -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow-lg text-blue-600 transition-all duration-300 hover:bg-blue-50 ${
+              !canScrollLeft ? 'opacity-50 cursor-not-allowed' : 'opacity-100'
+            }`}
+            aria-label="Previous testimonials"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+          
+          <button 
+            onClick={scrollRight} 
+            disabled={!canScrollRight}
+            className={`absolute right-0 top-1/2 transform -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow-lg text-blue-600 transition-all duration-300 hover:bg-blue-50 ${
+              !canScrollRight ? 'opacity-50 cursor-not-allowed' : 'opacity-100'
+            }`}
+            aria-label="Next testimonials"
+          >
+            <ChevronRight className="h-6 w-6" />
+          </button>
+          
+          {/* Scrollable container */}
+          <div 
+            ref={containerRef}
+            className="flex overflow-x-auto testimonials-slider pb-4 pt-2 hide-scrollbar"
+            style={{ scrollSnapType: 'x mandatory', scrollBehavior: 'smooth' }}
+          >
+            {testimonials.map((testimonial, index) => (
+              <div
+                key={index}
+                className="testimonial-card opacity-0 bg-white rounded-xl shadow-lg p-8 relative flex-shrink-0 w-80 mx-3 scroll-snap-align-start"
+                style={{ scrollSnapAlign: 'start' }}
+              >
+                <div className="text-primary text-4xl absolute -top-5 -left-2">"</div>
+                <p className="text-gray-600 mb-6 pt-4">{testimonial.quote}</p>
+                <div className="flex items-center">
+                  <div className="w-12 h-12 rounded-full mr-4 overflow-hidden">
+                    <img 
+                      src={testimonial.image} 
+                      alt={testimonial.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <h4 className="font-bold">{testimonial.name}</h4>
+                    <p className="text-sm text-gray-500">{testimonial.position}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

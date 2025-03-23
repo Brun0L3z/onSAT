@@ -37,7 +37,7 @@ const TopFeaturesSection = () => {
       id: 2,
       title: "Off-Grid Tracking",
       description: "Never lose sight of your assets with our advanced off-grid tracking capabilities. Our system maintains continuous monitoring in areas without cellular coverage, including oceans, deserts, and remote locations.",
-      image: "https://images.unsplash.com/photo-1493329025335-18542a61595f?q=80&w=1974&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1517686668014-1740ede3d806?q=80&w=2070&auto=format&fit=crop",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <path d="M18 8h1a4 4 0 1 1 0 8h-1"></path>
@@ -52,7 +52,7 @@ const TopFeaturesSection = () => {
       id: 3,
       title: "Remote Immobilization",
       description: "Take control of your fleet's security with our remote immobilization technology. Instantly disable vehicles in case of theft, unauthorized use, or security breaches with secure, encrypted commands from anywhere.",
-      image: "https://images.unsplash.com/photo-1609695813802-28930e906e38?q=80&w=1926&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1580273158620-b72466208633?q=80&w=2000&auto=format&fit=crop",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>

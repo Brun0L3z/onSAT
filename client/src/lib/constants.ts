@@ -234,17 +234,50 @@ export const testimonials = [
     quote: 'onSAT has revolutionized how we manage our delivery fleet. Real-time tracking and analytics have improved our delivery times by 23% and reduced fuel costs significantly.',
     name: 'Sarah Johnson',
     position: 'Operations Director, QuickShip Logistics',
+    image: 'https://randomuser.me/api/portraits/women/24.jpg'
   },
   {
     quote: 'The security features alone have paid for the service multiple times over. We\'ve recovered three stolen vehicles and prevented numerous unauthorized uses with immediate alerts.',
     name: 'Michael Chen',
     position: 'Fleet Manager, Metro Construction',
+    image: 'https://randomuser.me/api/portraits/men/32.jpg'
   },
   {
     quote: 'The AI-powered maintenance predictions have been remarkably accurate, helping us prevent breakdowns before they happen. Our fleet downtime has decreased by 78%.',
     name: 'Elena Rodriguez',
     position: 'CTO, Evergreen Transport',
+    image: 'https://randomuser.me/api/portraits/women/42.jpg'
   },
+  {
+    quote: 'Implementing onSAT\'s fleet management system across our 120+ vehicles has been transformative for our business operations. The customer service team has been exceptional.',
+    name: 'David Okafor',
+    position: 'Logistics Director, AfriDeliver',
+    image: 'https://randomuser.me/api/portraits/men/22.jpg'
+  },
+  {
+    quote: 'What impressed me most was how quickly onSAT adapted their solution to meet our specific mining vehicle requirements. The durability of their hardware exceeds expectations.',
+    name: 'Sophia Nguyen',
+    position: 'VP Operations, Global Resources Inc',
+    image: 'https://randomuser.me/api/portraits/women/65.jpg'
+  },
+  {
+    quote: 'The integration with our existing systems was seamless. Their API documentation is comprehensive and the development team provided excellent support throughout the process.',
+    name: 'James Wilson',
+    position: 'IT Director, FastFreight Logistics',
+    image: 'https://randomuser.me/api/portraits/men/52.jpg'
+  },
+  {
+    quote: 'As a government agency, security was our primary concern. onSAT\'s advanced encryption and dedicated secure channels have given us complete confidence in their solution.',
+    name: 'Maria Santos',
+    position: 'Security Officer, Federal Transit Authority',
+    image: 'https://randomuser.me/api/portraits/women/78.jpg'
+  },
+  {
+    quote: 'Their satellite coverage in remote areas is unmatched. We\'ve maintained connection with our vehicles in areas where no other provider could offer reliable service.',
+    name: 'Robert Taylor',
+    position: 'Field Operations Manager, Arctic Research',
+    image: 'https://randomuser.me/api/portraits/men/12.jpg'
+  }
 ];
 
 export const stats = [
