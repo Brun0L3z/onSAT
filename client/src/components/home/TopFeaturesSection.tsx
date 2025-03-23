@@ -123,7 +123,7 @@ const TopFeaturesSection = () => {
       id: 9,
       title: "Accident Reconstruction",
       description: "Gain comprehensive insights in post-accident scenarios with our detailed reconstruction capabilities. Using telematics data, our system creates precise timelines and visualizations of events to support insurance claims and investigations.",
-      image: "https://images.unsplash.com/photo-1590064661010-d542a53f2595?q=80&w=2070&auto=format&fit=crop",
+      image: "https://www.ziprecruiter.com/svc/fotomat/public-ziprecruiter/cms/1020547796AccidentReconstruction.jpg",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <polyline points="23 4 23 10 17 10"></polyline>
