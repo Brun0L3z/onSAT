@@ -69,8 +69,10 @@ const SectorCard = ({ title, icon, description, details, imageSrc, videoId }: Se
           {/* Card with background image */}
           <div 
             className="absolute inset-0 w-full h-full bg-cover bg-center bg-navy-900"
+            style={{ backgroundImage: `url(${imageSrc})` }}
           >
-            {/* No overlay needed since we're using a solid color */}
+            {/* Dark overlay for better text visibility */}
+            <div className="absolute inset-0 bg-navy-900/60 backdrop-blur-sm"></div>
           </div>
           
           {/* Content */}
@@ -83,18 +85,16 @@ const SectorCard = ({ title, icon, description, details, imageSrc, videoId }: Se
         </div>
         
         {/* Back of the card */}
-        <div className="absolute inset-0 backface-hidden rounded-lg overflow-hidden bg-navy-900 text-white p-6 rotate-y-180 shadow-lg flex flex-col">
-          <h3 className="text-xl font-medium mb-4 text-center text-blue-400">{title}</h3>
-          <p className="text-white text-sm flex-grow text-center">{description}</p>
-          <div className="mt-4 flex justify-center">
-            <GlassButton 
-              variant="outline" 
-              size="sm" 
+        <div className="absolute inset-0 backface-hidden rounded-lg overflow-hidden bg-navy-900 text-white p-6 rotate-y-180 shadow-lg flex flex-col items-center justify-center">
+          <h3 className="text-xl font-medium mb-6 text-center text-blue-400">{title}</h3>
+          <p className="text-white text-sm mb-6 text-center">{description}</p>
+          <div className="flex justify-center">
+            <button 
               onClick={handleVideoClick}
-              className="flex items-center gap-2 text-blue-400 border-blue-400 hover:bg-blue-900/30"
+              className="glass-button flex items-center gap-2 text-blue-400 border border-blue-400 px-4 py-2 rounded-md hover:bg-blue-400/10 backdrop-blur-sm"
             >
               <Play className="h-4 w-4" /> Watch Video
-            </GlassButton>
+            </button>
           </div>
         </div>
       </div>
@@ -109,7 +109,7 @@ const SectorCards = () => {
       icon: <Users className="h-8 w-8" />,
       description: "Track your personal vehicles with military-grade security and real-time monitoring.",
       details: "We offer personal vehicle tracking, real-time location monitoring, and emergency assistance services tailored for individual customers seeking peace of mind.",
-      imageSrc: "https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+      imageSrc: "https://images.pexels.com/photos/4974915/pexels-photo-4974915.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
       videoId: "dQw4w9WgXcQ" // Example YouTube video ID
     },
     {
@@ -117,7 +117,7 @@ const SectorCards = () => {
       icon: <Building className="h-8 w-8" />,
       description: "Optimize your vehicle fleet with comprehensive tracking, analytics and management tools.",
       details: "Our advanced analytics, fuel monitoring, and driver behavior tracking help businesses optimize operations and reduce fleet management costs.",
-      imageSrc: "https://images.unsplash.com/photo-1564069114553-7215e1ff1890?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+      imageSrc: "https://images.pexels.com/photos/2519374/pexels-photo-2519374.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
       videoId: "XIMLoLxmTDw" // Example YouTube video ID
     },
     {
@@ -125,7 +125,7 @@ const SectorCards = () => {
       icon: <Landmark className="h-8 w-8" />,
       description: "Secure monitoring for official vehicles with encrypted communications and priority support.",
       details: "We provide high-security tracking systems for government agencies with advanced encryption and priority satellite communications.",
-      imageSrc: "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+      imageSrc: "https://images.pexels.com/photos/208702/pexels-photo-208702.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
       videoId: "9bZkp7q19f0" // Example YouTube video ID
     },
     {
@@ -133,7 +133,7 @@ const SectorCards = () => {
       icon: <Globe className="h-8 w-8" />,
       description: "Global coverage for cross-border operations with reliable tracking anywhere on Earth.",
       details: "Our global satellite coverage ensures uninterrupted tracking for international humanitarian missions and cross-border operations.",
-      imageSrc: "https://images.unsplash.com/photo-1512076249812-fd58fb2c7c28?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+      imageSrc: "https://images.pexels.com/photos/33964/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
       videoId: "jNQXAC9IVRw" // Example YouTube video ID
     }
   ];

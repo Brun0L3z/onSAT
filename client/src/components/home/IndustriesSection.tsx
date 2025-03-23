@@ -47,9 +47,21 @@ const IndustriesSection = () => {
               key={index}
               className="industry-card opacity-0 bg-white rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-shadow"
             >
-              <div className="h-48 bg-primary bg-opacity-10 flex items-center justify-center">
-                <div className="text-primary group-hover:scale-110 transition-transform duration-300">
-                  {getIcon(industry.icon)}
+              <div 
+                className="h-48 relative overflow-hidden"
+              >
+                {/* Background image */}
+                <img 
+                  src={industry.image} 
+                  alt={industry.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                
+                {/* Overlay with icon */}
+                <div className="absolute inset-0 bg-primary bg-opacity-50 backdrop-blur-sm flex items-center justify-center">
+                  <div className="text-white group-hover:scale-110 transition-transform duration-300">
+                    {getIcon(industry.icon)}
+                  </div>
                 </div>
               </div>
               <div className="p-6">

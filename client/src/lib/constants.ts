@@ -111,17 +111,17 @@ export const navLinks: NavLink[] = [
 
 export const heroSlides = [
   {
-    image: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80',
+    image: 'https://news.mit.edu/sites/default/files/images/202106/MIT-Global-Broadband-01-PRESS.jpg',
     title: 'Secure Your Fleet with Advanced AI & Satellite Technology',
     description: 'onSAT delivers premium fleet management solutions powered by cutting-edge technology to optimize operations and enhance security worldwide.',
   },
   {
-    image: 'https://images.unsplash.com/photo-1591375782565-faf56d9b26a9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80',
+    image: 'https://media.licdn.com/dms/image/v2/D4D12AQEG2aR4fsy9GA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1677497622392?e=2147483647&v=beta&t=seG0p0z2Yl_726K9UPB79TqmitSrXq4x1YEN8xUW3Hk',
     title: 'Real-time Fleet Monitoring & Analytics',
     description: 'Get comprehensive insights into your fleet operations with our state-of-the-art telematics solutions.',
   },
   {
-    image: 'https://images.unsplash.com/photo-1614642264762-d0a3b8bf3700?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80',
+    image: 'https://uffizio.com/wp-content/uploads/2024/02/ADAS-50-1.jpg',
     title: 'AI-Powered Fleet Management',
     description: 'Leverage artificial intelligence to optimize routes, improve driver safety, and reduce operational costs.',
   },
@@ -165,31 +165,37 @@ export const industryItems = [
     icon: 'truck',
     title: 'Logistics & Transportation',
     description: 'Optimize routes, monitor driver behavior, and ensure timely deliveries with our comprehensive logistics solutions.',
+    image: 'https://images.pexels.com/photos/2449454/pexels-photo-2449454.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
   },
   {
     icon: 'building',
     title: 'Corporate Fleets',
     description: 'Manage company vehicles efficiently with detailed usage reports, maintenance tracking, and expense management.',
+    image: 'https://images.pexels.com/photos/327540/pexels-photo-327540.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
   },
   {
     icon: 'taxi',
     title: 'Ride-Sharing & Taxis',
     description: 'Enhance passenger safety, optimize driver assignments, and improve service quality with our advanced telematics.',
+    image: 'https://images.pexels.com/photos/2928854/pexels-photo-2928854.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
   },
   {
     icon: 'bus',
     title: 'Public Transportation',
     description: 'Improve schedule adherence, passenger information systems, and fleet efficiency for public transport operations.',
+    image: 'https://images.pexels.com/photos/2148958/pexels-photo-2148958.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
   },
   {
     icon: 'tractor',
     title: 'Agriculture & Construction',
     description: 'Track heavy equipment, monitor usage patterns, and prevent theft with specialized industry solutions.',
+    image: 'https://images.pexels.com/photos/5186437/pexels-photo-5186437.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
   },
   {
     icon: 'ambulance',
     title: 'Emergency Services',
     description: 'Enhance response times, optimize resource allocation, and ensure reliable operations for critical service fleets.',
+    image: 'https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
   },
 ];
 
