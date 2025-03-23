@@ -2,6 +2,14 @@ import { useEffect, useRef } from "react";
 import { globalOffices } from "@/lib/constants";
 import { useInViewAnimation } from "@/lib/animations";
 import { MapPin } from "lucide-react";
+import * as THREE from "three";
+
+interface GlobeLocation {
+  name: string;
+  lat: number;
+  lng: number;
+  color?: string;
+}
 
 const WorldMapSection = () => {
   const mapRef = useRef<HTMLDivElement>(null);
@@ -32,131 +40,231 @@ const WorldMapSection = () => {
     }
   };
 
-  // Define custom marker positions for OpenStreetMap - adjusted for zoom level 2
-  const customLocations = [
-    { name: 'USA', x: 25, y: 40 },
-    { name: 'Canada', x: 22, y: 30 },
-    { name: 'South Africa', x: 53, y: 72 },
-    { name: 'Cameroon', x: 48, y: 58 },
-    { name: 'Ivory Coast', x: 43, y: 58 },
-    { name: 'Gabon', x: 48, y: 62 },
-    { name: 'Congo', x: 49, y: 61 },
-    { name: 'Dubai, UAE', x: 59, y: 48 }
+  // Define locations with actual geographical coordinates
+  const globeLocations: GlobeLocation[] = [
+    { name: 'USA', lat: 37.09, lng: -95.71, color: '#3b82f6' },
+    { name: 'Canada', lat: 56.13, lng: -106.35, color: '#3b82f6' },
+    { name: 'South Africa', lat: -30.56, lng: 22.94, color: '#3b82f6' },
+    { name: 'Cameroon', lat: 7.37, lng: 12.35, color: '#60a5fa' },
+    { name: 'Ivory Coast', lat: 7.54, lng: -5.55, color: '#60a5fa' },
+    { name: 'Gabon', lat: -0.80, lng: 11.61, color: '#60a5fa' },
+    { name: 'Congo', lat: -0.23, lng: 15.83, color: '#60a5fa' },
+    { name: 'Dubai, UAE', lat: 25.20, lng: 55.27, color: '#3b82f6' }
   ];
 
+  // Convert lat/lng coordinates to 3D points on a sphere
+  const latLngToVector3 = (lat: number, lng: number, radius: number) => {
+    // Convert latitude and longitude from degrees to radians
+    const phi = (90 - lat) * (Math.PI / 180);
+    const theta = (lng + 180) * (Math.PI / 180);
+
+    const x = -(radius * Math.sin(phi) * Math.cos(theta));
+    const z = radius * Math.sin(phi) * Math.sin(theta);
+    const y = radius * Math.cos(phi);
+
+    return new THREE.Vector3(x, y, z);
+  };
+
   useEffect(() => {
-    // Clear previous content (important for hot reloading)
-    if (mapRef.current) {
-      mapRef.current.innerHTML = '';
-    }
-    
     if (!mapRef.current) return;
+
+    // Clear previous content (important for hot reloading)
+    while (mapRef.current.firstChild) {
+      mapRef.current.removeChild(mapRef.current.firstChild);
+    }
+
+    // Get the container dimensions
+    const containerWidth = mapRef.current.clientWidth;
+    const containerHeight = mapRef.current.clientHeight;
+
+    // Create a new Three.js scene
+    const scene = new THREE.Scene();
     
-    // Create world map container
-    const mapContainer = document.createElement('div');
-    mapContainer.className = "relative w-full h-full rounded-lg overflow-hidden bg-gradient-to-b from-blue-50 to-blue-100";
+    // Set up camera
+    const camera = new THREE.PerspectiveCamera(50, containerWidth / containerHeight, 0.1, 1000);
+    camera.position.z = 300;
+
+    // Set up renderer with transparent background
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(containerWidth, containerHeight);
+    renderer.setClearColor(0x000000, 0); // Transparent background
     
-    // Create an iframe to embed OpenStreetMap with zoom level 15
-    const mapIframe = document.createElement('iframe');
-    mapIframe.width = "100%";
-    mapIframe.height = "100%";
-    mapIframe.frameBorder = "0";
-    mapIframe.scrolling = "no";
-    mapIframe.marginHeight = "0";
-    mapIframe.marginWidth = "0";
+    mapRef.current.appendChild(renderer.domElement);
+
+    // Create Earth globe
+    const radius = 100;
+    const segments = 64;
+    const earthGeometry = new THREE.SphereGeometry(radius, segments, segments);
+
+    // Load Earth texture
+    const textureLoader = new THREE.TextureLoader();
+    const earthTexture = textureLoader.load('https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg');
+    const earthMaterial = new THREE.MeshPhongMaterial({
+      map: earthTexture,
+      transparent: true,
+      opacity: 0.9,
+    });
+
+    const earth = new THREE.Mesh(earthGeometry, earthMaterial);
+    scene.add(earth);
+
+    // Add ambient light
+    const ambientLight = new THREE.AmbientLight(0x404040, 2);
+    scene.add(ambientLight);
+
+    // Add directional light
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 2);
+    directionalLight.position.set(1, 1, 1);
+    scene.add(directionalLight);
     
-    // Setting zoom level to 2 for better geographical alignment with markers
-    mapIframe.src = "https://www.openstreetmap.org/export/embed.html?bbox=-160%2C-60%2C160%2C80&amp;layer=mapnik&amp;marker=0%2C0&amp;zoom=2";
-    
-    mapIframe.style.border = "none";
-    mapIframe.style.borderRadius = "8px";
-    mapContainer.appendChild(mapIframe);
-    
-    // Add custom positioned markers
-    customLocations.forEach((location) => {
-      const markerElement = document.createElement('div');
-      markerElement.className = 'absolute z-10';
-      
-      // Use percentage positioning for better responsiveness
-      markerElement.style.left = `${location.x}%`;
-      markerElement.style.top = `${location.y}%`;
-      
-      markerElement.innerHTML = `
-        <div class="relative flex flex-col items-center">
-          <div class="text-blue-400">
-            <div class="w-3 h-3 rounded-full bg-blue-400 animate-ping absolute top-1 left-1 opacity-75"></div>
-            <div class="w-5 h-5 rounded-full bg-white flex items-center justify-center">
-              <div class="w-3 h-3 rounded-full bg-blue-500"></div>
-            </div>
-          </div>
-          <div class="mt-1 bg-white/90 text-blue-900 text-[10px] px-2 py-0.5 rounded-full whitespace-nowrap font-medium">
-            ${location.name}
-          </div>
-        </div>
-      `;
-      
-      mapContainer.appendChild(markerElement);
+    // Add glow effect
+    const glowGeometry = new THREE.SphereGeometry(radius + 1, 32, 32);
+    const glowMaterial = new THREE.ShaderMaterial({
+      uniforms: {
+        "c": { value: 0.2 },
+        "p": { value: 1.9 },
+        glowColor: { value: new THREE.Color(0x3b82f6) },
+        viewVector: { value: new THREE.Vector3(0, 0, 0) }
+      },
+      vertexShader: `
+        uniform vec3 viewVector;
+        uniform float c;
+        uniform float p;
+        varying float intensity;
+        void main() {
+          vec3 vNormal = normalize(normal);
+          vec3 vNormel = normalize(viewVector);
+          intensity = pow(c - dot(vNormal, vNormel), p);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 glowColor;
+        varying float intensity;
+        void main() {
+          vec3 glow = glowColor * intensity;
+          gl_FragColor = vec4(glow, 1.0);
+        }
+      `,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending,
+      transparent: true
     });
     
-    // Add subtle glow effects
-    const glowEffect = document.createElement('div');
-    glowEffect.className = "absolute inset-0 bg-gradient-to-r from-blue-400/5 to-blue-700/5 rounded-lg";
-    mapContainer.appendChild(glowEffect);
-    
-    // Connection lines between locations
-    const connectLocations = () => {
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('width', '100%');
-      svg.setAttribute('height', '100%');
-      svg.setAttribute('class', 'absolute inset-0 z-0');
+    const glowMesh = new THREE.Mesh(glowGeometry, glowMaterial);
+    glowMesh.scale.set(1.1, 1.1, 1.1);
+    scene.add(glowMesh);
+
+    // Create location markers
+    const markerGroup = new THREE.Group();
+    scene.add(markerGroup);
+
+    globeLocations.forEach((location) => {
+      // Create location marker
+      const pos = latLngToVector3(location.lat, location.lng, radius);
       
-      // Connect related locations
-      const connections = [
-        { from: 'USA', to: 'Canada' },
-        { from: 'USA', to: 'Dubai, UAE' },
-        { from: 'South Africa', to: 'Cameroon' },
-        { from: 'South Africa', to: 'Ivory Coast' },
-        { from: 'South Africa', to: 'Gabon' },
-        { from: 'South Africa', to: 'Congo' },
-        { from: 'Dubai, UAE', to: 'South Africa' }
-      ];
+      // Create a small sphere for each location
+      const markerGeometry = new THREE.SphereGeometry(1.5, 16, 16);
+      const markerMaterial = new THREE.MeshBasicMaterial({ color: location.color || '#3b82f6' });
+      const marker = new THREE.Mesh(markerGeometry, markerMaterial);
+      marker.position.set(pos.x, pos.y, pos.z);
       
-      connections.forEach(connection => {
-        const fromLocation = customLocations.find(loc => loc.name === connection.from);
-        const toLocation = customLocations.find(loc => loc.name === connection.to);
-        
-        if (fromLocation && toLocation) {
-          const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          
-          // Create a curved line between the two points
-          const startX = fromLocation.x;
-          const startY = fromLocation.y;
-          const endX = toLocation.x;
-          const endY = toLocation.y;
-          
-          // Control point for curve
-          const midX = (startX + endX) / 2;
-          const midY = Math.min(startY, endY) - 10; // Curve upward
-          
-          const pathData = `M${startX},${startY} Q${midX},${midY} ${endX},${endY}`;
-          
-          line.setAttribute('d', pathData);
-          line.setAttribute('stroke', 'rgba(147, 197, 253, 0.3)'); // blue-300 with opacity
-          line.setAttribute('stroke-width', '1');
-          line.setAttribute('fill', 'none');
-          line.setAttribute('stroke-dasharray', '3,3'); // Dotted line
-          
-          svg.appendChild(line);
-        }
+      // Add pulse effect
+      const ringGeometry = new THREE.RingGeometry(2, 3, 32);
+      const ringMaterial = new THREE.MeshBasicMaterial({ 
+        color: location.color || '#3b82f6',
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.8
       });
+      const ring = new THREE.Mesh(ringGeometry, ringMaterial);
       
-      return svg;
+      // Position and orient the ring to face outward from the globe
+      ring.position.set(pos.x, pos.y, pos.z);
+      ring.lookAt(0, 0, 0);
+      ring.rotateX(Math.PI / 2);
+      
+      // Scale to make it slightly offset from the marker
+      ring.scale.set(1.2, 1.2, 1.2);
+      
+      // Create more rings for animation
+      const ring2 = ring.clone();
+      ring2.scale.set(1.8, 1.8, 1.8);
+      ringMaterial.opacity = 0.5;
+      
+      const ring3 = ring.clone();
+      ring3.scale.set(2.5, 2.5, 2.5);
+      ringMaterial.opacity = 0.3;
+      
+      // Add markers and rings to the marker group
+      markerGroup.add(marker);
+      markerGroup.add(ring);
+      markerGroup.add(ring2);
+      markerGroup.add(ring3);
+    });
+
+    // Animation loop
+    let rotationSpeed = 0.001;
+    let pulseFactor = 0;
+
+    const animate = () => {
+      const animationId = requestAnimationFrame(animate);
+
+      // Rotate the Earth
+      earth.rotation.y += rotationSpeed;
+      markerGroup.rotation.y += rotationSpeed;
+      glowMesh.rotation.y += rotationSpeed;
+
+      // Pulse animation for markers
+      pulseFactor += 0.03;
+      const scale = 1 + 0.2 * Math.sin(pulseFactor);
+      
+      // Update uniforms for glow effect
+      if (glowMaterial.uniforms) {
+        glowMaterial.uniforms.viewVector.value = new THREE.Vector3().subVectors(
+          camera.position, 
+          glowMesh.position
+        );
+      }
+
+      renderer.render(scene, camera);
+
+      // Clean up function
+      return () => {
+        cancelAnimationFrame(animationId);
+        scene.remove(earth);
+        scene.remove(markerGroup);
+        scene.remove(glowMesh);
+        renderer.dispose();
+      };
     };
-    
-    mapContainer.appendChild(connectLocations());
-    
-    mapRef.current.appendChild(mapContainer);
-    
+
+    animate();
+
+    // Handle resize
+    const handleResize = () => {
+      if (!mapRef.current) return;
+      
+      const newWidth = mapRef.current.clientWidth;
+      const newHeight = mapRef.current.clientHeight;
+      
+      camera.aspect = newWidth / newHeight;
+      camera.updateProjectionMatrix();
+      
+      renderer.setSize(newWidth, newHeight);
+    };
+
+    window.addEventListener('resize', handleResize);
+
+    // Cleanup
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      if (mapRef.current) {
+        while (mapRef.current.firstChild) {
+          mapRef.current.removeChild(mapRef.current.firstChild);
+        }
+      }
+    };
   }, []);
 
   return (
@@ -171,9 +279,9 @@ const WorldMapSection = () => {
         
         <div className="bg-white rounded-xl shadow-lg p-6 mb-12 map-item opacity-0">
           <div ref={mapRef} className="relative w-full h-[400px] overflow-hidden rounded-lg">
-            {/* Dotted world map will be generated here by useEffect */}
+            {/* 3D Globe will be rendered here by useEffect */}
             <div className="absolute inset-0 bg-blue-900 animate-pulse flex items-center justify-center">
-              <p className="text-blue-100">Loading world map...</p>
+              <p className="text-blue-100">Loading interactive globe...</p>
             </div>
           </div>
         </div>
