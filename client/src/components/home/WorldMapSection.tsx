@@ -32,16 +32,16 @@ const WorldMapSection = () => {
     }
   };
 
-  // Define custom marker positions for OpenStreetMap
+  // Define custom marker positions for OpenStreetMap - adjusted for zoom level 2
   const customLocations = [
-    { name: 'USA', x: 20, y: 40 },
-    { name: 'Canada', x: 19, y: 28 },
-    { name: 'South Africa', x: 54, y: 75 },
+    { name: 'USA', x: 25, y: 40 },
+    { name: 'Canada', x: 22, y: 30 },
+    { name: 'South Africa', x: 53, y: 72 },
     { name: 'Cameroon', x: 48, y: 58 },
     { name: 'Ivory Coast', x: 43, y: 58 },
-    { name: 'Gabon', x: 47, y: 61 },
-    { name: 'Congo', x: 49, y: 60 },
-    { name: 'Dubai, UAE', x: 60, y: 48 }
+    { name: 'Gabon', x: 48, y: 62 },
+    { name: 'Congo', x: 49, y: 61 },
+    { name: 'Dubai, UAE', x: 59, y: 48 }
   ];
 
   useEffect(() => {
@@ -65,8 +65,8 @@ const WorldMapSection = () => {
     mapIframe.marginHeight = "0";
     mapIframe.marginWidth = "0";
     
-    // Setting zoom level to 40
-    mapIframe.src = "https://www.openstreetmap.org/export/embed.html?bbox=-160%2C-60%2C160%2C80&amp;layer=mapnik&amp;marker=0%2C0&amp;zoom=40";
+    // Setting zoom level to 2 for better geographical alignment with markers
+    mapIframe.src = "https://www.openstreetmap.org/export/embed.html?bbox=-160%2C-60%2C160%2C80&amp;layer=mapnik&amp;marker=0%2C0&amp;zoom=2";
     
     mapIframe.style.border = "none";
     mapIframe.style.borderRadius = "8px";
