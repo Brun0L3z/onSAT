@@ -207,7 +207,7 @@ export const industryItems = [
     icon: 'hammer',
     title: 'Mining',
     description: 'Optimize mining operations with advanced vehicle and equipment tracking.',
-    image: 'https://images.unsplash.com/photo-1626953421707-8ff1e6cc1e0d?q=80&w=1974&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1593009080384-8b80e3c8dea1?q=80&w=2000&auto=format&fit=crop'
   },
 ];
 
@@ -231,52 +231,34 @@ export const solutionFeatures = [
 
 export const testimonials = [
   {
-    quote: 'onSAT has revolutionized how we manage our delivery fleet. Real-time tracking and analytics have improved our delivery times by 23% and reduced fuel costs significantly.',
-    name: 'Sarah Johnson',
-    position: 'Operations Director, QuickShip Logistics',
-    image: 'https://randomuser.me/api/portraits/women/24.jpg'
+    quote: 'onSAT\'s technology has transformed logistics across our African operations. Their satellite coverage in remote areas allowed us to track shipments where no other system worked.',
+    name: 'Amara Okonkwo',
+    position: 'Director of Operations, PanAfrican Logistics',
+    image: 'https://randomuser.me/api/portraits/women/79.jpg'
   },
   {
-    quote: 'The security features alone have paid for the service multiple times over. We\'ve recovered three stolen vehicles and prevented numerous unauthorized uses with immediate alerts.',
-    name: 'Michael Chen',
-    position: 'Fleet Manager, Metro Construction',
-    image: 'https://randomuser.me/api/portraits/men/32.jpg'
+    quote: 'After implementing onSAT\'s solution, our mining fleet efficiency improved by 35%. Their hardware withstands the harshest conditions in our operations throughout Cameroon.',
+    name: 'Emmanuel Nkosi',
+    position: 'Fleet Manager, CamMining Corp',
+    image: 'https://randomuser.me/api/portraits/men/66.jpg'
   },
   {
-    quote: 'The AI-powered maintenance predictions have been remarkably accurate, helping us prevent breakdowns before they happen. Our fleet downtime has decreased by 78%.',
-    name: 'Elena Rodriguez',
-    position: 'CTO, Evergreen Transport',
-    image: 'https://randomuser.me/api/portraits/women/42.jpg'
+    quote: 'The security features have been critical for our business. We recovered four stolen trucks within days of installation, saving us millions in potential losses.',
+    name: 'Fatima Diallo',
+    position: 'Security Director, TransSahara Freight',
+    image: 'https://randomuser.me/api/portraits/women/59.jpg'
   },
   {
-    quote: 'Implementing onSAT\'s fleet management system across our 120+ vehicles has been transformative for our business operations. The customer service team has been exceptional.',
+    quote: 'Implementing onSAT\'s fleet management system across our 120+ vehicles has been transformative for our business operations throughout West Africa. The customer service team has been exceptional.',
     name: 'David Okafor',
     position: 'Logistics Director, AfriDeliver',
     image: 'https://randomuser.me/api/portraits/men/22.jpg'
   },
   {
-    quote: 'What impressed me most was how quickly onSAT adapted their solution to meet our specific mining vehicle requirements. The durability of their hardware exceeds expectations.',
-    name: 'Sophia Nguyen',
-    position: 'VP Operations, Global Resources Inc',
-    image: 'https://randomuser.me/api/portraits/women/65.jpg'
-  },
-  {
-    quote: 'The integration with our existing systems was seamless. Their API documentation is comprehensive and the development team provided excellent support throughout the process.',
-    name: 'James Wilson',
-    position: 'IT Director, FastFreight Logistics',
-    image: 'https://randomuser.me/api/portraits/men/52.jpg'
-  },
-  {
-    quote: 'As a government agency, security was our primary concern. onSAT\'s advanced encryption and dedicated secure channels have given us complete confidence in their solution.',
-    name: 'Maria Santos',
-    position: 'Security Officer, Federal Transit Authority',
-    image: 'https://randomuser.me/api/portraits/women/78.jpg'
-  },
-  {
-    quote: 'Their satellite coverage in remote areas is unmatched. We\'ve maintained connection with our vehicles in areas where no other provider could offer reliable service.',
-    name: 'Robert Taylor',
-    position: 'Field Operations Manager, Arctic Research',
-    image: 'https://randomuser.me/api/portraits/men/12.jpg'
+    quote: 'onSAT\'s AI-powered analytics helped us identify optimal routes through challenging terrain, reducing fuel consumption by 28% and improving delivery times significantly.',
+    name: 'Nala Mbeki',
+    position: 'Operations Manager, Cape Town Express',
+    image: 'https://randomuser.me/api/portraits/women/89.jpg'
   }
 ];
 
