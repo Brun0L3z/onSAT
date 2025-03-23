@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useLanguage, Language, languages } from '@/contexts/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useClickOutside } from '@/hooks/use-click-outside';
 
 interface LanguageSwitcherProps {
   className?: string;
@@ -11,13 +12,27 @@ interface LanguageSwitcherProps {
 export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className }) => {
   const { language, setLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
+  const languageSwitcherRef = useRef<HTMLDivElement>(null);
 
   const toggleDropdown = () => setIsOpen(!isOpen);
   const closeDropdown = () => setIsOpen(false);
+  
+  // Close dropdown when clicking outside
+  useClickOutside(languageSwitcherRef, closeDropdown);
+
+  const [wavingFlag, setWavingFlag] = useState<Language | null>(null);
 
   const handleLanguageChange = (newLanguage: Language) => {
-    setLanguage(newLanguage);
-    closeDropdown();
+    if (newLanguage !== language) {
+      setWavingFlag(newLanguage);
+      setTimeout(() => {
+        setLanguage(newLanguage);
+        setWavingFlag(null);
+        closeDropdown();
+      }, 600); // Match the duration of the wave animation
+    } else {
+      closeDropdown();
+    }
   };
 
   // Animation variants for the dropdown
@@ -44,16 +59,54 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className })
 
   // Animation variants for the flag
   const flagVariants = {
-    hover: { scale: 1.2, rotate: 5, transition: { duration: 0.2 } },
-    tap: { scale: 0.9, rotate: 0, transition: { duration: 0.2 } },
-    selected: { scale: 1.1, y: -2, transition: { duration: 0.2 } }
+    initial: { scale: 1, rotate: 0 },
+    hover: { 
+      scale: 1.2, 
+      rotate: 5, 
+      transition: { 
+        duration: 0.3,
+        type: "spring",
+        stiffness: 300
+      } 
+    },
+    tap: { 
+      scale: 0.9, 
+      rotate: -5, 
+      transition: { 
+        duration: 0.2,
+        type: "spring" 
+      } 
+    },
+    selected: { 
+      scale: 1.1, 
+      y: -2, 
+      boxShadow: "0px 0px 8px rgba(255,255,255,0.5)",
+      transition: { 
+        duration: 0.3,
+        type: "spring",
+        stiffness: 500
+      } 
+    },
+    wave: {
+      rotate: [0, 10, -10, 10, 0],
+      transition: {
+        duration: 0.6,
+        ease: "easeInOut"
+      }
+    }
   };
 
   return (
     <div className={cn("relative", className)}>
       <button
         aria-label="Select language"
-        className="flex items-center gap-2 px-3 py-2 rounded-md bg-white/10 text-sm backdrop-blur-sm hover:bg-white/20 transition-colors"
+        className={cn(
+          "flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-all duration-300",
+          isOpen 
+            ? "bg-white/20 backdrop-blur-md shadow-inner" 
+            : "bg-white/10 backdrop-blur-sm hover:bg-white/15",
+          className
+        )}
         onClick={toggleDropdown}
       >
         <Globe className="h-4 w-4" />
@@ -81,7 +134,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className })
             animate="visible"
             exit="exit"
             variants={dropdownVariants}
-            className="absolute right-0 mt-2 w-48 bg-white/10 backdrop-blur-md rounded-md shadow-lg z-50 overflow-hidden border border-white/20"
+            className="absolute right-0 mt-2 w-48 bg-white/15 backdrop-blur-md rounded-md shadow-xl z-50 overflow-hidden border border-white/30 dark:bg-gray-900/90"
           >
             <ul className="py-1">
               {Object.entries(languages).map(([code, { name, flag, longName }]) => (
@@ -98,7 +151,13 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className })
                       className="text-lg"
                       whileHover="hover"
                       whileTap="tap"
-                      animate={language === code ? 'selected' : 'initial'}
+                      animate={
+                        wavingFlag === code 
+                          ? 'wave' 
+                          : language === code 
+                            ? 'selected' 
+                            : 'initial'
+                      }
                       variants={flagVariants}
                     >
                       {flag}

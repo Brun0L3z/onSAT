@@ -179,6 +179,10 @@ const Navbar = () => {
                 )}
               </div>
             ))}
+            <div className="py-3 border-t border-gray-100">
+              <h3 className="font-semibold text-gray-700 mb-2">Language</h3>
+              <LanguageSwitcher className="text-gray-700" />
+            </div>
             <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
               <GlassButton variant="default" size="lg" className="w-full">
                 Get Started
