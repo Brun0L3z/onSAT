@@ -37,7 +37,7 @@ const TopFeaturesSection = () => {
       id: 2,
       title: "Off-Grid Tracking",
       description: "Never lose sight of your assets with our advanced off-grid tracking capabilities. Our system maintains continuous monitoring in areas without cellular coverage, including oceans, deserts, and remote locations.",
-      image: "https://images.unsplash.com/photo-1608501078713-8e445a709b39?q=80&w=2070&auto=format&fit=crop",
+      image: "https://freerangestock.com/sample/127724/suv-cars-in-desert-.jpg",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <path d="M18 8h1a4 4 0 1 1 0 8h-1"></path>
@@ -52,7 +52,7 @@ const TopFeaturesSection = () => {
       id: 3,
       title: "Remote Immobilization",
       description: "Take control of your fleet's security with our remote immobilization technology. Instantly disable vehicles in case of theft, unauthorized use, or security breaches with secure, encrypted commands from anywhere.",
-      image: "https://images.unsplash.com/photo-1484260001132-0cdd093d7026?q=80&w=2048&auto=format&fit=crop",
+      image: "https://uffizio.com/wp-content/uploads/2023/06/engine.jpg",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -110,7 +110,7 @@ const TopFeaturesSection = () => {
       id: 8,
       title: "Accident Prediction",
       description: "Enhance fleet safety with our accident prediction system. By analyzing driving patterns, road conditions, and environmental factors, our AI can identify high-risk situations and alert drivers before incidents occur.",
-      image: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=1964&auto=format&fit=crop",
+      image: "https://www.anchorlegalgroup.com/wp-content/uploads/2021/07/Car-Accident-1.jpg",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>

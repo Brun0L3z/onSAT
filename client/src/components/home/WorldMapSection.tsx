@@ -65,8 +65,8 @@ const WorldMapSection = () => {
     mapIframe.marginHeight = "0";
     mapIframe.marginWidth = "0";
     
-    // Setting zoom level to 25
-    mapIframe.src = "https://www.openstreetmap.org/export/embed.html?bbox=-160%2C-60%2C160%2C80&amp;layer=mapnik&amp;marker=0%2C0&amp;zoom=25";
+    // Setting zoom level to 40
+    mapIframe.src = "https://www.openstreetmap.org/export/embed.html?bbox=-160%2C-60%2C160%2C80&amp;layer=mapnik&amp;marker=0%2C0&amp;zoom=40";
     
     mapIframe.style.border = "none";
     mapIframe.style.borderRadius = "8px";

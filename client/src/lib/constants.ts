@@ -207,7 +207,7 @@ export const industryItems = [
     icon: 'hammer',
     title: 'Mining',
     description: 'Optimize mining operations with advanced vehicle and equipment tracking.',
-    image: 'https://images.unsplash.com/photo-1593009080384-8b80e3c8dea1?q=80&w=2000&auto=format&fit=crop'
+    image: 'https://www.mining.com/wp-content/uploads/2023/09/AdobeStock_310088430-1024x728.jpeg'
   },
 ];
 

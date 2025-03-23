@@ -149,12 +149,12 @@ const TestimonialsSection = () => {
             {testimonials.map((testimonial, index) => (
               <div
                 key={index}
-                className="testimonial-card opacity-0 bg-white rounded-xl shadow-lg p-8 relative flex-shrink-0 w-80 mx-3 scroll-snap-align-start"
-                style={{ scrollSnapAlign: 'start' }}
+                className="testimonial-card opacity-0 bg-white rounded-xl shadow-lg p-8 relative flex-shrink-0 w-80 mx-3 scroll-snap-align-start flex flex-col"
+                style={{ scrollSnapAlign: 'start', height: '320px' }}
               >
                 <div className="text-primary text-4xl absolute -top-5 -left-2">"</div>
-                <p className="text-gray-600 mb-6 pt-4">{testimonial.quote}</p>
-                <div className="flex items-center">
+                <p className="text-gray-600 mb-6 pt-4 flex-grow">{testimonial.quote}</p>
+                <div className="flex items-center mt-auto">
                   <div className="w-12 h-12 rounded-full mr-4 overflow-hidden">
                     <img 
                       src={testimonial.image} 
