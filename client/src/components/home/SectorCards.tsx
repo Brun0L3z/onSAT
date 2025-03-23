@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Building, Users, Landmark, Globe } from "lucide-react";
+import { Building, Users, Landmark, Globe, Play } from "lucide-react";
+import { GlassButton } from "@/components/ui/glass-button";
 
 interface SectorCardProps {
   title: string;
@@ -7,35 +8,100 @@ interface SectorCardProps {
   description: string;
   details: string;
   imageSrc: string;
+  videoId: string;
 }
 
-const SectorCard = ({ title, icon, imageSrc }: SectorCardProps) => {
-  const [isHovered, setIsHovered] = useState(false);
+const SectorCard = ({ title, icon, description, details, imageSrc, videoId }: SectorCardProps) => {
+  const [isFlipped, setIsFlipped] = useState(false);
+
+  const handleCardClick = () => {
+    setIsFlipped(!isFlipped);
+  };
+
+  const handleVideoClick = (e: React.MouseEvent) => {
+    e.stopPropagation(); // Prevent card from flipping back when clicking the button
+    
+    // Create modal with YouTube embed
+    const modal = document.createElement('div');
+    modal.className = 'fixed inset-0 bg-black/80 flex items-center justify-center z-50';
+    modal.innerHTML = `
+      <div class="relative bg-white rounded-lg overflow-hidden w-full max-w-3xl">
+        <button class="absolute top-2 right-2 bg-white rounded-full p-1 z-10 text-black">&times;</button>
+        <iframe 
+          width="100%" 
+          height="480" 
+          src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
+          title="YouTube video player" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    // Add click event to close button
+    const closeBtn = modal.querySelector('button');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        document.body.removeChild(modal);
+      });
+    }
+    
+    // Also close when clicking outside the iframe
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        document.body.removeChild(modal);
+      }
+    });
+  };
 
   return (
     <div 
-      className="relative h-72 w-full cursor-pointer group rounded-lg overflow-hidden transition duration-300 shadow-lg hover:shadow-xl"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      className="relative w-[290px] h-[400px] mx-auto cursor-pointer perspective-1000"
+      onClick={handleCardClick}
     >
-      {/* Card with background image */}
       <div 
-        className="absolute inset-0 w-full h-full bg-cover bg-center transform transition-transform duration-300"
-        style={{ 
-          backgroundImage: `url(${imageSrc})`,
-          transform: isHovered ? 'scale(1.05)' : 'scale(1)'
-        }}
+        className={`absolute inset-0 w-full h-full transform-style-3d transition-all duration-500 ${
+          isFlipped ? "rotate-y-180" : ""
+        }`}
       >
-        {/* Overlay for better text visibility */}
-        <div className={`absolute inset-0 bg-black/50 transition-opacity duration-300 ${isHovered ? 'opacity-40' : 'opacity-50'}`}></div>
-      </div>
-      
-      {/* Content */}
-      <div className="absolute inset-0 flex flex-col items-center justify-end p-6 text-white">
-        <div className="rounded-full bg-white/20 p-3 mb-4 backdrop-blur-sm">
-          {icon}
+        {/* Front of the card */}
+        <div className="absolute inset-0 backface-hidden rounded-lg overflow-hidden shadow-lg">
+          {/* Card with background image */}
+          <div 
+            className="absolute inset-0 w-full h-full bg-cover bg-center"
+            style={{ backgroundImage: `url(${imageSrc})` }}
+          >
+            {/* Overlay for better text visibility */}
+            <div className="absolute inset-0 bg-black/50"></div>
+          </div>
+          
+          {/* Content */}
+          <div className="absolute inset-0 flex flex-col items-center justify-end p-6 text-white">
+            <div className="rounded-full bg-white/20 p-3 mb-4 backdrop-blur-sm">
+              {icon}
+            </div>
+            <h3 className="text-xl font-medium mb-2 text-center">{title}</h3>
+          </div>
         </div>
-        <h3 className="text-xl font-medium mb-2 text-center">{title}</h3>
+        
+        {/* Back of the card */}
+        <div className="absolute inset-0 backface-hidden rounded-lg overflow-hidden bg-gradient-to-br from-primary to-primary/80 text-white p-6 rotate-y-180 shadow-lg flex flex-col">
+          <h3 className="text-xl font-bold mb-4 text-center">{title}</h3>
+          <p className="text-white/90 text-sm flex-grow">{details}</p>
+          <div className="mt-4 flex justify-center">
+            <GlassButton 
+              variant="outline" 
+              size="sm" 
+              onClick={handleVideoClick}
+              className="flex items-center gap-2"
+            >
+              <Play className="h-4 w-4" /> Watch How
+            </GlassButton>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -48,34 +114,38 @@ const SectorCards = () => {
       icon: <Users className="h-6 w-6" />,
       description: "Personalized tracking and security solutions for everyday needs",
       details: "We offer personal vehicle tracking, real-time location monitoring, and emergency assistance services tailored for individual customers seeking peace of mind.",
-      imageSrc: "https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+      imageSrc: "https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+      videoId: "dQw4w9WgXcQ" // Example YouTube video ID
     },
     {
       title: "Businesses",
       icon: <Building className="h-6 w-6" />,
       description: "Comprehensive fleet management solutions for enterprises",
       details: "Our advanced analytics, fuel monitoring, and driver behavior tracking help businesses optimize operations and reduce fleet management costs.",
-      imageSrc: "https://images.unsplash.com/photo-1564069114553-7215e1ff1890?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+      imageSrc: "https://images.unsplash.com/photo-1564069114553-7215e1ff1890?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+      videoId: "XIMLoLxmTDw" // Example YouTube video ID
     },
     {
       title: "Governments",
       icon: <Landmark className="h-6 w-6" />,
       description: "Secure infrastructure for official and emergency vehicles",
       details: "We provide high-security tracking systems for government agencies with advanced encryption and priority satellite communications.",
-      imageSrc: "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+      imageSrc: "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+      videoId: "9bZkp7q19f0" // Example YouTube video ID
     },
     {
       title: "International Orgs",
       icon: <Globe className="h-6 w-6" />,
       description: "Global solutions for cross-border operations and logistics",
       details: "Our global satellite coverage ensures uninterrupted tracking for international humanitarian missions and cross-border operations.",
-      imageSrc: "https://images.unsplash.com/photo-1512076249812-fd58fb2c7c28?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+      imageSrc: "https://images.unsplash.com/photo-1512076249812-fd58fb2c7c28?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+      videoId: "jNQXAC9IVRw" // Example YouTube video ID
     }
   ];
 
   return (
     <div className="container mx-auto px-4 relative z-10" style={{ marginTop: "-70px" }}>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+      <div className="flex justify-center lg:justify-between flex-wrap gap-6">
         {sectors.map((sector, index) => (
           <SectorCard 
             key={index}
@@ -84,6 +154,7 @@ const SectorCards = () => {
             description={sector.description}
             details={sector.details}
             imageSrc={sector.imageSrc}
+            videoId={sector.videoId}
           />
         ))}
       </div>

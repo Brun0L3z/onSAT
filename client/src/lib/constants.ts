@@ -14,7 +14,7 @@ export const heroSlides = [
     description: 'onSAT delivers premium fleet management solutions powered by cutting-edge technology to optimize operations and enhance security worldwide.',
   },
   {
-    image: 'https://images.unsplash.com/photo-1494783367193-149034c05e8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80',
+    image: 'https://images.unsplash.com/photo-1591375782565-faf56d9b26a9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80',
     title: 'Real-time Fleet Monitoring & Analytics',
     description: 'Get comprehensive insights into your fleet operations with our state-of-the-art telematics solutions.',
   },
