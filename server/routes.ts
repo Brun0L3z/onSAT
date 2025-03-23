@@ -3,8 +3,23 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { z } from "zod";
 import fetch from "node-fetch";
+import { getZohoAccessToken, createZohoLead } from "./zoho-helper";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Test route for Zoho token
+  app.get("/api/zoho/test-token", async (req, res) => {
+    try {
+      const token = await getZohoAccessToken();
+      if (token) {
+        return res.json({ success: true, message: "Zoho authentication successful" });
+      } else {
+        return res.status(500).json({ success: false, message: "Failed to get Zoho access token" });
+      }
+    } catch (error) {
+      console.error("Error testing Zoho token:", error);
+      return res.status(500).json({ success: false, message: "Error testing Zoho token" });
+    }
+  });
   // Contact form route
   app.post("/api/contact", async (req, res) => {
     try {
@@ -78,75 +93,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // Get fresh access token using refresh token
-      const tokenResponse = await fetch('https://accounts.zoho.com/oauth/v2/token', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: new URLSearchParams({
-          refresh_token: zohoRefreshToken,
-          client_id: zohoClientId,
-          client_secret: zohoClientSecret,
-          grant_type: 'refresh_token'
-        }).toString()
-      });
-
-      if (!tokenResponse.ok) {
-        console.error("Failed to get Zoho access token:", await tokenResponse.text());
+      // Test the token refresh function
+      const accessToken = await getZohoAccessToken();
+      
+      if (!accessToken) {
+        console.error("Failed to get Zoho access token");
         return res.status(500).json({ 
           success: false, 
           message: "Failed to authenticate with Zoho CRM" 
         });
       }
 
-      const tokenData = await tokenResponse.json() as { access_token: string };
-      const accessToken = tokenData.access_token;
-
       // Prepare the lead data for Zoho CRM
       const leadData = {
-        data: [
-          {
-            First_Name: formData.firstName,
-            Last_Name: formData.lastName,
-            Email: formData.email,
-            Phone: formData.phone,
-            Company: formData.company,
-            Title: formData.role, // Using role as Title
-            Description: formData.message || "Submitted via website onboarding form",
-            Lead_Source: "Website",
-            // Add custom field for fleet size - replace field_name with actual Zoho custom field name
-            Fleet_Size: formData.fleetSize 
-          }
-        ],
-        trigger: ["approval", "workflow", "blueprint"]
+        First_Name: formData.firstName,
+        Last_Name: formData.lastName,
+        Email: formData.email,
+        Phone: formData.phone,
+        Company: formData.company,
+        Title: formData.role, // Using role as Title
+        Description: formData.message || "Submitted via website onboarding form",
+        Lead_Source: "Website",
+        // Add custom field for fleet size - replace field_name with actual Zoho custom field name
+        Fleet_Size: formData.fleetSize 
       };
 
-      // Send the lead to Zoho CRM
-      const zohoResponse = await fetch('https://www.zohoapis.com/crm/v2/Leads', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Zoho-oauthtoken ${accessToken}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(leadData)
-      });
-
-      if (!zohoResponse.ok) {
-        console.error("Failed to create lead in Zoho:", await zohoResponse.text());
+      try {
+        // Create the lead in Zoho CRM
+        const zohoData = await createZohoLead(leadData);
+        
+        return res.json({ 
+          success: true, 
+          message: "Lead created successfully in Zoho CRM",
+          data: zohoData
+        });
+      } catch (zohoError) {
+        console.error("Error creating lead in Zoho:", zohoError);
         return res.status(500).json({ 
           success: false, 
           message: "Failed to create lead in Zoho CRM" 
         });
       }
-
-      const zohoData = await zohoResponse.json();
-      
-      return res.json({ 
-        success: true, 
-        message: "Lead created successfully in Zoho CRM",
-        data: zohoData
-      });
       
     } catch (error) {
       console.error("Error processing Zoho lead submission:", error);

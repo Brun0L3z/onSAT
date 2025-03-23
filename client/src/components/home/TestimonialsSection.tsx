@@ -153,7 +153,11 @@ const TestimonialsSection = () => {
                 style={{ scrollSnapAlign: 'start', height: '320px' }}
               >
                 <div className="text-primary text-4xl absolute -top-5 -left-2">"</div>
-                <p className="text-gray-600 mb-6 pt-4 flex-grow">{testimonial.quote}</p>
+                {/* Set a fixed height and add overflow-y-auto for quotes of varying length */}
+                <div className="h-[180px] overflow-y-auto pr-1 mb-4">
+                  <p className="text-gray-600 pt-4">{testimonial.quote}</p>
+                </div>
+                {/* Position testimonial author info at the bottom with flex-end */}
                 <div className="flex items-center mt-auto">
                   <div className="w-12 h-12 rounded-full mr-4 overflow-hidden">
                     <img 
