@@ -1,5 +1,12 @@
 import fetch from "node-fetch";
 
+// Define interfaces for Zoho API responses
+interface ZohoTokenResponse {
+  access_token?: string;
+  error?: string;
+  [key: string]: any;
+}
+
 // Function to refresh and get a Zoho access token
 export async function getZohoAccessToken(): Promise<string | null> {
   try {
@@ -47,9 +54,16 @@ export async function getZohoAccessToken(): Promise<string | null> {
       return null;
     }
 
-    const tokenData = await tokenResponse.json() as { access_token: string };
-    console.log("Successfully obtained Zoho access token");
-    return tokenData.access_token;
+    const tokenData = await tokenResponse.json() as ZohoTokenResponse;
+    console.log("Zoho token response data:", JSON.stringify(tokenData));
+    
+    if (tokenData && tokenData.access_token) {
+      console.log("Successfully obtained Zoho access token:", tokenData.access_token.substring(0, 5) + '...');
+      return tokenData.access_token;
+    } else {
+      console.log("Zoho token response does not contain access_token:", JSON.stringify(tokenData));
+      return null;
+    }
   } catch (error) {
     console.error("Error refreshing Zoho token:", error);
     return null;
