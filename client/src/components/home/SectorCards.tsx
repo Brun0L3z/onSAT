@@ -78,19 +78,9 @@ const SectorCard = ({ title, icon, description, details, imageSrc, videoId }: Se
           {/* Content */}
           <div className="absolute inset-0 flex flex-col items-center justify-between p-6 text-white">
             <div className="w-full">
-              {title === "International Orgs" ? (
-                <div className="w-full flex justify-center mb-4">
-                  <img 
-                    src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop" 
-                    alt="International Organizations" 
-                    className="h-16 object-contain"
-                  />
-                </div>
-              ) : (
-                <div className="text-blue-400 mb-4 flex justify-center">
-                  {icon}
-                </div>
-              )}
+              <div className="text-blue-400 mb-4 flex justify-center">
+                {icon}
+              </div>
             </div>
             
             <h3 className="text-xl font-medium mt-auto text-center text-blue-400">{title}</h3>
@@ -148,7 +138,7 @@ const SectorCards = () => {
       icon: <Globe className="h-8 w-8" />,
       description: "Global coverage for cross-border operations with reliable tracking anywhere on Earth.",
       details: "Our global satellite coverage ensures uninterrupted tracking for international humanitarian missions and cross-border operations.",
-      imageSrc: "https://images.pexels.com/photos/33964/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      imageSrc: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop",
       videoId: "jNQXAC9IVRw" // Example YouTube video ID
     }
   ];
