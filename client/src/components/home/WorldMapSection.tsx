@@ -32,16 +32,16 @@ const WorldMapSection = () => {
     }
   };
 
-  // Define custom marker positions for the new map image
+  // Define custom marker positions for the new Wikipedia map image
   const customLocations = [
-    { name: 'USA', x: 25, y: 40 },
-    { name: 'Canada', x: 25, y: 30 },
-    { name: 'South Africa', x: 55, y: 70 },
-    { name: 'Cameroon', x: 50, y: 57 },
-    { name: 'Ivory Coast', x: 46, y: 57 },
-    { name: 'Gabon', x: 49, y: 60 },
-    { name: 'Congo', x: 51, y: 58 },
-    { name: 'Dubai, UAE', x: 60, y: 50 }
+    { name: 'USA', x: 20, y: 38 },
+    { name: 'Canada', x: 19, y: 27 },
+    { name: 'South Africa', x: 52.5, y: 72 },
+    { name: 'Cameroon', x: 47.5, y: 57 },
+    { name: 'Ivory Coast', x: 43, y: 57 },
+    { name: 'Gabon', x: 47, y: 62 },
+    { name: 'Congo', x: 49, y: 61 },
+    { name: 'Dubai, UAE', x: 58, y: 47 }
   ];
 
   useEffect(() => {
@@ -58,7 +58,7 @@ const WorldMapSection = () => {
     
     // Add the dotted world map image with a clean background
     const mapImage = document.createElement('img');
-    mapImage.src = "https://png.pngtree.com/png-clipart/20230820/original/pngtree-dotted-world-map-dot-land-picture-image_8116382.png";
+    mapImage.src = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/World_map_with_points.svg/2560px-World_map_with_points.svg.png";
     mapImage.className = "w-full h-full object-contain object-center p-4";
     mapImage.style.mixBlendMode = "multiply"; // This helps blend the map with the background
     mapContainer.appendChild(mapImage);
