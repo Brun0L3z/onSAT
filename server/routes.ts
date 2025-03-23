@@ -9,10 +9,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Test route for Zoho token
   app.get("/api/zoho/test-token", async (req, res) => {
     try {
+      console.log("Testing Zoho token...");
       const token = await getZohoAccessToken();
+      console.log("Zoho token result:", !!token);
+      
       if (token) {
+        console.log("Zoho token test successful, returning success response");
         return res.json({ success: true, message: "Zoho authentication successful" });
       } else {
+        console.log("Zoho token not received, returning error response");
         return res.status(500).json({ success: false, message: "Failed to get Zoho access token" });
       }
     } catch (error) {
