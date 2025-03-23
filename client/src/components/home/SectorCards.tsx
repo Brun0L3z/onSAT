@@ -81,7 +81,7 @@ const SectorCard = ({ title, icon, description, details, imageSrc, videoId }: Se
               {title === "International Orgs" ? (
                 <div className="w-full flex justify-center mb-4">
                   <img 
-                    src="https://www.americanprogress.org/wp-content/uploads/sites/2/2012/02/racestereotypes_onpage.jpg" 
+                    src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop" 
                     alt="International Organizations" 
                     className="h-16 object-contain"
                   />

@@ -88,7 +88,7 @@ const TopFeaturesSection = () => {
       id: 6,
       title: "Predictive Maintenance",
       description: "Eliminate unexpected downtime with our predictive maintenance technology. Our system analyzes vehicle data to anticipate potential failures before they occur, allowing for scheduled repairs and maximizing fleet availability.",
-      image: "https://images.unsplash.com/photo-1597766325363-8c35ca76429d?q=80&w=1974&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=2070&auto=format&fit=crop",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
@@ -99,7 +99,7 @@ const TopFeaturesSection = () => {
       id: 7,
       title: "Route Optimization",
       description: "Maximize efficiency and reduce costs with intelligent route planning. Our advanced algorithms consider traffic patterns, fuel consumption, delivery schedules, and driver assignments to create the most efficient routes possible.",
-      image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1983&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1604357209793-fca5dca89f97?q=80&w=1964&auto=format&fit=crop",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <polyline points="9 18 15 12 9 6"></polyline>
@@ -123,7 +123,7 @@ const TopFeaturesSection = () => {
       id: 9,
       title: "Accident Reconstruction",
       description: "Gain comprehensive insights in post-accident scenarios with our detailed reconstruction capabilities. Using telematics data, our system creates precise timelines and visualizations of events to support insurance claims and investigations.",
-      image: "https://images.unsplash.com/photo-1566753323558-f4e0952af115?q=80&w=1921&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1590064661010-d542a53f2595?q=80&w=2070&auto=format&fit=crop",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <polyline points="23 4 23 10 17 10"></polyline>
