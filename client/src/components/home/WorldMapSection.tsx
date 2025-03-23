@@ -98,7 +98,7 @@ const WorldMapSection = () => {
 
     // Load Earth texture
     const textureLoader = new THREE.TextureLoader();
-    const earthTexture = textureLoader.load('https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg');
+    const earthTexture = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg');
     const earthMaterial = new THREE.MeshPhongMaterial({
       map: earthTexture,
       transparent: true,
