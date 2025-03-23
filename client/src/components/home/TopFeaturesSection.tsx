@@ -20,8 +20,8 @@ const TopFeaturesSection = () => {
   const features: Feature[] = [
     {
       id: 1,
-      title: "Satellite-Based Tracking Technology",
-      description: "Our cutting-edge satellite technology enables global fleet tracking with pinpoint accuracy, even in the most remote areas without cellular coverage. Maintain visibility of your assets anywhere in the world with secure and reliable connections.",
+      title: "Global Satellite Coverage",
+      description: "Track your assets anywhere in the world with our extensive satellite network coverage, ensuring connectivity even in the most remote and challenging environments where traditional cellular networks fail.",
       image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=2072&auto=format&fit=crop",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
@@ -35,31 +35,108 @@ const TopFeaturesSection = () => {
     },
     {
       id: 2,
-      title: "AI-Powered Predictive Analytics",
-      description: "Leverage advanced artificial intelligence to predict maintenance needs, optimize routes, and identify potential issues before they occur. Our AI system learns from your fleet's patterns to provide increasingly accurate insights over time.",
-      image: "https://images.unsplash.com/photo-1593720219276-0b1eacd0aef4?q=80&w=2061&auto=format&fit=crop",
+      title: "Off-Grid Tracking",
+      description: "Never lose sight of your assets with our advanced off-grid tracking capabilities. Our system maintains continuous monitoring in areas without cellular coverage, including oceans, deserts, and remote locations.",
+      image: "https://images.unsplash.com/photo-1493329025335-18542a61595f?q=80&w=1974&auto=format&fit=crop",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
-          <path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"></path>
+          <path d="M18 8h1a4 4 0 1 1 0 8h-1"></path>
+          <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+          <line x1="6" y1="1" x2="6" y2="4"></line>
+          <line x1="10" y1="1" x2="10" y2="4"></line>
+          <line x1="14" y1="1" x2="14" y2="4"></line>
         </svg>
       )
     },
     {
       id: 3,
-      title: "Advanced Anti-Theft Security",
-      description: "Protect your vehicles with multiple layers of security including remote immobilization, geofencing alerts, and instant theft notifications. Our recovery assistance has helped recover millions in stolen assets worldwide.",
-      image: "https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?q=80&w=1930&auto=format&fit=crop",
+      title: "Remote Immobilization",
+      description: "Take control of your fleet's security with our remote immobilization technology. Instantly disable vehicles in case of theft, unauthorized use, or security breaches with secure, encrypted commands from anywhere.",
+      image: "https://images.unsplash.com/photo-1609695813802-28930e906e38?q=80&w=1926&auto=format&fit=crop",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
         </svg>
       )
     },
     {
       id: 4,
-      title: "Real-Time Driver Behavior Monitoring",
-      description: "Enhance safety and reduce costs with comprehensive driver behavior analysis. Monitor acceleration, braking, cornering, and speed patterns to identify training opportunities and reduce wear and tear on your fleet.",
+      title: "AI-Powered Analytics",
+      description: "Harness the power of artificial intelligence to transform raw telematics data into actionable insights. Our advanced algorithms analyze patterns, predict maintenance needs, and identify optimization opportunities across your entire fleet.",
+      image: "https://images.unsplash.com/photo-1593720219276-0b1eacd0aef4?q=80&w=2061&auto=format&fit=crop",
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
+          <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+          <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+        </svg>
+      )
+    },
+    {
+      id: 5,
+      title: "Real-Time Alerts",
+      description: "Stay informed with instant notifications about critical events affecting your fleet. From security breaches to maintenance warnings, our system delivers timely alerts to designated personnel via SMS, email, or our mobile app.",
+      image: "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?q=80&w=1974&auto=format&fit=crop",
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      )
+    },
+    {
+      id: 6,
+      title: "Predictive Maintenance",
+      description: "Eliminate unexpected downtime with our predictive maintenance technology. Our system analyzes vehicle data to anticipate potential failures before they occur, allowing for scheduled repairs and maximizing fleet availability.",
+      image: "https://images.unsplash.com/photo-1597766325363-8c35ca76429d?q=80&w=1974&auto=format&fit=crop",
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+        </svg>
+      )
+    },
+    {
+      id: 7,
+      title: "Route Optimization",
+      description: "Maximize efficiency and reduce costs with intelligent route planning. Our advanced algorithms consider traffic patterns, fuel consumption, delivery schedules, and driver assignments to create the most efficient routes possible.",
+      image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1983&auto=format&fit=crop",
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      )
+    },
+    {
+      id: 8,
+      title: "Accident Prediction",
+      description: "Enhance fleet safety with our accident prediction system. By analyzing driving patterns, road conditions, and environmental factors, our AI can identify high-risk situations and alert drivers before incidents occur.",
       image: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=1964&auto=format&fit=crop",
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      )
+    },
+    {
+      id: 9,
+      title: "Accident Reconstruction",
+      description: "Gain comprehensive insights in post-accident scenarios with our detailed reconstruction capabilities. Using telematics data, our system creates precise timelines and visualizations of events to support insurance claims and investigations.",
+      image: "https://images.unsplash.com/photo-1566753323558-f4e0952af115?q=80&w=1921&auto=format&fit=crop",
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+      )
+    },
+    {
+      id: 10,
+      title: "Driver Behavior Analysis",
+      description: "Promote safer driving and reduce operational costs with comprehensive driver behavior monitoring. Track acceleration, braking, cornering, and speed patterns to identify training opportunities and improve overall fleet performance.",
+      image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070&auto=format&fit=crop",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
           <circle cx="12" cy="12" r="10"></circle>

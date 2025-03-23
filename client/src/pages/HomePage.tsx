@@ -20,12 +20,12 @@ const HomePage = () => {
       <div className="pt-32"> {/* Added padding to account for the overlapping cards */}
         <PartnerSection />
         <ServicesSection />
-        <TopFeaturesSection />
         <IndustriesSection />
         <SolutionsSection />
         <TestimonialsSection />
         <AboutSection />
         <WorldMapSection />
+        <TopFeaturesSection />
         <CtaSection />
       </div>
     </main>
