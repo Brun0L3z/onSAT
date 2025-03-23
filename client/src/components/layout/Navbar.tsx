@@ -1,56 +1,114 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { navLinks } from "@/lib/constants";
 import { GlassButton } from "@/components/ui/glass-button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeMenu, setActiveMenu] = useState<number | null>(null);
+  const menuRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
 
+    const handleClickOutside = (event: MouseEvent) => {
+      if (activeMenu !== null) {
+        const isClickInside = menuRefs.current[activeMenu]?.contains(event.target as Node);
+        if (!isClickInside) {
+          setActiveMenu(null);
+        }
+      }
+    };
+
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    document.addEventListener("mousedown", handleClickOutside);
+    
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [activeMenu]);
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
+  const toggleMegaMenu = (index: number) => {
+    setActiveMenu(activeMenu === index ? null : index);
+  };
+
   return (
     <nav 
       className={`fixed w-full z-50 py-4 transition-all duration-300 ${
-        isScrolled ? "bg-white bg-opacity-95 backdrop-blur-sm shadow-md" : ""
+        isScrolled ? "bg-white bg-opacity-95 backdrop-blur-sm shadow-md" : "bg-white/5 backdrop-blur-sm"
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-        <Link href="/" className="flex items-center">
-          <span className="text-primary font-bold text-2xl">
-            on<span className="text-secondary">SAT</span>
+        <Link href="/" className="flex items-center gap-2">
+          <img src="/images/onsat-logo.png" alt="onSAT Logo" className="h-10 w-auto" />
+          <span className={`font-bold text-2xl ${isScrolled ? 'text-primary' : 'text-white'}`}>
+            on<span className={isScrolled ? 'text-secondary' : 'text-blue-300'}>SAT</span>
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex space-x-8">
+        <div className="hidden md:flex items-center space-x-6">
           {navLinks.map((link, index) => (
-            <a
+            <div 
               key={index}
-              href={link.path}
-              className="font-medium hover:text-primary transition-colors"
+              ref={(el) => (menuRefs.current[index] = el)}
+              className="relative"
             >
-              {link.title}
-            </a>
+              <button
+                className={`font-medium px-2 py-1 rounded-md flex items-center gap-1 ${
+                  isScrolled ? 'text-gray-700 hover:text-primary' : 'text-white hover:text-blue-300'
+                } transition-colors`}
+                onClick={() => link.megaMenu ? toggleMegaMenu(index) : null}
+                onMouseEnter={() => link.megaMenu ? setActiveMenu(index) : null}
+              >
+                {link.title}
+                {link.megaMenu && <ChevronDown className="h-4 w-4" />}
+              </button>
+              
+              {/* Mega Menu */}
+              {link.megaMenu && activeMenu === index && (
+                <div 
+                  className="absolute left-0 mt-2 w-max bg-white rounded-lg shadow-xl p-6 grid grid-cols-3 gap-8 z-50"
+                  style={{ minWidth: '660px' }}
+                >
+                  {link.megaMenu.map((section, sectionIndex) => (
+                    <div key={sectionIndex} className="space-y-4">
+                      <h3 className="font-bold text-gray-800 pb-2 border-b border-gray-200">
+                        {section.title}
+                      </h3>
+                      <ul className="space-y-2">
+                        {section.items.map((item, itemIndex) => (
+                          <li key={itemIndex}>
+                            <a
+                              href={item.path}
+                              className="text-gray-600 hover:text-primary transition-colors block py-1"
+                            >
+                              {item.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
         </div>
 
         {/* Contact Button */}
         <div className="hidden md:block">
           <a href="#contact">
-            <GlassButton variant="outline" className={isScrolled ? "text-primary" : ""}>
+            <GlassButton variant="outline" className={isScrolled ? "text-primary" : "text-white border-white hover:text-blue-100"}>
               Get Started
             </GlassButton>
           </a>
@@ -59,30 +117,65 @@ const Navbar = () => {
         {/* Mobile Menu Button */}
         <button
           onClick={toggleMobileMenu}
-          className="md:hidden text-gray-800 focus:outline-none"
+          className="md:hidden focus:outline-none"
           aria-label="Toggle menu"
         >
           {isMobileMenuOpen ? (
-            <X className="h-6 w-6" />
+            <X className={`h-6 w-6 ${isScrolled ? 'text-gray-800' : 'text-white'}`} />
           ) : (
-            <Menu className="h-6 w-6" />
+            <Menu className={`h-6 w-6 ${isScrolled ? 'text-gray-800' : 'text-white'}`} />
           )}
         </button>
       </div>
 
       {/* Mobile Navigation Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white absolute top-full left-0 w-full shadow-lg py-4 px-4">
+        <div className="md:hidden bg-white absolute top-full left-0 w-full shadow-lg py-4 px-4 max-h-[80vh] overflow-y-auto">
           <div className="flex flex-col space-y-4">
             {navLinks.map((link, index) => (
-              <a
-                key={index}
-                href={link.path}
-                className="font-medium py-2 hover:text-primary transition-colors"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.title}
-              </a>
+              <div key={index} className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <a
+                    href={link.path}
+                    className="font-medium py-2 hover:text-primary transition-colors"
+                    onClick={() => !link.megaMenu && setIsMobileMenuOpen(false)}
+                  >
+                    {link.title}
+                  </a>
+                  {link.megaMenu && (
+                    <button 
+                      onClick={() => toggleMegaMenu(index)}
+                      className="p-1 rounded-full hover:bg-gray-100"
+                    >
+                      <ChevronDown className={`h-5 w-5 transition-transform ${activeMenu === index ? 'rotate-180' : ''}`} />
+                    </button>
+                  )}
+                </div>
+                
+                {/* Mobile Mega Menu */}
+                {link.megaMenu && activeMenu === index && (
+                  <div className="pl-4 space-y-4 py-2 border-l-2 border-blue-100">
+                    {link.megaMenu.map((section, sectionIndex) => (
+                      <div key={sectionIndex} className="space-y-2">
+                        <h3 className="font-semibold text-gray-700">{section.title}</h3>
+                        <ul className="space-y-1 pl-2">
+                          {section.items.map((item, itemIndex) => (
+                            <li key={itemIndex}>
+                              <a
+                                href={item.path}
+                                className="text-gray-600 hover:text-primary transition-colors block py-1 text-sm"
+                                onClick={() => setIsMobileMenuOpen(false)}
+                              >
+                                {item.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
             <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
               <GlassButton variant="default" size="lg" className="w-full">

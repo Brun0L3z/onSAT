@@ -1,4 +1,20 @@
-export const navLinks = [
+export interface NavMenuItem {
+  label: string;
+  path: string;
+}
+
+export interface MegaMenuSection {
+  title: string;
+  items: NavMenuItem[];
+}
+
+export interface NavLink {
+  title: string;
+  path: string;
+  megaMenu?: MegaMenuSection[];
+}
+
+export const navLinks: NavLink[] = [
   { 
     title: 'Services', 
     path: '#services',
