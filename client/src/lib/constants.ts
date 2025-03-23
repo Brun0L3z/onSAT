@@ -19,95 +19,95 @@ export const navLinks: NavLink[] = [
   { title: 'Home', path: '/' },
   { 
     title: 'Services', 
-    path: '#services',
+    path: '/services',
     megaMenu: [
       {
         title: 'Tracking Solutions',
         items: [
-          { label: 'Real-time GPS Tracking', path: '#', icon: 'map-pin' },
-          { label: 'Satellite Communication', path: '#', icon: 'satellite' },
-          { label: 'Asset Monitoring', path: '#', icon: 'boxes' },
+          { label: 'Real-time GPS Tracking', path: '/services#tracking', icon: 'map-pin' },
+          { label: 'Satellite Communication', path: '/services#satellite', icon: 'satellite' },
+          { label: 'Asset Monitoring', path: '/services#monitoring', icon: 'boxes' },
         ]
       },
       {
         title: 'Management Tools',
         items: [
-          { label: 'Fleet Dashboard', path: '#', icon: 'layout-dashboard' },
-          { label: 'Maintenance Scheduler', path: '#', icon: 'calendar' },
-          { label: 'Driver Management', path: '#', icon: 'user' },
+          { label: 'Fleet Dashboard', path: '/services#dashboard', icon: 'layout-dashboard' },
+          { label: 'Maintenance Scheduler', path: '/services#maintenance', icon: 'calendar' },
+          { label: 'Driver Management', path: '/services#driver', icon: 'user' },
         ]
       },
       {
         title: 'Security Features',
         items: [
-          { label: 'Theft Recovery', path: '#', icon: 'shield-alert' },
-          { label: 'Remote Immobilization', path: '#', icon: 'car' },
-          { label: 'Security Alerts', path: '#', icon: 'bell' },
+          { label: 'Theft Recovery', path: '/services#recovery', icon: 'shield-alert' },
+          { label: 'Remote Immobilization', path: '/services#immobilization', icon: 'car' },
+          { label: 'Security Alerts', path: '/services#alerts', icon: 'bell' },
         ]
       }
     ]
   },
   { 
     title: 'Industries', 
-    path: '#industries',
+    path: '/industries',
     megaMenu: [
       {
         title: 'Transportation',
         items: [
-          { label: 'Logistics & Shipping', path: '#', icon: 'truck' },
-          { label: 'Public Transit', path: '#', icon: 'bus' },
-          { label: 'Ride Sharing Services', path: '#', icon: 'car' },
+          { label: 'Logistics & Shipping', path: '/industries#logistics', icon: 'truck' },
+          { label: 'Public Transit', path: '/industries#transit', icon: 'bus' },
+          { label: 'Ride Sharing Services', path: '/industries#rideshare', icon: 'car' },
         ]
       },
       {
         title: 'Specialized Sectors',
         items: [
-          { label: 'Construction', path: '#', icon: 'hard-hat' },
-          { label: 'Agriculture', path: '#', icon: 'tractor' },
-          { label: 'Emergency Services', path: '#', icon: 'siren' },
+          { label: 'Construction', path: '/industries#construction', icon: 'hard-hat' },
+          { label: 'Agriculture', path: '/industries#agriculture', icon: 'tractor' },
+          { label: 'Emergency Services', path: '/industries#emergency', icon: 'siren' },
         ]
       },
       {
         title: 'Government & Public',
         items: [
-          { label: 'Law Enforcement', path: '#', icon: 'badge' },
-          { label: 'Military Transport', path: '#', icon: 'shield' },
-          { label: 'Utility Vehicles', path: '#', icon: 'truck-flatbed' },
+          { label: 'Law Enforcement', path: '/industries#law', icon: 'badge' },
+          { label: 'Military Transport', path: '/industries#military', icon: 'shield' },
+          { label: 'Utility Vehicles', path: '/industries#utility', icon: 'truck-flatbed' },
         ]
       }
     ]
   },
   { 
     title: 'Solutions', 
-    path: '#solutions',
+    path: '/solutions',
     megaMenu: [
       {
         title: 'Data & Analytics',
         items: [
-          { label: 'AI-Powered Insights', path: '#', icon: 'brain-circuit' },
-          { label: 'Predictive Maintenance', path: '#', icon: 'wrench' },
-          { label: 'Performance Reporting', path: '#', icon: 'bar-chart' },
+          { label: 'AI-Powered Insights', path: '/solutions#ai', icon: 'brain-circuit' },
+          { label: 'Predictive Maintenance', path: '/solutions#predictive', icon: 'wrench' },
+          { label: 'Performance Reporting', path: '/solutions#reporting', icon: 'bar-chart' },
         ]
       },
       {
         title: 'Connectivity',
         items: [
-          { label: 'Global Coverage', path: '#', icon: 'globe' },
-          { label: 'IoT Integration', path: '#', icon: 'chip' },
-          { label: 'Custom API Solutions', path: '#', icon: 'code' },
+          { label: 'Global Coverage', path: '/solutions#global', icon: 'globe' },
+          { label: 'IoT Integration', path: '/solutions#iot', icon: 'chip' },
+          { label: 'Custom API Solutions', path: '/solutions#api', icon: 'code' },
         ]
       },
       {
         title: 'Enterprise Solutions',
         items: [
-          { label: 'Large Fleet Management', path: '#', icon: 'layers' },
-          { label: 'Multi-location Tracking', path: '#', icon: 'map' },
-          { label: 'Custom Implementation', path: '#', icon: 'settings' },
+          { label: 'Large Fleet Management', path: '/solutions#large-fleet', icon: 'layers' },
+          { label: 'Multi-location Tracking', path: '/solutions#multi-location', icon: 'map' },
+          { label: 'Custom Implementation', path: '/solutions#custom', icon: 'settings' },
         ]
       }
     ]
   },
-  { title: 'About', path: '#about' },
+  { title: 'About', path: '/about' },
   { title: 'Contact', path: '/contact' },
 ];
 
@@ -317,24 +317,24 @@ export const globalOffices = [
 
 export const footerLinks = {
   solutions: [
-    { name: 'Satellite Tracking', href: '#' },
-    { name: 'AI Analytics', href: '#' },
-    { name: 'Fleet Security', href: '#' },
-    { name: 'Maintenance Management', href: '#' },
-    { name: 'Driver Safety', href: '#' },
+    { name: 'Satellite Tracking', href: '/services#satellite' },
+    { name: 'AI Analytics', href: '/solutions#ai' },
+    { name: 'Fleet Security', href: '/services#security' },
+    { name: 'Maintenance Management', href: '/services#maintenance' },
+    { name: 'Driver Safety', href: '/services#driver' },
   ],
   company: [
-    { name: 'About Us', href: '#about' },
-    { name: 'Careers', href: '#' },
-    { name: 'Press', href: '#' },
-    { name: 'Blog', href: '#' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'About Us', href: '/about' },
+    { name: 'Careers', href: '/about#careers' },
+    { name: 'Press', href: '/about#press' },
+    { name: 'Blog', href: '/about#blog' },
+    { name: 'Contact', href: '/contact' },
   ],
   legal: [
-    { name: 'Terms of Service', href: '#' },
-    { name: 'Privacy Policy', href: '#' },
-    { name: 'Cookie Policy', href: '#' },
-    { name: 'GDPR Compliance', href: '#' },
-    { name: 'Security', href: '#' },
+    { name: 'Terms of Service', href: '/terms' },
+    { name: 'Privacy Policy', href: '/privacy' },
+    { name: 'Cookie Policy', href: '/cookies' },
+    { name: 'GDPR Compliance', href: '/gdpr' },
+    { name: 'Security', href: '/security' },
   ],
 };

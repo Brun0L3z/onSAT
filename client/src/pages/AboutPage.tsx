@@ -1,0 +1,253 @@
+import { useEffect } from "react";
+import { stats, globalOffices } from "@/lib/constants";
+import { Button } from "@/components/ui/button";
+import { GlassButton } from "@/components/ui/glass-button";
+import { Card, CardContent } from "@/components/ui/card";
+
+export default function AboutPage() {
+  // Change navbar background on this page
+  useEffect(() => {
+    document.body.classList.add('about-page');
+    return () => {
+      document.body.classList.remove('about-page');
+    };
+  }, []);
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <div className="bg-primary text-white py-32 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <h1 className="text-5xl font-bold mb-8">About onSAT</h1>
+          <p className="text-xl max-w-3xl mb-10">
+            We're a global leader in fleet management and telematics solutions, dedicated to 
+            transforming how organizations track, secure, and optimize their vehicles and assets worldwide.
+          </p>
+          <GlassButton size="lg">Our Mission</GlassButton>
+        </div>
+      </div>
+
+      {/* Our Story Section */}
+      <div className="py-20 px-4 bg-white">
+        <div className="container mx-auto max-w-6xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">Our Story</h2>
+              <p className="text-lg text-gray-600 mb-6">
+                Founded in 2018, onSAT emerged from a simple yet powerful vision: to create a fleet management 
+                solution that works anywhere on the planet, regardless of infrastructure limitations.
+              </p>
+              <p className="text-lg text-gray-600 mb-6">
+                Our founders, with extensive backgrounds in satellite communications and artificial intelligence, 
+                recognized a critical gap in the market – existing solutions failed in remote areas of Africa and 
+                other developing regions where reliable connectivity was most needed.
+              </p>
+              <p className="text-lg text-gray-600">
+                Today, onSAT has grown into a global operation with a presence in over 35 countries, 
+                serving organizations from small businesses to multinational corporations and governments.
+                Our technology now tracks more than 250,000 vehicles worldwide, with particular strength
+                across Africa and developing markets.
+              </p>
+            </div>
+            <div className="relative h-[500px] bg-gray-200 rounded-xl overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop"
+                alt="Team meeting"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Stats Section */}
+      <div className="py-20 px-4 bg-gray-50">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">onSAT by the Numbers</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Our global impact continues to grow as we expand our reach and enhance our technology.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <Card key={index} className="text-center p-8 hover:shadow-md transition-shadow">
+                <CardContent className="p-0">
+                  <div className="text-4xl font-bold text-primary mb-2">{stat.value}</div>
+                  <div className="text-gray-600">{stat.label}</div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Values Section */}
+      <div className="py-20 px-4 bg-white">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Core Values</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              These principles guide everything we do, from product development to customer service.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div className="bg-gray-50 rounded-xl p-8 text-center">
+              <div className="h-16 w-16 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                <svg className="h-8 w-8 text-primary" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold mb-4">Innovation</h3>
+              <p className="text-gray-600">
+                We consistently push the boundaries of what's possible in fleet management 
+                technology, embracing new ideas and approaches to solve complex challenges.
+              </p>
+            </div>
+
+            <div className="bg-gray-50 rounded-xl p-8 text-center">
+              <div className="h-16 w-16 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                <svg className="h-8 w-8 text-primary" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold mb-4">Reliability</h3>
+              <p className="text-gray-600">
+                We build solutions that work consistently in the most challenging environments, 
+                understanding that our customers depend on our technology for critical operations.
+              </p>
+            </div>
+
+            <div className="bg-gray-50 rounded-xl p-8 text-center">
+              <div className="h-16 w-16 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                <svg className="h-8 w-8 text-primary" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold mb-4">Global Perspective</h3>
+              <p className="text-gray-600">
+                We design our solutions with a deep understanding of diverse markets and 
+                environments, ensuring they deliver value in any context around the world.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Leadership Section */}
+      <div className="py-20 px-4 bg-gray-50">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Leadership Team</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Meet the experienced professionals guiding onSAT's vision and growth.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="bg-white rounded-xl overflow-hidden shadow-md">
+              <div className="h-64 relative">
+                <img 
+                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop" 
+                  alt="CEO" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold mb-1">David Okonkwo</h3>
+                <p className="text-primary font-medium mb-4">Chief Executive Officer</p>
+                <p className="text-gray-600 mb-4">
+                  Former Director of Engineering at SpaceX with 15+ years experience in satellite communications.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl overflow-hidden shadow-md">
+              <div className="h-64 relative">
+                <img 
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1976&auto=format&fit=crop" 
+                  alt="CTO" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold mb-1">Sarah Nkosi</h3>
+                <p className="text-primary font-medium mb-4">Chief Technology Officer</p>
+                <p className="text-gray-600 mb-4">
+                  AI expert with PhD from MIT and previous leadership roles at Google AI and DeepMind.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl overflow-hidden shadow-md">
+              <div className="h-64 relative">
+                <img 
+                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070&auto=format&fit=crop" 
+                  alt="COO" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold mb-1">Michael Diallo</h3>
+                <p className="text-primary font-medium mb-4">Chief Operations Officer</p>
+                <p className="text-gray-600 mb-4">
+                  Former operations executive at Uber with expertise in scaling global logistics platforms.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Global Presence */}
+      <div className="py-20 px-4 bg-white">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Global Presence</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              With offices and operations spanning multiple continents, we provide localized support with global expertise.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {globalOffices.map((region, index) => (
+              <div key={index} className="bg-gray-50 rounded-xl p-6">
+                <h3 className="text-xl font-bold mb-4">{region.region}</h3>
+                <ul className="space-y-2 mb-6">
+                  {region.locations.map((location, idx) => (
+                    <li key={idx} className="flex items-center">
+                      <svg className="h-5 w-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                      {location}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      
+      {/* CTA Section */}
+      <div className="py-20 px-4 bg-primary text-white">
+        <div className="container mx-auto max-w-6xl text-center">
+          <h2 className="text-3xl font-bold mb-6">Join Our Team</h2>
+          <p className="text-xl max-w-3xl mx-auto mb-10">
+            We're always looking for talented individuals who are passionate about technology 
+            and making a difference in fleet management worldwide.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <GlassButton size="lg">View Open Positions</GlassButton>
+            <Button variant="outline" size="lg" className="bg-transparent border-white text-white hover:bg-white/10">
+              Our Culture
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

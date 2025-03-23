@@ -5,6 +5,10 @@ import { Toaster } from "@/components/ui/toaster";
 import NotFound from "@/pages/not-found";
 import HomePage from "@/pages/HomePage";
 import ContactPage from "@/pages/ContactPage";
+import ServicesPage from "@/pages/ServicesPage";
+import IndustriesPage from "@/pages/IndustriesPage";
+import SolutionsPage from "@/pages/SolutionsPage";
+import AboutPage from "@/pages/AboutPage";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
@@ -14,6 +18,10 @@ function Router() {
       <Navbar />
       <Switch>
         <Route path="/" component={HomePage} />
+        <Route path="/services" component={ServicesPage} />
+        <Route path="/industries" component={IndustriesPage} />
+        <Route path="/solutions" component={SolutionsPage} />
+        <Route path="/about" component={AboutPage} />
         <Route path="/contact" component={ContactPage} />
         <Route component={NotFound} />
       </Switch>
