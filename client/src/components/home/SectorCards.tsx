@@ -14,10 +14,6 @@ interface SectorCardProps {
 const SectorCard = ({ title, icon, description, details, imageSrc, videoId }: SectorCardProps) => {
   const [isFlipped, setIsFlipped] = useState(false);
 
-  const handleCardClick = () => {
-    setIsFlipped(!isFlipped);
-  };
-
   const handleVideoClick = (e: React.MouseEvent) => {
     e.stopPropagation(); // Prevent card from flipping back when clicking the button
     
@@ -60,7 +56,8 @@ const SectorCard = ({ title, icon, description, details, imageSrc, videoId }: Se
   return (
     <div 
       className="relative w-[290px] h-[400px] mx-auto cursor-pointer perspective-1000"
-      onClick={handleCardClick}
+      onMouseEnter={() => setIsFlipped(true)}
+      onMouseLeave={() => setIsFlipped(false)}
     >
       <div 
         className={`absolute inset-0 w-full h-full transform-style-3d transition-all duration-500 ${

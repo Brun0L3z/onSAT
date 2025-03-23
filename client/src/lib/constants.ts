@@ -1,8 +1,94 @@
 export const navLinks = [
-  { title: 'Home', path: '#home' },
-  { title: 'Services', path: '#services' },
-  { title: 'Industries', path: '#industries' },
-  { title: 'Solutions', path: '#solutions' },
+  { 
+    title: 'Services', 
+    path: '#services',
+    megaMenu: [
+      {
+        title: 'Tracking Solutions',
+        items: [
+          { label: 'Real-time GPS Tracking', path: '#' },
+          { label: 'Satellite Communication', path: '#' },
+          { label: 'Asset Monitoring', path: '#' },
+        ]
+      },
+      {
+        title: 'Management Tools',
+        items: [
+          { label: 'Fleet Dashboard', path: '#' },
+          { label: 'Maintenance Scheduler', path: '#' },
+          { label: 'Driver Management', path: '#' },
+        ]
+      },
+      {
+        title: 'Security Features',
+        items: [
+          { label: 'Theft Recovery', path: '#' },
+          { label: 'Remote Immobilization', path: '#' },
+          { label: 'Security Alerts', path: '#' },
+        ]
+      }
+    ]
+  },
+  { 
+    title: 'Industries', 
+    path: '#industries',
+    megaMenu: [
+      {
+        title: 'Transportation',
+        items: [
+          { label: 'Logistics & Shipping', path: '#' },
+          { label: 'Public Transit', path: '#' },
+          { label: 'Ride Sharing Services', path: '#' },
+        ]
+      },
+      {
+        title: 'Specialized Sectors',
+        items: [
+          { label: 'Construction', path: '#' },
+          { label: 'Agriculture', path: '#' },
+          { label: 'Emergency Services', path: '#' },
+        ]
+      },
+      {
+        title: 'Government & Public',
+        items: [
+          { label: 'Law Enforcement', path: '#' },
+          { label: 'Military Transport', path: '#' },
+          { label: 'Utility Vehicles', path: '#' },
+        ]
+      }
+    ]
+  },
+  { 
+    title: 'Solutions', 
+    path: '#solutions',
+    megaMenu: [
+      {
+        title: 'Data & Analytics',
+        items: [
+          { label: 'AI-Powered Insights', path: '#' },
+          { label: 'Predictive Maintenance', path: '#' },
+          { label: 'Performance Reporting', path: '#' },
+        ]
+      },
+      {
+        title: 'Connectivity',
+        items: [
+          { label: 'Global Coverage', path: '#' },
+          { label: 'IoT Integration', path: '#' },
+          { label: 'Custom API Solutions', path: '#' },
+        ]
+      },
+      {
+        title: 'Enterprise Solutions',
+        items: [
+          { label: 'Large Fleet Management', path: '#' },
+          { label: 'Multi-location Tracking', path: '#' },
+          { label: 'Custom Implementation', path: '#' },
+        ]
+      }
+    ]
+  },
   { title: 'About', path: '#about' },
   { title: 'Contact', path: '#contact' },
 ];
@@ -19,7 +105,7 @@ export const heroSlides = [
     description: 'Get comprehensive insights into your fleet operations with our state-of-the-art telematics solutions.',
   },
   {
-    image: 'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80',
+    image: 'https://images.unsplash.com/photo-1614642264762-d0a3b8bf3700?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80',
     title: 'AI-Powered Fleet Management',
     description: 'Leverage artificial intelligence to optimize routes, improve driver safety, and reduce operational costs.',
   },
