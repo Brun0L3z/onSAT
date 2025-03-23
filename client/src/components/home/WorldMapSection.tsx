@@ -32,16 +32,16 @@ const WorldMapSection = () => {
     }
   };
 
-  // Define custom marker positions for the new Wikipedia map image
+  // Define custom marker positions for OpenStreetMap
   const customLocations = [
-    { name: 'USA', x: 20, y: 38 },
-    { name: 'Canada', x: 19, y: 27 },
-    { name: 'South Africa', x: 52.5, y: 72 },
-    { name: 'Cameroon', x: 47.5, y: 57 },
-    { name: 'Ivory Coast', x: 43, y: 57 },
-    { name: 'Gabon', x: 47, y: 62 },
-    { name: 'Congo', x: 49, y: 61 },
-    { name: 'Dubai, UAE', x: 58, y: 47 }
+    { name: 'USA', x: 20, y: 40 },
+    { name: 'Canada', x: 19, y: 28 },
+    { name: 'South Africa', x: 54, y: 75 },
+    { name: 'Cameroon', x: 48, y: 58 },
+    { name: 'Ivory Coast', x: 43, y: 58 },
+    { name: 'Gabon', x: 47, y: 61 },
+    { name: 'Congo', x: 49, y: 60 },
+    { name: 'Dubai, UAE', x: 60, y: 48 }
   ];
 
   useEffect(() => {
@@ -56,12 +56,18 @@ const WorldMapSection = () => {
     const mapContainer = document.createElement('div');
     mapContainer.className = "relative w-full h-full rounded-lg overflow-hidden bg-gradient-to-b from-blue-50 to-blue-100";
     
-    // Add the dotted world map image with a clean background
-    const mapImage = document.createElement('img');
-    mapImage.src = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/World_map_with_points.svg/2560px-World_map_with_points.svg.png";
-    mapImage.className = "w-full h-full object-contain object-center p-4";
-    mapImage.style.mixBlendMode = "multiply"; // This helps blend the map with the background
-    mapContainer.appendChild(mapImage);
+    // Create an iframe to embed OpenStreetMap
+    const mapIframe = document.createElement('iframe');
+    mapIframe.width = "100%";
+    mapIframe.height = "100%";
+    mapIframe.frameBorder = "0";
+    mapIframe.scrolling = "no";
+    mapIframe.marginHeight = "0";
+    mapIframe.marginWidth = "0";
+    mapIframe.src = "https://www.openstreetmap.org/export/embed.html?bbox=-160%2C-60%2C160%2C80&amp;layer=mapnik&amp;marker=0%2C0";
+    mapIframe.style.border = "none";
+    mapIframe.style.borderRadius = "8px";
+    mapContainer.appendChild(mapIframe);
     
     // Add custom positioned markers
     customLocations.forEach((location) => {
