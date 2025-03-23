@@ -17,6 +17,7 @@ export interface NavLink {
 
 export const navLinks: NavLink[] = [
   { title: 'Home', path: '/' },
+  { title: 'About Us', path: '/about' },
   { 
     title: 'Services', 
     path: '/services',
@@ -107,8 +108,7 @@ export const navLinks: NavLink[] = [
       }
     ]
   },
-  { title: 'About', path: '/about' },
-  { title: 'Contact', path: '/contact' },
+  { title: 'Contact Us', path: '/contact' },
 ];
 
 export const heroSlides = [
@@ -328,7 +328,7 @@ export const footerLinks = {
     { name: 'Careers', href: '/about#careers' },
     { name: 'Press', href: '/about#press' },
     { name: 'Blog', href: '/about#blog' },
-    { name: 'Contact', href: '/contact' },
+    { name: 'Contact Us', href: '/contact' },
   ],
   legal: [
     { name: 'Terms of Service', href: '/terms' },
