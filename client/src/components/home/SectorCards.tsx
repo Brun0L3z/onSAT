@@ -71,16 +71,29 @@ const SectorCard = ({ title, icon, description, details, imageSrc, videoId }: Se
             className="absolute inset-0 w-full h-full bg-cover bg-center bg-navy-900"
             style={{ backgroundImage: `url(${imageSrc})` }}
           >
-            {/* Dark overlay for better text visibility */}
-            <div className="absolute inset-0 bg-navy-900/60 backdrop-blur-sm"></div>
+            {/* Dark gradient overlay for better text visibility */}
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/60 to-navy-900/30"></div>
           </div>
           
           {/* Content */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-white">
-            <div className="text-blue-400 mb-4">
-              {icon}
+          <div className="absolute inset-0 flex flex-col items-center justify-between p-6 text-white">
+            <div className="w-full">
+              {title === "International Orgs" ? (
+                <div className="w-full flex justify-center mb-4">
+                  <img 
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/United_Nations_light_blue_logo.svg/1200px-United_Nations_light_blue_logo.svg.png" 
+                    alt="UN Logo" 
+                    className="h-16 object-contain"
+                  />
+                </div>
+              ) : (
+                <div className="text-blue-400 mb-4 flex justify-center">
+                  {icon}
+                </div>
+              )}
             </div>
-            <h3 className="text-xl font-medium mb-4 text-center text-blue-400">{title}</h3>
+            
+            <h3 className="text-xl font-medium mt-auto text-center text-blue-400">{title}</h3>
           </div>
         </div>
         

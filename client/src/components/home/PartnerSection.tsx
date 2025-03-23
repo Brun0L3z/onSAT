@@ -1,51 +1,65 @@
 import { motion } from "framer-motion";
 import { useInViewAnimation } from "@/lib/animations";
 
-const partnerLogos = Array(6).fill(null);
+const mediaLogos = [
+  {
+    name: "CNN",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/CNN.svg/1200px-CNN.svg.png"
+  },
+  {
+    name: "BBC",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/BBC_News_Collection_logo.png/800px-BBC_News_Collection_logo.png"
+  },
+  {
+    name: "DW",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Deutsche_Welle_symbol_2012.svg/1200px-Deutsche_Welle_symbol_2012.svg.png"
+  },
+  {
+    name: "Africa News",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/c/c5/Logo_Africanews.svg"
+  },
+  {
+    name: "Business Insider",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Business_Insider_logo.svg/1200px-Business_Insider_logo.svg.png"
+  },
+  {
+    name: "CRTV",
+    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/b/b3/Logo_of_Cameroon_radio_television_%28CRTV%29.svg/800px-Logo_of_Cameroon_radio_television_%28CRTV%29.svg.png"
+  }
+];
 
 const PartnerSection = () => {
-  useInViewAnimation('.partner-logo');
+  useInViewAnimation('.media-logo');
   
   return (
-    <section className="py-12 bg-white">
+    <section className="py-16 bg-white">
       <div className="container mx-auto px-4 md:px-6">
-        <motion.p 
-          className="text-center text-gray-500 mb-8 partner-logo"
+        <motion.h2
+          className="text-center text-2xl font-semibold text-gray-800 mb-10 media-logo"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          Trusted by leading companies worldwide
-        </motion.p>
+          As Seen On The Media
+        </motion.h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center justify-items-center">
-          {partnerLogos.map((_, index) => (
+          {mediaLogos.map((media, index) => (
             <motion.div
               key={index}
-              className="partner-logo opacity-0"
+              className="media-logo opacity-0"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
             >
-              <svg 
-                className="h-8 w-28 opacity-60 hover:opacity-100 transition-opacity" 
-                viewBox="0 0 120 40" 
-                fill="none" 
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <rect width="120" height="40" rx="4" fill="#f1f5f9" />
-                <text 
-                  x="60" 
-                  y="24" 
-                  fontFamily="Arial" 
-                  fontSize="12" 
-                  fill="#64748b" 
-                  textAnchor="middle"
-                >
-                  PARTNER
-                </text>
-              </svg>
+              <div className="h-16 w-full flex items-center justify-center px-4">
+                <img 
+                  src={media.logo} 
+                  alt={`${media.name} logo`} 
+                  className="max-h-full max-w-full object-contain opacity-70 hover:opacity-100 transition-opacity"
+                />
+              </div>
             </motion.div>
           ))}
         </div>
