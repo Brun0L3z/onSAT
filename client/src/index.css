@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Custom colors */
+@layer utilities {
+  .bg-navy-900 {
+    background-color: #0f1f38;
+  }
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;

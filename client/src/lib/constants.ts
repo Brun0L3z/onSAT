@@ -257,19 +257,24 @@ export const contactInfo = [
 export const globalOffices = [
   {
     region: 'North America',
-    locations: ['San Francisco, CA', 'New York, NY'],
+    locations: ['USA', 'Canada'],
+    coordinates: [{ lat: 37.09, lng: -95.71 }, { lat: 56.13, lng: -106.35 }]
   },
   {
-    region: 'Europe',
-    locations: ['London, UK', 'Berlin, Germany'],
-  },
-  {
-    region: 'Asia Pacific',
-    locations: ['Singapore', 'Tokyo, Japan'],
+    region: 'Africa',
+    locations: ['South Africa', 'Cameroon', 'Ivory Coast', 'Gabon', 'Congo'],
+    coordinates: [
+      { lat: -30.56, lng: 22.94 }, 
+      { lat: 7.37, lng: 12.35 }, 
+      { lat: 7.54, lng: -5.55 },
+      { lat: -0.80, lng: 11.61 },
+      { lat: -0.23, lng: 15.83 }
+    ]
   },
   {
     region: 'Middle East',
     locations: ['Dubai, UAE'],
+    coordinates: [{ lat: 25.20, lng: 55.27 }]
   },
 ];
 

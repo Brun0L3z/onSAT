@@ -68,34 +68,32 @@ const SectorCard = ({ title, icon, description, details, imageSrc, videoId }: Se
         <div className="absolute inset-0 backface-hidden rounded-lg overflow-hidden shadow-lg">
           {/* Card with background image */}
           <div 
-            className="absolute inset-0 w-full h-full bg-cover bg-center"
-            style={{ backgroundImage: `url(${imageSrc})` }}
+            className="absolute inset-0 w-full h-full bg-cover bg-center bg-navy-900"
           >
-            {/* Overlay for better text visibility */}
-            <div className="absolute inset-0 bg-black/50"></div>
+            {/* No overlay needed since we're using a solid color */}
           </div>
           
           {/* Content */}
-          <div className="absolute inset-0 flex flex-col items-center justify-end p-6 text-white">
-            <div className="rounded-full bg-white/20 p-3 mb-4 backdrop-blur-sm">
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-white">
+            <div className="text-blue-400 mb-4">
               {icon}
             </div>
-            <h3 className="text-xl font-medium mb-2 text-center">{title}</h3>
+            <h3 className="text-xl font-medium mb-4 text-center text-blue-400">{title}</h3>
           </div>
         </div>
         
         {/* Back of the card */}
-        <div className="absolute inset-0 backface-hidden rounded-lg overflow-hidden bg-gradient-to-br from-primary to-primary/80 text-white p-6 rotate-y-180 shadow-lg flex flex-col">
-          <h3 className="text-xl font-bold mb-4 text-center">{title}</h3>
-          <p className="text-white/90 text-sm flex-grow">{details}</p>
+        <div className="absolute inset-0 backface-hidden rounded-lg overflow-hidden bg-navy-900 text-white p-6 rotate-y-180 shadow-lg flex flex-col">
+          <h3 className="text-xl font-medium mb-4 text-center text-blue-400">{title}</h3>
+          <p className="text-white text-sm flex-grow text-center">{description}</p>
           <div className="mt-4 flex justify-center">
             <GlassButton 
               variant="outline" 
               size="sm" 
               onClick={handleVideoClick}
-              className="flex items-center gap-2"
+              className="flex items-center gap-2 text-blue-400 border-blue-400 hover:bg-blue-900/30"
             >
-              <Play className="h-4 w-4" /> Watch How
+              <Play className="h-4 w-4" /> Watch Video
             </GlassButton>
           </div>
         </div>
@@ -108,32 +106,32 @@ const SectorCards = () => {
   const sectors = [
     {
       title: "Individuals",
-      icon: <Users className="h-6 w-6" />,
-      description: "Personalized tracking and security solutions for everyday needs",
+      icon: <Users className="h-8 w-8" />,
+      description: "Track your personal vehicles with military-grade security and real-time monitoring.",
       details: "We offer personal vehicle tracking, real-time location monitoring, and emergency assistance services tailored for individual customers seeking peace of mind.",
       imageSrc: "https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
       videoId: "dQw4w9WgXcQ" // Example YouTube video ID
     },
     {
       title: "Businesses",
-      icon: <Building className="h-6 w-6" />,
-      description: "Comprehensive fleet management solutions for enterprises",
+      icon: <Building className="h-8 w-8" />,
+      description: "Optimize your vehicle fleet with comprehensive tracking, analytics and management tools.",
       details: "Our advanced analytics, fuel monitoring, and driver behavior tracking help businesses optimize operations and reduce fleet management costs.",
       imageSrc: "https://images.unsplash.com/photo-1564069114553-7215e1ff1890?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
       videoId: "XIMLoLxmTDw" // Example YouTube video ID
     },
     {
       title: "Governments",
-      icon: <Landmark className="h-6 w-6" />,
-      description: "Secure infrastructure for official and emergency vehicles",
+      icon: <Landmark className="h-8 w-8" />,
+      description: "Secure monitoring for official vehicles with encrypted communications and priority support.",
       details: "We provide high-security tracking systems for government agencies with advanced encryption and priority satellite communications.",
       imageSrc: "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
       videoId: "9bZkp7q19f0" // Example YouTube video ID
     },
     {
       title: "International Orgs",
-      icon: <Globe className="h-6 w-6" />,
-      description: "Global solutions for cross-border operations and logistics",
+      icon: <Globe className="h-8 w-8" />,
+      description: "Global coverage for cross-border operations with reliable tracking anywhere on Earth.",
       details: "Our global satellite coverage ensures uninterrupted tracking for international humanitarian missions and cross-border operations.",
       imageSrc: "https://images.unsplash.com/photo-1512076249812-fd58fb2c7c28?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
       videoId: "jNQXAC9IVRw" // Example YouTube video ID
