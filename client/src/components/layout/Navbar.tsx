@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { navLinks } from "@/lib/constants";
 import { GlassButton } from "@/components/ui/glass-button";
 import { Menu, X, ChevronDown } from "lucide-react";
+import { LanguageSwitcher } from "@/components/ui/language-switcher";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -105,8 +106,9 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Contact Button */}
-        <div className="hidden md:block">
+        {/* Language Switcher and Contact Button */}
+        <div className="hidden md:flex items-center gap-4">
+          <LanguageSwitcher className={isScrolled ? "text-primary" : "text-white"} />
           <a href="#contact">
             <GlassButton variant="outline" className={isScrolled ? "text-primary" : "text-white border-white hover:text-blue-100"}>
               Get Started
