@@ -5,11 +5,13 @@ import { GlassButton } from "@/components/ui/glass-button";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import * as LucideIcons from "lucide-react";
+import { ZohoForm } from "@/components/ui/zoho-form";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<number | null>(null);
+  const [isZohoFormOpen, setIsZohoFormOpen] = useState(false);
   const menuRefs = useRef<Array<HTMLDivElement | null>>([]);
   
   // Dynamic icon rendering function
@@ -126,11 +128,13 @@ const Navbar = () => {
         {/* Language Switcher and Contact Button */}
         <div className="hidden md:flex items-center gap-4">
           <LanguageSwitcher className={isScrolled ? "text-primary" : "text-white"} />
-          <a href="#contact">
-            <GlassButton variant="outline" className={isScrolled ? "text-primary" : "text-white border-white hover:text-blue-100"}>
-              Get Started
-            </GlassButton>
-          </a>
+          <GlassButton 
+            variant="outline" 
+            className={isScrolled ? "text-primary" : "text-white border-white hover:text-blue-100"}
+            onClick={() => setIsZohoFormOpen(true)}
+          >
+            Get Started
+          </GlassButton>
         </div>
 
         {/* Mobile Menu Button */}
@@ -201,14 +205,23 @@ const Navbar = () => {
               <h3 className="font-semibold text-gray-700 mb-2">Language</h3>
               <LanguageSwitcher className="text-gray-700" />
             </div>
-            <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
-              <GlassButton variant="default" size="lg" className="w-full">
-                Get Started
-              </GlassButton>
-            </a>
+            <GlassButton 
+              variant="default" 
+              size="lg" 
+              className="w-full" 
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                setIsZohoFormOpen(true);
+              }}
+            >
+              Get Started
+            </GlassButton>
           </div>
         </div>
       )}
+      
+      {/* Zoho Form Dialog */}
+      <ZohoForm open={isZohoFormOpen} onOpenChange={setIsZohoFormOpen} />
     </nav>
   );
 };
