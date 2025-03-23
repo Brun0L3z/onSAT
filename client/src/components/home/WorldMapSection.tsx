@@ -106,7 +106,7 @@ const WorldMapSection = () => {
             dot.style.height = `${dotSize}px`;
             dot.style.left = `${(x + randomOffsetX) * (mapWidth / 100)}px`;
             dot.style.top = `${(y + randomOffsetY) * (mapHeight / 100)}px`;
-            dot.style.opacity = Math.random() * 0.5 + 0.3; // Random opacity for depth effect
+            dot.style.opacity = (Math.random() * 0.5 + 0.3).toString(); // Random opacity for depth effect
             
             dotsContainer.appendChild(dot);
           }

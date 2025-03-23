@@ -111,7 +111,7 @@ export const navLinks: NavLink[] = [
 
 export const heroSlides = [
   {
-    image: 'https://news.mit.edu/sites/default/files/images/202106/MIT-Global-Broadband-01-PRESS.jpg',
+    image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80',
     title: 'Secure Your Fleet with Advanced AI & Satellite Technology',
     description: 'onSAT delivers premium fleet management solutions powered by cutting-edge technology to optimize operations and enhance security worldwide.',
   },
