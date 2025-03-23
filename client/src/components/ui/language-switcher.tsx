@@ -97,7 +97,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className })
   };
 
   return (
-    <div className={cn("relative", className)}>
+    <div ref={languageSwitcherRef} className={cn("relative", className)}>
       <button
         aria-label="Select language"
         className={cn(
