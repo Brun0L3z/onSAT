@@ -28,12 +28,10 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-        <Link href="/">
-          <a className="flex items-center">
-            <span className="text-primary font-bold text-2xl">
-              on<span className="text-secondary">SAT</span>
-            </span>
-          </a>
+        <Link href="/" className="flex items-center">
+          <span className="text-primary font-bold text-2xl">
+            on<span className="text-secondary">SAT</span>
+          </span>
         </Link>
 
         {/* Desktop Navigation */}

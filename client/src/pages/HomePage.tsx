@@ -1,4 +1,5 @@
 import HeroSlider from "@/components/home/HeroSlider";
+import SectorCards from "@/components/home/SectorCards";
 import PartnerSection from "@/components/home/PartnerSection";
 import ServicesSection from "@/components/home/ServicesSection";
 import IndustriesSection from "@/components/home/IndustriesSection";
@@ -9,18 +10,22 @@ import ContactSection from "@/components/home/ContactSection";
 import CtaSection from "@/components/home/CtaSection";
 
 const HomePage = () => {
-
   return (
     <main className="overflow-hidden">
-      <HeroSlider />
-      <PartnerSection />
-      <ServicesSection />
-      <IndustriesSection />
-      <SolutionsSection />
-      <TestimonialsSection />
-      <AboutSection />
-      <ContactSection />
-      <CtaSection />
+      <div className="relative">
+        <HeroSlider />
+        <SectorCards />
+      </div>
+      <div className="pt-24"> {/* Added padding to account for the overlapping cards */}
+        <PartnerSection />
+        <ServicesSection />
+        <IndustriesSection />
+        <SolutionsSection />
+        <TestimonialsSection />
+        <AboutSection />
+        <ContactSection />
+        <CtaSection />
+      </div>
     </main>
   );
 };

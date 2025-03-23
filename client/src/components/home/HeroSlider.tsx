@@ -19,7 +19,7 @@ const HeroSlider = () => {
   }, [nextSlide]);
 
   return (
-    <section id="home" className="relative h-screen w-full overflow-hidden">
+    <section id="home" className="relative h-[700px] md:h-[800px] w-full overflow-hidden">
       {heroSlides.map((slide, index) => (
         <div
           key={index}
@@ -44,7 +44,7 @@ const HeroSlider = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.5 }}
-            className="max-w-3xl text-white pt-20"
+            className="max-w-3xl text-white pt-10 md:pt-0" 
           >
             <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-4">
               {heroSlides[currentSlide].title}
@@ -69,7 +69,7 @@ const HeroSlider = () => {
       </div>
 
       {/* Slider Navigation */}
-      <div className="absolute bottom-8 left-0 right-0 flex justify-center space-x-3 z-10">
+      <div className="absolute bottom-36 md:bottom-28 left-0 right-0 flex justify-center space-x-3 z-10">
         {heroSlides.map((_, index) => (
           <button
             key={index}
