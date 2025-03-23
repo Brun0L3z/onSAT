@@ -10,7 +10,7 @@ const CaseStudiesSection = () => {
   const [activeCase, setActiveCase] = useState(caseStudies[0].id);
   
   // Initialize animation
-  useInViewAnimation(".case-item");
+  useInViewAnimation(".case-item", { threshold: 0.1 });
 
   const activeStudy = caseStudies.find(study => study.id === activeCase);
 
