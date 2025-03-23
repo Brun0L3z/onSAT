@@ -89,12 +89,14 @@ const SectorCard = ({ title, icon, description, details, imageSrc, videoId }: Se
           <h3 className="text-xl font-medium mb-6 text-center text-blue-400">{title}</h3>
           <p className="text-white text-sm mb-6 text-center">{description}</p>
           <div className="flex justify-center">
-            <button 
+            <GlassButton 
               onClick={handleVideoClick}
-              className="glass-button flex items-center gap-2 text-blue-400 border border-blue-400 px-4 py-2 rounded-md hover:bg-blue-400/10 backdrop-blur-sm"
+              variant="navy"
+              size="sm"
+              className="flex items-center gap-2"
             >
               <Play className="h-4 w-4" /> Watch Video
-            </button>
+            </GlassButton>
           </div>
         </div>
       </div>
