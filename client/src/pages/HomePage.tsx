@@ -16,7 +16,7 @@ const HomePage = () => {
         <HeroSlider />
         <SectorCards />
       </div>
-      <div className="pt-24"> {/* Added padding to account for the overlapping cards */}
+      <div className="pt-32"> {/* Added padding to account for the overlapping cards */}
         <PartnerSection />
         <ServicesSection />
         <IndustriesSection />

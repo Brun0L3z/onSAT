@@ -19,7 +19,7 @@ const HeroSlider = () => {
   }, [nextSlide]);
 
   return (
-    <section id="home" className="relative h-[700px] md:h-[800px] w-full overflow-hidden">
+    <section id="home" className="relative h-screen w-full overflow-hidden">
       {heroSlides.map((slide, index) => (
         <div
           key={index}
