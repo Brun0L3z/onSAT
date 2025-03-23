@@ -32,16 +32,16 @@ const WorldMapSection = () => {
     }
   };
 
-  // Define custom marker positions for better placement
+  // Define custom marker positions for the new map image
   const customLocations = [
-    { name: 'USA', x: 22, y: 41 },
-    { name: 'Canada', x: 22, y: 33 },
-    { name: 'South Africa', x: 55, y: 72 },
-    { name: 'Cameroon', x: 50, y: 55 },
-    { name: 'Ivory Coast', x: 47, y: 54 },
-    { name: 'Gabon', x: 50, y: 59 },
-    { name: 'Congo', x: 52, y: 57 },
-    { name: 'Dubai, UAE', x: 59, y: 48 }
+    { name: 'USA', x: 25, y: 40 },
+    { name: 'Canada', x: 25, y: 30 },
+    { name: 'South Africa', x: 55, y: 70 },
+    { name: 'Cameroon', x: 50, y: 57 },
+    { name: 'Ivory Coast', x: 46, y: 57 },
+    { name: 'Gabon', x: 49, y: 60 },
+    { name: 'Congo', x: 51, y: 58 },
+    { name: 'Dubai, UAE', x: 60, y: 50 }
   ];
 
   useEffect(() => {
@@ -52,73 +52,16 @@ const WorldMapSection = () => {
     
     if (!mapRef.current) return;
     
-    // Create dotted world map container
+    // Create world map container
     const mapContainer = document.createElement('div');
-    mapContainer.className = "relative w-full h-full bg-blue-900 rounded-lg overflow-hidden";
+    mapContainer.className = "relative w-full h-full rounded-lg overflow-hidden bg-gradient-to-b from-blue-50 to-blue-100";
     
-    // Generate dots for the world map
-    const generateDots = () => {
-      const mapWidth = mapRef.current?.clientWidth || 800;
-      const mapHeight = mapRef.current?.clientHeight || 400;
-      
-      // World map rough shape coordinates (simplified)
-      const worldMapCoordinates = [
-        // North America
-        {startX: 10, endX: 30, startY: 20, endY: 45, density: 0.7},
-        // South America
-        {startX: 25, endX: 35, startY: 45, endY: 80, density: 0.7},
-        // Europe & Africa
-        {startX: 40, endX: 55, startY: 20, endY: 75, density: 0.7},
-        // Asia
-        {startX: 55, endX: 85, startY: 15, endY: 65, density: 0.6},
-        // Australia
-        {startX: 75, endX: 90, startY: 65, endY: 85, density: 0.7},
-      ];
-
-      const dotsContainer = document.createElement('div');
-      dotsContainer.className = "absolute inset-0";
-      
-      worldMapCoordinates.forEach(region => {
-        const { startX, endX, startY, endY, density } = region;
-        const regionWidth = endX - startX;
-        const regionHeight = endY - startY;
-        
-        // Calculate number of dots based on region size and density
-        const dotsPerRow = Math.floor(regionWidth * 0.8);
-        const dotsPerCol = Math.floor(regionHeight * 0.8);
-        
-        for (let i = 0; i < dotsPerRow; i++) {
-          for (let j = 0; j < dotsPerCol; j++) {
-            // Skip some dots based on density to create a more natural look
-            if (Math.random() > density) continue;
-            
-            const dotSize = Math.random() < 0.3 ? 2 : 1.5;
-            const x = startX + (i * (regionWidth / dotsPerRow));
-            const y = startY + (j * (regionHeight / dotsPerCol));
-            
-            // Add some randomness to dot positions
-            const randomOffsetX = (Math.random() - 0.5) * 2;
-            const randomOffsetY = (Math.random() - 0.5) * 2;
-            
-            const dot = document.createElement('div');
-            dot.className = "absolute rounded-full bg-blue-300";
-            dot.style.width = `${dotSize}px`;
-            dot.style.height = `${dotSize}px`;
-            dot.style.left = `${(x + randomOffsetX) * (mapWidth / 100)}px`;
-            dot.style.top = `${(y + randomOffsetY) * (mapHeight / 100)}px`;
-            dot.style.opacity = (Math.random() * 0.5 + 0.3).toString(); // Random opacity for depth effect
-            
-            dotsContainer.appendChild(dot);
-          }
-        }
-      });
-      
-      return dotsContainer;
-    };
-    
-    // Create the dotted world map
-    const dotsMap = generateDots();
-    mapContainer.appendChild(dotsMap);
+    // Add the dotted world map image with a clean background
+    const mapImage = document.createElement('img');
+    mapImage.src = "https://png.pngtree.com/png-clipart/20230820/original/pngtree-dotted-world-map-dot-land-picture-image_8116382.png";
+    mapImage.className = "w-full h-full object-contain object-center p-4";
+    mapImage.style.mixBlendMode = "multiply"; // This helps blend the map with the background
+    mapContainer.appendChild(mapImage);
     
     // Add custom positioned markers
     customLocations.forEach((location) => {
