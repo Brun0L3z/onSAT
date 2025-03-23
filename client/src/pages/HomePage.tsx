@@ -7,6 +7,7 @@ import SolutionsSection from "@/components/home/SolutionsSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import AboutSection from "@/components/home/AboutSection";
 import WorldMapSection from "@/components/home/WorldMapSection";
+import TopFeaturesSection from "@/components/home/TopFeaturesSection";
 import CtaSection from "@/components/home/CtaSection";
 
 const HomePage = () => {
@@ -19,6 +20,7 @@ const HomePage = () => {
       <div className="pt-32"> {/* Added padding to account for the overlapping cards */}
         <PartnerSection />
         <ServicesSection />
+        <TopFeaturesSection />
         <IndustriesSection />
         <SolutionsSection />
         <TestimonialsSection />
