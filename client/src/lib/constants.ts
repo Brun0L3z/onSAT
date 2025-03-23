@@ -165,7 +165,7 @@ export const industryItems = [
     icon: 'truck',
     title: 'Logistics',
     description: 'Optimize your fleet operations with real-time tracking and advanced analytics.',
-    image: 'https://images.unsplash.com/photo-1609520505218-7421fc67e75d?q=80&w=1974&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=2070&auto=format&fit=crop'
   },
   {
     icon: 'school',
@@ -201,13 +201,13 @@ export const industryItems = [
     icon: 'building',
     title: 'Construction',
     description: 'Track and manage construction equipment and vehicles efficiently.',
-    image: 'https://images.unsplash.com/photo-1503594384566-461fe159fb5f?q=80&w=1974&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop'
   },
   {
     icon: 'hammer',
     title: 'Mining',
     description: 'Optimize mining operations with advanced vehicle and equipment tracking.',
-    image: 'https://images.unsplash.com/photo-1619641805634-b867f947e31d?q=80&w=1964&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1626953421707-8ff1e6cc1e0d?q=80&w=1974&auto=format&fit=crop'
   },
 ];
 

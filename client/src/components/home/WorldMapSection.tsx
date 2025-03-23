@@ -56,7 +56,7 @@ const WorldMapSection = () => {
     const mapContainer = document.createElement('div');
     mapContainer.className = "relative w-full h-full rounded-lg overflow-hidden bg-gradient-to-b from-blue-50 to-blue-100";
     
-    // Create an iframe to embed OpenStreetMap with zoom level 11
+    // Create an iframe to embed OpenStreetMap with zoom level 15
     const mapIframe = document.createElement('iframe');
     mapIframe.width = "100%";
     mapIframe.height = "100%";
@@ -65,8 +65,8 @@ const WorldMapSection = () => {
     mapIframe.marginHeight = "0";
     mapIframe.marginWidth = "0";
     
-    // Setting zoom level to 11
-    mapIframe.src = "https://www.openstreetmap.org/export/embed.html?bbox=-160%2C-60%2C160%2C80&amp;layer=mapnik&amp;marker=0%2C0&amp;zoom=11";
+    // Setting zoom level to 15
+    mapIframe.src = "https://www.openstreetmap.org/export/embed.html?bbox=-160%2C-60%2C160%2C80&amp;layer=mapnik&amp;marker=0%2C0&amp;zoom=15";
     
     mapIframe.style.border = "none";
     mapIframe.style.borderRadius = "8px";

@@ -9,6 +9,8 @@ const TestimonialsSection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [autoplay, setAutoplay] = useState(true);
+  const autoplayTimerRef = useRef<NodeJS.Timeout | null>(null);
   
   // Check if we can scroll in either direction
   const checkScrollability = () => {
@@ -18,6 +20,24 @@ const TestimonialsSection = () => {
     setCanScrollLeft(scrollLeft > 0);
     setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10); // 10px buffer for rounding errors
   };
+
+  // Function to handle auto-sliding
+  const startAutoplay = () => {
+    if (autoplayTimerRef.current) {
+      clearInterval(autoplayTimerRef.current);
+    }
+    
+    autoplayTimerRef.current = setInterval(() => {
+      if (containerRef.current) {
+        // If we can't scroll right anymore, go back to the beginning
+        if (!canScrollRight) {
+          containerRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          scrollRight();
+        }
+      }
+    }, 7000); // 7 seconds interval
+  };
   
   useEffect(() => {
     const container = containerRef.current;
@@ -26,12 +46,33 @@ const TestimonialsSection = () => {
       container.addEventListener('scroll', checkScrollability);
       window.addEventListener('resize', checkScrollability);
       
+      // Start autoplay if enabled
+      if (autoplay) {
+        startAutoplay();
+      }
+      
       return () => {
         container.removeEventListener('scroll', checkScrollability);
         window.removeEventListener('resize', checkScrollability);
+        if (autoplayTimerRef.current) {
+          clearInterval(autoplayTimerRef.current);
+        }
       };
     }
-  }, []);
+  }, [autoplay, canScrollRight]);
+  
+  // Reset autoplay when user interaction ends
+  const pauseAutoplay = () => {
+    setAutoplay(false);
+    if (autoplayTimerRef.current) {
+      clearInterval(autoplayTimerRef.current);
+    }
+    
+    // Resume autoplay after 10 seconds of inactivity
+    setTimeout(() => {
+      setAutoplay(true);
+    }, 10000);
+  };
   
   const scrollLeft = () => {
     if (!containerRef.current) return;
@@ -70,7 +111,10 @@ const TestimonialsSection = () => {
         {/* Slider navigation buttons */}
         <div className="relative">
           <button 
-            onClick={scrollLeft} 
+            onClick={() => {
+              scrollLeft();
+              pauseAutoplay();
+            }} 
             disabled={!canScrollLeft}
             className={`absolute left-0 top-1/2 transform -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow-lg text-blue-600 transition-all duration-300 hover:bg-blue-50 ${
               !canScrollLeft ? 'opacity-50 cursor-not-allowed' : 'opacity-100'
@@ -81,7 +125,10 @@ const TestimonialsSection = () => {
           </button>
           
           <button 
-            onClick={scrollRight} 
+            onClick={() => {
+              scrollRight();
+              pauseAutoplay();
+            }} 
             disabled={!canScrollRight}
             className={`absolute right-0 top-1/2 transform -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow-lg text-blue-600 transition-all duration-300 hover:bg-blue-50 ${
               !canScrollRight ? 'opacity-50 cursor-not-allowed' : 'opacity-100'
@@ -96,6 +143,8 @@ const TestimonialsSection = () => {
             ref={containerRef}
             className="flex overflow-x-auto testimonials-slider pb-4 pt-2 hide-scrollbar"
             style={{ scrollSnapType: 'x mandatory', scrollBehavior: 'smooth' }}
+            onMouseDown={pauseAutoplay}
+            onTouchStart={pauseAutoplay}
           >
             {testimonials.map((testimonial, index) => (
               <div
