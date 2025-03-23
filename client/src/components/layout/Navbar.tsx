@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { navLinks } from "@/lib/constants";
 import { GlassButton } from "@/components/ui/glass-button";
 import { Menu, X, ChevronDown } from "lucide-react";
@@ -13,6 +13,8 @@ const Navbar = () => {
   const [activeMenu, setActiveMenu] = useState<number | null>(null);
   const [isZohoFormOpen, setIsZohoFormOpen] = useState(false);
   const menuRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const [location] = useLocation();
+  const isContactPage = location === "/contact";
   
   // Dynamic icon rendering function
   const renderIcon = (iconName?: string) => {
@@ -63,7 +65,11 @@ const Navbar = () => {
   return (
     <nav 
       className={`fixed w-full z-50 py-4 transition-all duration-300 ${
-        isScrolled ? "bg-white bg-opacity-95 backdrop-blur-sm shadow-md" : "bg-white/5 backdrop-blur-sm"
+        isScrolled 
+          ? "bg-white bg-opacity-95 backdrop-blur-sm shadow-md" 
+          : isContactPage 
+            ? "bg-gradient-to-r from-blue-800 to-blue-600 shadow-md" 
+            : "bg-white/5 backdrop-blur-sm"
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
