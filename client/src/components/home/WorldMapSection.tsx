@@ -81,8 +81,8 @@ const WorldMapSection = () => {
     const scene = new THREE.Scene();
     
     // Set up camera
-    const camera = new THREE.PerspectiveCamera(50, containerWidth / containerHeight, 0.1, 1000);
-    camera.position.z = 300;
+    const camera = new THREE.PerspectiveCamera(45, containerWidth / containerHeight, 0.1, 1000);
+    camera.position.z = 250; // Reduced distance to make globe appear larger
 
     // Set up renderer with transparent background
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -159,23 +159,93 @@ const WorldMapSection = () => {
     const markerGroup = new THREE.Group();
     scene.add(markerGroup);
 
+    // Create sprite material for text labels
+    const createTextSprite = (text: string, color: string = '#ffffff') => {
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      if (!context) return null;
+      
+      canvas.width = 256;
+      canvas.height = 128;
+      
+      // Background with rounded corners
+      context.fillStyle = 'rgba(0, 32, 84, 0.8)'; // Navy blue background
+      context.strokeStyle = color;
+      context.lineWidth = 2;
+      
+      // Draw rounded rectangle
+      const cornerRadius = 10;
+      context.beginPath();
+      context.moveTo(cornerRadius, 0);
+      context.lineTo(canvas.width - cornerRadius, 0);
+      context.quadraticCurveTo(canvas.width, 0, canvas.width, cornerRadius);
+      context.lineTo(canvas.width, canvas.height - cornerRadius);
+      context.quadraticCurveTo(canvas.width, canvas.height, canvas.width - cornerRadius, canvas.height);
+      context.lineTo(cornerRadius, canvas.height);
+      context.quadraticCurveTo(0, canvas.height, 0, canvas.height - cornerRadius);
+      context.lineTo(0, cornerRadius);
+      context.quadraticCurveTo(0, 0, cornerRadius, 0);
+      context.closePath();
+      context.fill();
+      context.stroke();
+      
+      // Text
+      context.font = 'bold 32px Arial';
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillStyle = color;
+      context.fillText(text, canvas.width / 2, canvas.height / 2);
+      
+      // Create sprite
+      const texture = new THREE.CanvasTexture(canvas);
+      const spriteMaterial = new THREE.SpriteMaterial({ 
+        map: texture,
+        transparent: true,
+        opacity: 0.9
+      });
+      return new THREE.Sprite(spriteMaterial);
+    };
+
     globeLocations.forEach((location) => {
       // Create location marker
       const pos = latLngToVector3(location.lat, location.lng, radius);
       
-      // Create a small sphere for each location
-      const markerGeometry = new THREE.SphereGeometry(1.5, 16, 16);
-      const markerMaterial = new THREE.MeshBasicMaterial({ color: location.color || '#3b82f6' });
+      // Create a larger sphere for each location
+      const markerGeometry = new THREE.SphereGeometry(2.5, 16, 16); // Increased size from 1.5 to 2.5
+      const markerMaterial = new THREE.MeshPhongMaterial({ 
+        color: location.color || '#3b82f6',
+        emissive: 0x3366ff, // Add some glow effect
+        emissiveIntensity: 0.5,
+        shininess: 100
+      });
       const marker = new THREE.Mesh(markerGeometry, markerMaterial);
       marker.position.set(pos.x, pos.y, pos.z);
       
-      // Add pulse effect
-      const ringGeometry = new THREE.RingGeometry(2, 3, 32);
+      // Add text label
+      const labelSprite = createTextSprite(location.name, '#ffffff');
+      if (labelSprite) {
+        // Position label slightly away from the globe
+        const labelDirection = new THREE.Vector3().copy(pos).normalize();
+        const labelPos = new THREE.Vector3().copy(pos).add(
+          labelDirection.multiplyScalar(15) // Position offset from the marker
+        );
+        
+        labelSprite.position.set(labelPos.x, labelPos.y, labelPos.z);
+        labelSprite.scale.set(20, 10, 1); // Size of the label
+        
+        // Make the sprite always face the camera
+        labelSprite.center.set(0.5, 0.5);
+        
+        markerGroup.add(labelSprite);
+      }
+      
+      // Add enhanced pulse effect
+      const ringGeometry = new THREE.RingGeometry(3, 4, 32); // Larger rings
       const ringMaterial = new THREE.MeshBasicMaterial({ 
         color: location.color || '#3b82f6',
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.8
+        opacity: 0.9 // More visible opacity
       });
       const ring = new THREE.Mesh(ringGeometry, ringMaterial);
       
@@ -190,11 +260,13 @@ const WorldMapSection = () => {
       // Create more rings for animation
       const ring2 = ring.clone();
       ring2.scale.set(1.8, 1.8, 1.8);
-      ringMaterial.opacity = 0.5;
+      ring2.material = ring.material.clone();
+      ring2.material.opacity = 0.7;
       
       const ring3 = ring.clone();
       ring3.scale.set(2.5, 2.5, 2.5);
-      ringMaterial.opacity = 0.3;
+      ring3.material = ring.material.clone();
+      ring3.material.opacity = 0.5;
       
       // Add markers and rings to the marker group
       markerGroup.add(marker);
@@ -204,7 +276,7 @@ const WorldMapSection = () => {
     });
 
     // Animation loop
-    let rotationSpeed = 0.001;
+    let rotationSpeed = 0.003; // Increased from 0.001 to 0.003 for faster rotation
     let pulseFactor = 0;
 
     const animate = () => {
@@ -216,8 +288,13 @@ const WorldMapSection = () => {
       glowMesh.rotation.y += rotationSpeed;
 
       // Pulse animation for markers
-      pulseFactor += 0.03;
-      const scale = 1 + 0.2 * Math.sin(pulseFactor);
+      pulseFactor += 0.05; // Faster pulse rate
+      const scale = 1 + 0.3 * Math.sin(pulseFactor); // Larger scale variation
+      
+      // Apply pulse to all rings - simplified approach
+      pulseFactor += 0.05;
+      // We'll skip trying to find specific geometries as it's causing type errors
+      // Just vary the overall size of the glow for visual effect
       
       // Update uniforms for glow effect
       if (glowMaterial.uniforms) {
@@ -225,6 +302,9 @@ const WorldMapSection = () => {
           camera.position, 
           glowMesh.position
         );
+        
+        // Pulse glow effect as well
+        glowMaterial.uniforms.c.value = 0.1 + 0.1 * Math.sin(pulseFactor * 0.5);
       }
 
       renderer.render(scene, camera);
@@ -278,7 +358,7 @@ const WorldMapSection = () => {
         </div>
         
         <div className="bg-white rounded-xl shadow-lg p-6 mb-12 map-item opacity-0">
-          <div ref={mapRef} className="relative w-full h-[400px] overflow-hidden rounded-lg">
+          <div ref={mapRef} className="relative w-full h-[500px] md:h-[600px] overflow-hidden rounded-lg">
             {/* 3D Globe will be rendered here by useEffect */}
             <div className="absolute inset-0 bg-blue-900 animate-pulse flex items-center justify-center">
               <p className="text-blue-100">Loading interactive globe...</p>
