@@ -82,16 +82,27 @@ const Navbar = () => {
               ref={(el) => (menuRefs.current[index] = el)}
               className="relative"
             >
-              <button
-                className={`font-medium px-2 py-1 rounded-md flex items-center gap-1 ${
-                  isScrolled ? 'text-gray-700 hover:text-primary' : 'text-white hover:text-blue-300'
-                } transition-colors`}
-                onClick={() => link.megaMenu ? toggleMegaMenu(index) : null}
-                onMouseEnter={() => link.megaMenu ? setActiveMenu(index) : null}
-              >
-                {link.title}
-                {link.megaMenu && <ChevronDown className="h-4 w-4" />}
-              </button>
+              {link.megaMenu ? (
+                <button
+                  className={`font-medium px-2 py-1 rounded-md flex items-center gap-1 ${
+                    isScrolled ? 'text-gray-700 hover:text-primary' : 'text-white hover:text-blue-300'
+                  } transition-colors`}
+                  onClick={() => toggleMegaMenu(index)}
+                  onMouseEnter={() => setActiveMenu(index)}
+                >
+                  {link.title}
+                  <ChevronDown className="h-4 w-4" />
+                </button>
+              ) : (
+                <Link 
+                  href={link.path} 
+                  className={`font-medium px-2 py-1 rounded-md flex items-center gap-1 ${
+                    isScrolled ? 'text-gray-700 hover:text-primary' : 'text-white hover:text-blue-300'
+                  } transition-colors`}
+                >
+                  {link.title}
+                </Link>
+              )}
               
               {/* Mega Menu */}
               {link.megaMenu && activeMenu === index && (
@@ -158,13 +169,17 @@ const Navbar = () => {
             {navLinks.map((link, index) => (
               <div key={index} className="space-y-2">
                 <div className="flex justify-between items-center">
-                  <a
-                    href={link.path}
-                    className="font-medium py-2 hover:text-primary transition-colors"
-                    onClick={() => !link.megaMenu && setIsMobileMenuOpen(false)}
-                  >
-                    {link.title}
-                  </a>
+                  {link.megaMenu ? (
+                    <span className="font-medium py-2">{link.title}</span>
+                  ) : (
+                    <Link
+                      href={link.path}
+                      className="font-medium py-2 hover:text-primary transition-colors w-full"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      {link.title}
+                    </Link>
+                  )}
                   {link.megaMenu && (
                     <button 
                       onClick={() => toggleMegaMenu(index)}
