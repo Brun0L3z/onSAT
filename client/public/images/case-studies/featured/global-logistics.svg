@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="1000" height="600" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#87CEEB" />
+      <stop offset="100%" stop-color="#1E90FF" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#skyGradient)"/>
+  
+  <!-- Road -->
+  <rect x="0" y="450" width="1000" height="150" fill="#555555"/>
+  <rect x="0" y="525" width="1000" height="5" fill="#FFFFFF" stroke-dasharray="50,30"/>
+  
+  <!-- Trucks -->
+  <g transform="translate(200, 475) scale(0.8)">
+    <rect x="0" y="0" width="200" height="70" fill="#0066CC" rx="10"/>
+    <rect x="-50" y="20" width="70" height="50" fill="#004080" rx="5"/>
+    <circle cx="30" cy="70" r="20" fill="#333333"/>
+    <circle cx="30" cy="70" r="10" fill="#666666"/>
+    <circle cx="150" cy="70" r="20" fill="#333333"/>
+    <circle cx="150" cy="70" r="10" fill="#666666"/>
+    <rect x="0" y="0" width="200" height="70" stroke="#004080" stroke-width="2" fill="none" rx="10"/>
+  </g>
+  
+  <g transform="translate(700, 485) scale(0.7)">
+    <rect x="0" y="0" width="200" height="70" fill="#CC0000" rx="10"/>
+    <rect x="-50" y="20" width="70" height="50" fill="#800000" rx="5"/>
+    <circle cx="30" cy="70" r="20" fill="#333333"/>
+    <circle cx="30" cy="70" r="10" fill="#666666"/>
+    <circle cx="150" cy="70" r="20" fill="#333333"/>
+    <circle cx="150" cy="70" r="10" fill="#666666"/>
+    <rect x="0" y="0" width="200" height="70" stroke="#800000" stroke-width="2" fill="none" rx="10"/>
+  </g>
+  
+  <!-- Satellite -->
+  <g transform="translate(500, 100)">
+    <circle cx="0" cy="0" r="30" fill="#CCCCCC" stroke="#999999" stroke-width="2"/>
+    <rect x="-50" y="-5" width="100" height="10" fill="#DDDDDD" stroke="#999999" stroke-width="1"/>
+    <rect x="-5" y="-50" width="10" height="100" fill="#DDDDDD" stroke="#999999" stroke-width="1"/>
+    <circle cx="0" cy="0" r="15" fill="#999999"/>
+  </g>
+  
+  <!-- Signal Waves -->
+  <path d="M 500,130 Q 400,300 200,450" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-dasharray="5,5"/>
+  <path d="M 500,130 Q 600,300 700,480" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-dasharray="5,5"/>
+  
+  <!-- Title -->
+  <text x="500" y="50" font-family="Arial" font-size="36" fill="#FFFFFF" text-anchor="middle" font-weight="bold">Global Logistics Fleet</text>
+</svg>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#f0f8ff"/>
+  <circle cx="100" cy="100" r="70" fill="#0066cc" opacity="0.8"/>
+  <text x="100" y="105" font-family="Arial" font-size="16" fill="white" text-anchor="middle">TransGlobal</text>
+  <text x="100" y="125" font-family="Arial" font-size="16" fill="white" text-anchor="middle">Logistics</text>
+  <path d="M50,80 L150,80 L140,120 L60,120 Z" fill="#004080" opacity="0.6"/>
+</svg>

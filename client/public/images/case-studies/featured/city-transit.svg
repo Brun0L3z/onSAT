@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="1000" height="600" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cityGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#87CEFA" />
+      <stop offset="100%" stop-color="#4682B4" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#cityGradient)"/>
+  
+  <!-- City Skyline -->
+  <rect x="100" y="300" width="100" height="200" fill="#555555"/>
+  <rect x="120" y="250" width="60" height="50" fill="#555555"/>
+  <rect x="200" y="200" width="120" height="300" fill="#444444"/>
+  <rect x="320" y="350" width="80" height="150" fill="#666666"/>
+  <rect x="400" y="250" width="100" height="250" fill="#555555"/>
+  <rect x="500" y="300" width="50" height="200" fill="#444444"/>
+  <rect x="550" y="150" width="120" height="350" fill="#333333"/>
+  <rect x="670" y="350" width="60" height="150" fill="#555555"/>
+  <rect x="730" y="250" width="100" height="250" fill="#444444"/>
+  <rect x="830" y="200" width="70" height="300" fill="#555555"/>
+  
+  <!-- Windows -->
+  <g fill="#FFFF99" opacity="0.7">
+    <!-- Building 1 -->
+    <rect x="110" y="320" width="15" height="20"/>
+    <rect x="140" y="320" width="15" height="20"/>
+    <rect x="170" y="320" width="15" height="20"/>
+    <rect x="110" y="360" width="15" height="20"/>
+    <rect x="140" y="360" width="15" height="20"/>
+    <rect x="170" y="360" width="15" height="20"/>
+    <rect x="110" y="400" width="15" height="20"/>
+    <rect x="140" y="400" width="15" height="20"/>
+    <rect x="170" y="400" width="15" height="20"/>
+    <rect x="110" y="440" width="15" height="20"/>
+    <rect x="140" y="440" width="15" height="20"/>
+    <rect x="170" y="440" width="15" height="20"/>
+    
+    <!-- Building 2 -->
+    <rect x="220" y="220" width="15" height="20"/>
+    <rect x="250" y="220" width="15" height="20"/>
+    <rect x="280" y="220" width="15" height="20"/>
+    <rect x="220" y="260" width="15" height="20"/>
+    <rect x="250" y="260" width="15" height="20"/>
+    <rect x="280" y="260" width="15" height="20"/>
+    <rect x="220" y="300" width="15" height="20"/>
+    <rect x="250" y="300" width="15" height="20"/>
+    <rect x="280" y="300" width="15" height="20"/>
+    
+    <!-- Other buildings -->
+    <rect x="420" y="280" width="15" height="20"/>
+    <rect x="450" y="280" width="15" height="20"/>
+    <rect x="420" y="320" width="15" height="20"/>
+    <rect x="450" y="320" width="15" height="20"/>
+    
+    <rect x="570" y="180" width="15" height="20"/>
+    <rect x="600" y="180" width="15" height="20"/>
+    <rect x="630" y="180" width="15" height="20"/>
+    <rect x="570" y="220" width="15" height="20"/>
+    <rect x="600" y="220" width="15" height="20"/>
+    <rect x="630" y="220" width="15" height="20"/>
+    
+    <rect x="750" y="270" width="15" height="20"/>
+    <rect x="780" y="270" width="15" height="20"/>
+    <rect x="750" y="310" width="15" height="20"/>
+    <rect x="780" y="310" width="15" height="20"/>
+    
+    <rect x="840" y="230" width="15" height="20"/>
+    <rect x="870" y="230" width="15" height="20"/>
+    <rect x="840" y="270" width="15" height="20"/>
+    <rect x="870" y="270" width="15" height="20"/>
+  </g>
+  
+  <!-- Road -->
+  <rect x="0" y="500" width="1000" height="100" fill="#333333"/>
+  <rect x="0" y="545" width="1000" height="10" fill="#FFFFFF" stroke-dasharray="50,30"/>
+  
+  <!-- Bus -->
+  <g transform="translate(400, 470)">
+    <rect x="0" y="0" width="200" height="60" fill="#008844" rx="10"/>
+    <rect x="180" y="15" width="30" height="30" fill="#006633" rx="5"/>
+    <circle cx="50" cy="60" r="15" fill="#333333"/>
+    <circle cx="50" cy="60" r="7" fill="#666666"/>
+    <circle cx="150" cy="60" r="15" fill="#333333"/>
+    <circle cx="150" cy="60" r="7" fill="#666666"/>
+    <rect x="20" y="15" width="20" height="15" fill="#80FFAA"/>
+    <rect x="50" y="15" width="20" height="15" fill="#80FFAA"/>
+    <rect x="80" y="15" width="20" height="15" fill="#80FFAA"/>
+    <rect x="110" y="15" width="20" height="15" fill="#80FFAA"/>
+    <rect x="140" y="15" width="20" height="15" fill="#80FFAA"/>
+  </g>
+  
+  <!-- Satellite -->
+  <g transform="translate(500, 100)">
+    <circle cx="0" cy="0" r="20" fill="#CCCCCC" stroke="#999999" stroke-width="2"/>
+    <rect x="-30" y="-3" width="60" height="6" fill="#DDDDDD" stroke="#999999" stroke-width="1"/>
+    <rect x="-3" y="-30" width="6" height="60" fill="#DDDDDD" stroke="#999999" stroke-width="1"/>
+    <circle cx="0" cy="0" r="10" fill="#999999"/>
+  </g>
+  
+  <!-- Signal Waves -->
+  <path d="M 500,120 Q 480,300 400,470" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-dasharray="5,5"/>
+  
+  <!-- Title -->
+  <text x="500" y="50" font-family="Arial" font-size="36" fill="#FFFFFF" text-anchor="middle" font-weight="bold" stroke="#333333" stroke-width="0.5">Smart City Transit Optimization</text>
+</svg>

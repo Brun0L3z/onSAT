@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#fff8e6"/>
+  <circle cx="100" cy="100" r="70" fill="#cc7700" opacity="0.8"/>
+  <text x="100" y="95" font-family="Arial" font-size="14" fill="white" text-anchor="middle">African</text>
+  <text x="100" y="115" font-family="Arial" font-size="14" fill="white" text-anchor="middle">Mineral Resources</text>
+  <path d="M60,70 L140,70 L120,130 L80,130 Z" fill="#995700" opacity="0.6"/>
+  <path d="M85,70 L115,70 L105,130 L95,130 Z" fill="#663300" opacity="0.7"/>
+</svg>
