@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { serviceItems } from "@/lib/constants";
+import { serviceItems, advancedFeatures } from "@/lib/constants";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { GlassButton } from "@/components/ui/glass-button";
@@ -81,50 +81,31 @@ export default function ServicesPage() {
                 Our solutions leverage cutting-edge technology to provide unparalleled fleet management capabilities:
               </p>
               <ul className="space-y-4">
-                <li className="flex items-start">
-                  <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center mr-3 mt-1">
-                    <svg className="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900">Global Satellite Coverage</h3>
-                    <p className="text-gray-600">Stay connected to your fleet anywhere in the world, even in the most remote locations.</p>
-                  </div>
-                </li>
-                <li className="flex items-start">
-                  <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center mr-3 mt-1">
-                    <svg className="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900">Artificial Intelligence Analytics</h3>
-                    <p className="text-gray-600">Leverage AI-powered insights to optimize routes, reduce fuel consumption, and predict maintenance needs.</p>
-                  </div>
-                </li>
-                <li className="flex items-start">
-                  <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center mr-3 mt-1">
-                    <svg className="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900">Real-time Security Monitoring</h3>
-                    <p className="text-gray-600">Protect your assets with advanced theft prevention, remote immobilization, and instant security alerts.</p>
-                  </div>
-                </li>
-                <li className="flex items-start">
-                  <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center mr-3 mt-1">
-                    <svg className="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900">Comprehensive Reporting</h3>
-                    <p className="text-gray-600">Access detailed analytics on fleet performance, driver behavior, and maintenance records.</p>
-                  </div>
-                </li>
+                {advancedFeatures.map((feature, index) => (
+                  <li key={index} className="flex items-start">
+                    <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center mr-3 mt-1">
+                      <svg className="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-gray-900">{feature.title}</h3>
+                      <p className="text-gray-600 mb-2">{feature.description}</p>
+                      <FeatureDetailsDialog 
+                        feature={{
+                          title: feature.title,
+                          description: feature.description,
+                          fullDescription: feature.fullDescription,
+                          benefits: feature.benefits,
+                          useCases: feature.useCases,
+                          image: feature.image,
+                          icon: getIconPath(feature.icon)
+                        }}
+                        trigger={<Button variant="outline" size="sm">Learn More</Button>}
+                      />
+                    </div>
+                  </li>
+                ))}
               </ul>
             </div>
             <div className="relative h-[500px] bg-gray-200 rounded-xl overflow-hidden">
@@ -172,6 +153,10 @@ function getIconPath(icon: string) {
       return "M12 16v.01M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z";
     case 'cog':
       return "M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z";
+    case 'globe':
+      return "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10Z";
+    case 'bar-chart':
+      return "M21 21H3V3m18 4h-4v14h4V7Zm-8 3h-4v11h4V10Zm-8 4H7v7H5v-7Z";
     default:
       return "M12 12h.01";
   }

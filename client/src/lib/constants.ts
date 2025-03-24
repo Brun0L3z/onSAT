@@ -696,6 +696,122 @@ export const globalOffices = [
   },
 ];
 
+// Advanced technology features with detailed information for popups
+export const advancedFeatures = [
+  {
+    title: 'Global Satellite Coverage',
+    description: 'Stay connected to your fleet anywhere in the world, even in the most remote locations.',
+    icon: 'globe',
+    fullDescription: 'Our global satellite coverage ensures your fleet remains connected regardless of location, providing continuous monitoring and communication capabilities across continents, oceans, and remote areas without cellular infrastructure.',
+    benefits: [
+      'Maintain communication with vehicles in remote areas without cellular service',
+      'Achieve seamless tracking across borders and international operations',
+      'Ensure business continuity even in challenging environments',
+      'Eliminate blind spots in your fleet operations',
+      'Support for global compliance and regulatory requirements'
+    ],
+    useCases: [
+      {
+        industry: 'Cross-Continental Shipping',
+        description: 'Track cargo ships and long-haul trucks across oceans and remote highways with continuous satellite connectivity, providing real-time location updates and vital telemetry data.'
+      },
+      {
+        industry: 'Mining Operations',
+        description: 'Monitor equipment and vehicles operating in remote mining sites without cellular infrastructure, maintaining operational visibility and enhancing safety measures.'
+      },
+      {
+        industry: 'Emergency Services',
+        description: 'Ensure critical emergency response vehicles remain connected during natural disasters when local infrastructure may fail, enabling coordinated disaster relief efforts.'
+      }
+    ],
+    image: 'https://images.unsplash.com/photo-1614728263952-84ea256f9679?q=80&w=2069&auto=format&fit=crop'
+  },
+  {
+    title: 'Artificial Intelligence Analytics',
+    description: 'Leverage AI-powered insights to optimize routes, reduce fuel consumption, and predict maintenance needs.',
+    icon: 'brain',
+    fullDescription: 'Our AI analytics engine processes millions of data points from your fleet to uncover insights, patterns, and opportunities for optimization that would be impossible to identify manually, delivering actionable intelligence to drive operational improvements.',
+    benefits: [
+      'Reduce operational costs through data-driven decision making',
+      'Anticipate maintenance issues before they cause breakdowns',
+      'Optimize routes for maximum efficiency and reduced emissions',
+      'Identify and address driver behavior patterns affecting safety',
+      'Continuously improve operations through machine learning algorithms'
+    ],
+    useCases: [
+      {
+        industry: 'Logistics Companies',
+        description: 'Analyze historical delivery data alongside real-time traffic conditions to dynamically optimize routes, reducing fuel consumption and improving on-time delivery performance.'
+      },
+      {
+        industry: 'Service Fleets',
+        description: 'Deploy predictive models to anticipate service demands and optimize technician dispatching, improving response times and customer satisfaction while reducing unnecessary travel.'
+      },
+      {
+        industry: 'Fleet Maintenance',
+        description: 'Monitor engine diagnostics, driving conditions, and component wear patterns to predict maintenance needs before they result in costly breakdowns and service interruptions.'
+      }
+    ],
+    image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2065&auto=format&fit=crop'
+  },
+  {
+    title: 'Real-time Security Monitoring',
+    description: 'Protect your assets with advanced theft prevention, remote immobilization, and instant security alerts.',
+    icon: 'shield',
+    fullDescription: 'Our comprehensive security monitoring system provides round-the-clock protection for your fleet assets, combining real-time alerts, geofencing capabilities, and remote control features to prevent theft and unauthorized use.',
+    benefits: [
+      'Reduce vehicle theft and unauthorized use incidents',
+      'Quickly recover stolen vehicles with precise tracking',
+      'Prevent cargo theft with advanced security alerts',
+      'Enforce operational boundaries with geofencing',
+      'Maintain security compliance with detailed access logs'
+    ],
+    useCases: [
+      {
+        industry: 'High-Value Cargo Transport',
+        description: 'Monitor valuable shipments with continuous tracking and instant alerts for any unauthorized access, route deviation, or security breach, enabling immediate response.'
+      },
+      {
+        industry: 'Equipment Rental',
+        description: 'Protect rental fleet assets with geofencing, after-hours movement detection, and remote immobilization capabilities to prevent theft and unauthorized use.'
+      },
+      {
+        industry: 'Cash-in-Transit',
+        description: 'Implement multi-layered security monitoring for armored vehicles, including tamper detection, panic buttons, and automated response procedures for enhanced protection.'
+      }
+    ],
+    image: 'https://images.unsplash.com/photo-1582139329536-e7284fece509?q=80&w=1780&auto=format&fit=crop'
+  },
+  {
+    title: 'Comprehensive Reporting',
+    description: 'Access detailed analytics on fleet performance, driver behavior, and maintenance records.',
+    icon: 'bar-chart',
+    fullDescription: 'Our reporting platform transforms complex fleet data into clear, actionable insights through customizable dashboards, automated reports, and interactive visualizations that help you understand your operations at both high-level and granular detail.',
+    benefits: [
+      'Make informed decisions with data-driven insights',
+      'Identify trends and opportunities for operational improvement',
+      'Simplify compliance with automated regulatory reporting',
+      'Track performance metrics against business objectives',
+      'Share customized reports with stakeholders at all levels'
+    ],
+    useCases: [
+      {
+        industry: 'Fleet Management',
+        description: 'Generate comprehensive fleet performance reports that break down fuel efficiency, maintenance costs, utilization rates, and driver performance metrics for optimized resource allocation.'
+      },
+      {
+        industry: 'Environmental Compliance',
+        description: 'Track and report carbon emissions and environmental impact metrics with detailed breakdowns by vehicle, route, and time period to support sustainability initiatives.'
+      },
+      {
+        industry: 'Operations Management',
+        description: 'Create executive dashboards that visualize key performance indicators across multiple fleet dimensions, enabling quick identification of operational strengths and weaknesses.'
+      }
+    ],
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop'
+  }
+];
+
 
 
 export const footerLinks = {
