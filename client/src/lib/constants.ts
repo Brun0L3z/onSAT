@@ -18,6 +18,7 @@ export interface NavLink {
 export const navLinks: NavLink[] = [
   { title: 'Home', path: '/' },
   { title: 'About Us', path: '/about' },
+  { title: 'Case Studies', path: '/case-studies' },
   { 
     title: 'Services', 
     path: '/services',

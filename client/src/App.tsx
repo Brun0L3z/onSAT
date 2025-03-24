@@ -9,6 +9,7 @@ import ServicesPage from "@/pages/ServicesPage";
 import IndustriesPage from "@/pages/IndustriesPage";
 import SolutionsPage from "@/pages/SolutionsPage";
 import AboutPage from "@/pages/AboutPage";
+import CaseStudiesPage from "@/pages/CaseStudiesPage";
 import TermsPage from "@/pages/TermsPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 import CookiesPage from "@/pages/CookiesPage";
@@ -27,6 +28,7 @@ function Router() {
         <Route path="/services" component={ServicesPage} />
         <Route path="/industries" component={IndustriesPage} />
         <Route path="/solutions" component={SolutionsPage} />
+        <Route path="/case-studies" component={CaseStudiesPage} />
         <Route path="/contact" component={ContactPage} />
         <Route path="/terms" component={TermsPage} />
         <Route path="/privacy" component={PrivacyPage} />
