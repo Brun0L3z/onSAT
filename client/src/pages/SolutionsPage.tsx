@@ -3,6 +3,7 @@ import { solutionFeatures } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { GlassButton } from "@/components/ui/glass-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { FeatureDetailsDialog } from "@/components/ui/feature-details-dialog";
 
 export default function SolutionsPage() {
   // Change navbar background on this page
@@ -48,7 +49,18 @@ export default function SolutionsPage() {
                 </div>
                 <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
                 <p className="text-gray-600 mb-6">{feature.description}</p>
-                <Button variant="outline" size="sm">Learn More</Button>
+                <FeatureDetailsDialog 
+                  feature={{
+                    title: feature.title,
+                    description: feature.description,
+                    fullDescription: feature.fullDescription,
+                    benefits: feature.benefits,
+                    useCases: feature.useCases,
+                    image: feature.image,
+                    icon: getIconPath(feature.icon)
+                  }}
+                  trigger={<Button variant="outline" size="sm">Learn More</Button>}
+                />
               </div>
             ))}
           </div>
