@@ -157,7 +157,7 @@ export const serviceItems = [
         description: 'Ensure continuous monitoring of high-value assets, emergency vehicles, or security transports with redundant tracking systems that combine cellular and satellite technologies.'
       }
     ],
-    image: 'https://images.unsplash.com/photo-1529707571781-d9763fa0376e?q=80&w=2069&auto=format&fit=crop'
+    image: '/images/services/satellite-tracking.svg'
   },
   {
     icon: 'brain',
@@ -185,7 +185,7 @@ export const serviceItems = [
         description: 'Monitor engine diagnostics, component wear patterns, and operating conditions to predict maintenance needs before failures occur, reducing downtime and repair costs.'
       }
     ],
-    image: 'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?q=80&w=2070&auto=format&fit=crop'
+    image: '/images/services/ai-analytics.svg'
   },
   {
     icon: 'shield',
@@ -213,7 +213,7 @@ export const serviceItems = [
         description: 'In the event of theft, precise tracking enables quick recovery with specialized hardware that continues functioning even if traditional components are disabled.'
       }
     ],
-    image: 'https://images.unsplash.com/photo-1550565118-3a14e8d0386f?q=80&w=2070&auto=format&fit=crop'
+    image: '/images/services/advanced-security.svg'
   },
   {
     icon: 'line-chart',

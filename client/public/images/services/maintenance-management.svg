@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#003366" />
+      <stop offset="100%" stop-color="#0066CC" />
+    </linearGradient>
+    <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00CC66" />
+      <stop offset="50%" stop-color="#FFCC00" />
+      <stop offset="100%" stop-color="#FF3333" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGradient)"/>
+  
+  <!-- Blueprint Grid Pattern -->
+  <g stroke="#0055AA" stroke-width="1" opacity="0.1">
+    <line x1="0" y1="30" x2="800" y2="30" />
+    <line x1="0" y1="60" x2="800" y2="60" />
+    <line x1="0" y1="90" x2="800" y2="90" />
+    <line x1="0" y1="120" x2="800" y2="120" />
+    <line x1="0" y1="150" x2="800" y2="150" />
+    <line x1="0" y1="180" x2="800" y2="180" />
+    <line x1="0" y1="210" x2="800" y2="210" />
+    <line x1="0" y1="240" x2="800" y2="240" />
+    <line x1="0" y1="270" x2="800" y2="270" />
+    <line x1="0" y1="300" x2="800" y2="300" />
+    <line x1="0" y1="330" x2="800" y2="330" />
+    <line x1="0" y1="360" x2="800" y2="360" />
+    <line x1="0" y1="390" x2="800" y2="390" />
+    <line x1="0" y1="420" x2="800" y2="420" />
+    <line x1="0" y1="450" x2="800" y2="450" />
+    <line x1="0" y1="480" x2="800" y2="480" />
+    <line x1="0" y1="510" x2="800" y2="510" />
+    <line x1="0" y1="540" x2="800" y2="540" />
+    <line x1="0" y1="570" x2="800" y2="570" />
+    
+    <line x1="30" y1="0" x2="30" y2="600" />
+    <line x1="60" y1="0" x2="60" y2="600" />
+    <line x1="90" y1="0" x2="90" y2="600" />
+    <line x1="120" y1="0" x2="120" y2="600" />
+    <line x1="150" y1="0" x2="150" y2="600" />
+    <line x1="180" y1="0" x2="180" y2="600" />
+    <line x1="210" y1="0" x2="210" y2="600" />
+    <line x1="240" y1="0" x2="240" y2="600" />
+    <line x1="270" y1="0" x2="270" y2="600" />
+    <line x1="300" y1="0" x2="300" y2="600" />
+    <line x1="330" y1="0" x2="330" y2="600" />
+    <line x1="360" y1="0" x2="360" y2="600" />
+    <line x1="390" y1="0" x2="390" y2="600" />
+    <line x1="420" y1="0" x2="420" y2="600" />
+    <line x1="450" y1="0" x2="450" y2="600" />
+    <line x1="480" y1="0" x2="480" y2="600" />
+    <line x1="510" y1="0" x2="510" y2="600" />
+    <line x1="540" y1="0" x2="540" y2="600" />
+    <line x1="570" y1="0" x2="570" y2="600" />
+    <line x1="600" y1="0" x2="600" y2="600" />
+    <line x1="630" y1="0" x2="630" y2="600" />
+    <line x1="660" y1="0" x2="660" y2="600" />
+    <line x1="690" y1="0" x2="690" y2="600" />
+    <line x1="720" y1="0" x2="720" y2="600" />
+    <line x1="750" y1="0" x2="750" y2="600" />
+    <line x1="780" y1="0" x2="780" y2="600" />
+  </g>
+  
+  <!-- Engine Diagnostics Section -->
+  <g transform="translate(400, 200)">
+    <!-- Engine Outline -->
+    <rect x="-180" y="-100" width="360" height="200" rx="10" fill="#002244" stroke="#0088FF" stroke-width="3" opacity="0.8" />
+    
+    <!-- Engine Components (simplified) -->
+    <g fill="#003366" stroke="#0088FF" stroke-width="2">
+      <rect x="-150" y="-70" width="120" height="140" rx="5" />
+      <rect x="30" y="-70" width="120" height="140" rx="5" />
+      <rect x="-100" y="-80" width="200" height="40" rx="5" />
+      <circle cx="-90" cy="0" r="25" />
+      <circle cx="90" cy="0" r="25" />
+      <rect x="-50" y="20" width="100" height="30" rx="5" />
+    </g>
+    
+    <!-- Engine Warning Points -->
+    <g>
+      <circle cx="-90" cy="0" r="8" fill="#FF3333" opacity="0.8">
+        <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="90" cy="0" r="5" fill="#FFCC00" opacity="0.8" />
+      <circle cx="0" cy="-60" r="5" fill="#00CC66" opacity="0.8" />
+    </g>
+    
+    <!-- Diagnostic Lines -->
+    <g stroke="#00AAFF" stroke-width="1" stroke-dasharray="5,3">
+      <line x1="-90" y1="0" x2="-250" y2="-50" />
+      <line x1="90" y1="0" x2="250" y2="-25" />
+      <line x1="0" y1="-60" x2="200" y2="-80" />
+    </g>
+    
+    <!-- Diagnostic Readouts -->
+    <g transform="translate(-250, -50)">
+      <rect x="-40" y="-20" width="80" height="40" rx="5" fill="#00AAFF" opacity="0.6" />
+      <text x="0" y="0" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle">Critical</text>
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle">Oil Pressure</text>
+    </g>
+    
+    <g transform="translate(250, -25)">
+      <rect x="-40" y="-20" width="80" height="40" rx="5" fill="#FFCC00" opacity="0.6" />
+      <text x="0" y="0" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle">Check</text>
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle">Transmission</text>
+    </g>
+    
+    <g transform="translate(200, -80)">
+      <rect x="-40" y="-20" width="80" height="40" rx="5" fill="#00CC66" opacity="0.6" />
+      <text x="0" y="0" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle">Normal</text>
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle">Temperature</text>
+    </g>
+  </g>
+  
+  <!-- Maintenance Schedule Section -->
+  <g transform="translate(250, 400)">
+    <!-- Schedule Panel -->
+    <rect x="-150" y="-80" width="300" height="160" rx="10" fill="#002244" stroke="#0088FF" stroke-width="2" opacity="0.8" />
+    
+    <!-- Schedule Title -->
+    <text x="0" y="-60" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">Maintenance Schedule</text>
+    
+    <!-- Schedule Items -->
+    <g font-family="Arial, sans-serif" font-size="12" fill="#FFFFFF">
+      <g transform="translate(0, -30)">
+        <rect x="-130" y="-10" width="260" height="20" fill="#0066CC" opacity="0.4" />
+        <text x="-120" y="5" text-anchor="start">Oil Change</text>
+        <text x="120" y="5" text-anchor="end">Due in 2,500 km</text>
+      </g>
+      
+      <g transform="translate(0, 0)">
+        <rect x="-130" y="-10" width="260" height="20" fill="#0066CC" opacity="0.3" />
+        <text x="-120" y="5" text-anchor="start">Brake Inspection</text>
+        <text x="120" y="5" text-anchor="end">Due in 5,000 km</text>
+      </g>
+      
+      <g transform="translate(0, 30)">
+        <rect x="-130" y="-10" width="260" height="20" fill="#0066CC" opacity="0.2" />
+        <text x="-120" y="5" text-anchor="start">Tire Rotation</text>
+        <text x="120" y="5" text-anchor="end">Due in 8,000 km</text>
+      </g>
+      
+      <g transform="translate(0, 60)">
+        <rect x="-130" y="-10" width="260" height="20" fill="#0066CC" opacity="0.1" />
+        <text x="-120" y="5" text-anchor="start">Full Service</text>
+        <text x="120" y="5" text-anchor="end">Due in 15,000 km</text>
+      </g>
+    </g>
+  </g>
+  
+  <!-- Vehicle Health Gauge -->
+  <g transform="translate(600, 400)">
+    <!-- Gauge Background -->
+    <circle cx="0" cy="0" r="100" fill="#002244" stroke="#0088FF" stroke-width="3" opacity="0.8" />
+    
+    <!-- Gauge Scale -->
+    <path d="M-70,-70 A100,100 0 0,1 70,-70" fill="none" stroke="url(#gaugeGradient)" stroke-width="15" stroke-linecap="round" />
+    
+    <!-- Gauge Ticks -->
+    <g stroke="#FFFFFF" stroke-width="2">
+      <line x1="-70" y1="-70" x2="-60" y2="-60" />
+      <line x1="-49" y1="-85" x2="-42" y2="-73" />
+      <line x1="-25" y1="-96" x2="-21" y2="-82" />
+      <line x1="0" y1="-100" x2="0" y2="-85" />
+      <line x1="25" y1="-96" x2="21" y2="-82" />
+      <line x1="49" y1="-85" x2="42" y2="-73" />
+      <line x1="70" y1="-70" x2="60" y2="-60" />
+    </g>
+    
+    <!-- Gauge Needle -->
+    <g>
+      <circle cx="0" cy="0" r="10" fill="#0088FF" />
+      <line x1="0" y1="0" x2="-5" y2="-75" stroke="#FF3333" stroke-width="3" />
+    </g>
+    
+    <!-- Gauge Label -->
+    <text x="0" y="40" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">Engine Health</text>
+    <text x="0" y="65" font-family="Arial, sans-serif" font-size="24" fill="#FF3333" text-anchor="middle" font-weight="bold">72%</text>
+  </g>
+  
+  <!-- Text Labels -->
+  <text x="400" y="530" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Maintenance Management</text>
+  <text x="400" y="560" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle" opacity="0.8">Automated service scheduling and detailed vehicle health reports</text>
+</svg>
