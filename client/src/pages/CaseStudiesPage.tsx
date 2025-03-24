@@ -55,7 +55,15 @@ export default function CaseStudiesPage() {
                 className={`overflow-hidden cursor-pointer transition-all hover:shadow-lg ${selectedCaseStudy.id === study.id ? 'ring-2 ring-primary' : ''}`}
                 onClick={() => {
                   setSelectedCaseStudy(study);
-                  setLocation(`/case-studies#${study.id}`, { replace: true });
+                  if (study.id === 'mining-fleet-safety') {
+                    setLocation('/case-studies/mining-fleet-safety', { replace: true });
+                  } else if (study.id === 'city-transit-optimization') {
+                    setLocation('/case-studies/city-transit-optimization', { replace: true });
+                  } else if (study.id === 'emergency-response-fleet') {
+                    setLocation('/case-studies/emergency-response-fleet', { replace: true });
+                  } else {
+                    setLocation(`/case-studies#${study.id}`, { replace: true });
+                  }
                   window.scrollTo({
                     top: 0,
                     behavior: 'smooth'
@@ -80,7 +88,17 @@ export default function CaseStudiesPage() {
                     <div className="flex items-center">
                       <span className="text-sm font-medium text-gray-800">{study.client}</span>
                     </div>
-                    <Button variant="link" className="text-primary p-0">Read case study →</Button>
+                    <Link href={
+                      study.id === 'mining-fleet-safety' 
+                        ? '/case-studies/mining-fleet-safety'
+                        : study.id === 'city-transit-optimization'
+                        ? '/case-studies/city-transit-optimization'
+                        : study.id === 'emergency-response-fleet'
+                        ? '/case-studies/emergency-response-fleet'
+                        : '/case-studies'
+                    }>
+                      <Button variant="link" className="text-primary p-0">Read case study →</Button>
+                    </Link>
                   </div>
                 </CardContent>
               </Card>

@@ -72,7 +72,14 @@ export default function CaseStudiesSection() {
               }}
             >
               <Link 
-                href={`/case-studies/${study.id}`}
+                href={study.id === 'mining-fleet-safety' 
+                  ? '/case-studies/mining-fleet-safety'
+                  : study.id === 'city-transit-optimization'
+                  ? '/case-studies/city-transit-optimization'
+                  : study.id === 'emergency-response-fleet'
+                  ? '/case-studies/emergency-response-fleet'
+                  : '/case-studies'
+                }
                 className="block h-full"
               >
                 <Card 
