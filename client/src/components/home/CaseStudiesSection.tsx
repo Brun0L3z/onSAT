@@ -1,19 +1,50 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link } from 'wouter';
 import { caseStudies } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { useInViewAnimation } from '@/lib/animations';
 
 export default function CaseStudiesSection() {
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
-  const { ref, style } = useInViewAnimation();
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+    
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
 
   return (
-    <section className="py-20 px-4 bg-white" ref={ref} style={style}>
+    <section 
+      ref={sectionRef}
+      className={`py-20 px-4 bg-white transition-all duration-1000 ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'
+      }`}
+    >
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-12">
+        <div 
+          className={`text-center mb-12 transition-all duration-500 delay-200 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}
+        >
           <h2 className="text-4xl font-bold mb-4">Success Stories</h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             See how organizations around the world are transforming their operations with onSAT's satellite-powered fleet management solutions.
@@ -22,74 +53,85 @@ export default function CaseStudiesSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
           {caseStudies.slice(0, 2).map((study, index) => (
-            <Link 
-              key={study.id} 
-              href={`/case-studies#${study.id}`}
-              className="block h-full"
+            <div
+              key={study.id}
+              style={{
+                transition: 'all 0.7s',
+                transitionDelay: `${0.3 + (index * 0.1)}s`,
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(20px)'
+              }}
             >
-              <Card 
-                className="overflow-hidden h-full cursor-pointer transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1"
-                onMouseEnter={() => setHoverIndex(index)}
-                onMouseLeave={() => setHoverIndex(null)}
+              <Link 
+                href={`/case-studies#${study.id}`}
+                className="block h-full"
               >
-                <div className="h-64 relative overflow-hidden">
-                  <img 
-                    src={study.featuredImage} 
-                    alt={study.title} 
-                    className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ${hoverIndex === index ? 'scale-110' : 'scale-100'}`}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <Badge className="mb-2 bg-primary">{study.industry}</Badge>
-                    <h3 className="text-2xl font-bold text-white">{study.title}</h3>
-                  </div>
-                </div>
-                <CardContent className="p-6">
-                  <div className="flex items-center mb-4">
-                    <div className="w-10 h-10 bg-gray-200 rounded-full overflow-hidden mr-3">
-                      <img 
-                        src={study.logoImage} 
-                        alt={study.client} 
-                        className="w-full h-full object-cover"
-                      />
+                <Card 
+                  className="overflow-hidden h-full cursor-pointer transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1"
+                  onMouseEnter={() => setHoverIndex(index)}
+                  onMouseLeave={() => setHoverIndex(null)}
+                >
+                  <div className="h-64 relative overflow-hidden">
+                    <img 
+                      src={study.featuredImage} 
+                      alt={study.title} 
+                      className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ${hoverIndex === index ? 'scale-110' : 'scale-100'}`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <Badge className="mb-2 bg-primary">{study.industry}</Badge>
+                      <h3 className="text-2xl font-bold text-white">{study.title}</h3>
                     </div>
-                    <span className="font-medium text-gray-800">{study.client}</span>
                   </div>
-                  <p className="text-gray-600 mb-4">{study.summary}</p>
-                  <div className="flex justify-between items-center">
-                    <div className="flex space-x-2">
-                      {index === 0 && (
-                        <>
-                          <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
-                            32% fuel savings
-                          </Badge>
-                          <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
-                            Global coverage
-                          </Badge>
-                        </>
-                      )}
-                      {index === 1 && (
-                        <>
-                          <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
-                            89% safer
-                          </Badge>
-                          <Badge variant="outline" className="text-xs bg-amber-50 text-amber-700 border-amber-200">
-                            Remote areas
-                          </Badge>
-                        </>
-                      )}
+                  <CardContent className="p-6">
+                    <div className="flex items-center mb-4">
+                      <div className="w-10 h-10 bg-gray-200 rounded-full overflow-hidden mr-3">
+                        <img 
+                          src={study.logoImage} 
+                          alt={study.client} 
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <span className="font-medium text-gray-800">{study.client}</span>
                     </div>
-                    <Button variant="link" className="text-primary p-0">
-                      Read case study →
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
+                    <p className="text-gray-600 mb-4">{study.summary}</p>
+                    <div className="flex justify-between items-center">
+                      <div className="flex space-x-2">
+                        {index === 0 && (
+                          <>
+                            <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                              32% fuel savings
+                            </Badge>
+                            <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
+                              Global coverage
+                            </Badge>
+                          </>
+                        )}
+                        {index === 1 && (
+                          <>
+                            <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                              89% safer
+                            </Badge>
+                            <Badge variant="outline" className="text-xs bg-amber-50 text-amber-700 border-amber-200">
+                              Remote areas
+                            </Badge>
+                          </>
+                        )}
+                      </div>
+                      <Button variant="link" className="text-primary p-0">
+                        Read case study →
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
+            </div>
           ))}
         </div>
 
-        <div className="text-center">
+        <div className={`text-center transition-all duration-500 delay-700 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}>
           <Link href="/case-studies">
             <Button variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-white">
               View All Case Studies

@@ -5,6 +5,7 @@ import ServicesSection from "@/components/home/ServicesSection";
 import IndustriesSection from "@/components/home/IndustriesSection";
 import SolutionsSection from "@/components/home/SolutionsSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
+import CaseStudiesSection from "@/components/home/CaseStudiesSection";
 import AboutSection from "@/components/home/AboutSection";
 import TopFeaturesSection from "@/components/home/TopFeaturesSection";
 import CtaSection from "@/components/home/CtaSection";
@@ -22,6 +23,7 @@ const HomePage = () => {
         <IndustriesSection />
         <SolutionsSection />
         <TestimonialsSection />
+        <CaseStudiesSection />
         <AboutSection />
         <TopFeaturesSection />
         <CtaSection />
