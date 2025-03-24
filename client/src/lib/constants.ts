@@ -241,7 +241,7 @@ export const serviceItems = [
         description: 'Improve passenger experience with smoother driving style monitoring, reduce fuel costs with idle time reduction, and optimize routes for maximum comfort and efficiency.'
       }
     ],
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop'
+    image: '/images/services/performance-optimization.svg'
   },
   {
     icon: 'smartphone',
@@ -269,7 +269,7 @@ export const serviceItems = [
         description: 'Facilitate seamless communication between drivers and dispatchers with integrated messaging, navigation updates, and document sharing capabilities.'
       }
     ],
-    image: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?q=80&w=2070&auto=format&fit=crop'
+    image: '/images/services/mobile-management.svg'
   },
   {
     icon: 'cog',
@@ -297,7 +297,7 @@ export const serviceItems = [
         description: 'Maintain detailed service records with automated documentation to ensure compliance with warranty requirements and simplify warranty claim processes.'
       }
     ],
-    image: 'https://images.unsplash.com/photo-1518729366200-b143555c86a3?q=80&w=2039&auto=format&fit=crop'
+    image: '/images/services/maintenance-management.svg'
   },
 ];
 
@@ -809,7 +809,7 @@ export const advancedFeatures = [
         description: 'Create executive dashboards that visualize key performance indicators across multiple fleet dimensions, enabling quick identification of operational strengths and weaknesses.'
       }
     ],
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop'
+    image: '/images/services/performance-optimization.svg'
   }
 ];
 
