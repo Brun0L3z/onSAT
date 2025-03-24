@@ -114,17 +114,17 @@ export const navLinks: NavLink[] = [
 
 export const heroSlides = [
   {
-    image: '/images/hero/slide1.svg',
+    image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80',
     title: 'Secure Your Fleet with Advanced AI & Satellite Technology',
     description: 'onSAT delivers premium fleet management solutions powered by cutting-edge technology to optimize operations and enhance security worldwide.',
   },
   {
-    image: '/images/hero/slide2.svg',
+    image: 'https://media.licdn.com/dms/image/v2/D4D12AQEG2aR4fsy9GA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1677497622392?e=2147483647&v=beta&t=seG0p0z2Yl_726K9UPB79TqmitSrXq4x1YEN8xUW3Hk',
     title: 'Real-time Fleet Monitoring & Analytics',
     description: 'Get comprehensive insights into your fleet operations with our state-of-the-art telematics solutions.',
   },
   {
-    image: '/images/hero/slide3.svg',
+    image: 'https://uffizio.com/wp-content/uploads/2024/02/ADAS-50-1.jpg',
     title: 'AI-Powered Fleet Management',
     description: 'Leverage artificial intelligence to optimize routes, improve driver safety, and reduce operational costs.',
   },
@@ -157,7 +157,7 @@ export const serviceItems = [
         description: 'Ensure continuous monitoring of high-value assets, emergency vehicles, or security transports with redundant tracking systems that combine cellular and satellite technologies.'
       }
     ],
-    image: '/images/services/satellite-tracking.svg'
+    image: 'https://images.unsplash.com/photo-1529707571781-d9763fa0376e?q=80&w=2069&auto=format&fit=crop'
   },
   {
     icon: 'brain',
@@ -185,7 +185,7 @@ export const serviceItems = [
         description: 'Monitor engine diagnostics, component wear patterns, and operating conditions to predict maintenance needs before failures occur, reducing downtime and repair costs.'
       }
     ],
-    image: '/images/services/ai-analytics.svg'
+    image: 'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?q=80&w=2070&auto=format&fit=crop'
   },
   {
     icon: 'shield',
@@ -213,7 +213,7 @@ export const serviceItems = [
         description: 'In the event of theft, precise tracking enables quick recovery with specialized hardware that continues functioning even if traditional components are disabled.'
       }
     ],
-    image: '/images/services/advanced-security.svg'
+    image: 'https://images.unsplash.com/photo-1550565118-3a14e8d0386f?q=80&w=2070&auto=format&fit=crop'
   },
   {
     icon: 'line-chart',
@@ -241,7 +241,7 @@ export const serviceItems = [
         description: 'Improve passenger experience with smoother driving style monitoring, reduce fuel costs with idle time reduction, and optimize routes for maximum comfort and efficiency.'
       }
     ],
-    image: '/images/services/performance-optimization.svg'
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop'
   },
   {
     icon: 'smartphone',
@@ -269,7 +269,7 @@ export const serviceItems = [
         description: 'Facilitate seamless communication between drivers and dispatchers with integrated messaging, navigation updates, and document sharing capabilities.'
       }
     ],
-    image: '/images/services/mobile-management.svg'
+    image: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?q=80&w=2070&auto=format&fit=crop'
   },
   {
     icon: 'cog',
@@ -297,7 +297,7 @@ export const serviceItems = [
         description: 'Maintain detailed service records with automated documentation to ensure compliance with warranty requirements and simplify warranty claim processes.'
       }
     ],
-    image: '/images/services/maintenance-management.svg'
+    image: 'https://images.unsplash.com/photo-1518729366200-b143555c86a3?q=80&w=2039&auto=format&fit=crop'
   },
 ];
 
@@ -809,7 +809,7 @@ export const advancedFeatures = [
         description: 'Create executive dashboards that visualize key performance indicators across multiple fleet dimensions, enabling quick identification of operational strengths and weaknesses.'
       }
     ],
-    image: '/images/services/performance-optimization.svg'
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop'
   }
 ];
 
@@ -944,8 +944,8 @@ export const caseStudies = [
     title: 'Emergency Response Fleet Management',
     client: 'National Emergency Services',
     industry: 'Emergency Services',
-    logoImage: '/images/case-studies/logos/emergency-services.svg',
-    featuredImage: '/images/case-studies/featured/emergency-response.svg',
+    logoImage: 'https://images.unsplash.com/photo-1601972599720-36938d4ecd31?q=80&w=2057&auto=format&fit=crop',
+    featuredImage: 'https://images.unsplash.com/photo-1626015442720-a32cb30f1f94?q=80&w=2070&auto=format&fit=crop',
     summary: 'How National Emergency Services reduced response times by 41% and improved resource allocation with onSAT\'s emergency services solution.',
     challenge: 'National Emergency Services manages ambulances, fire trucks, and other emergency vehicles across an entire country. They faced critical challenges with response time optimization, resource allocation during major incidents, vehicle readiness issues, and coordination between different emergency service branches.',
     solution: 'onSAT deployed a specialized emergency services management platform with real-time tracking, intelligent dispatch assistance, emergency vehicle maintenance prediction, and inter-agency coordination features.',
