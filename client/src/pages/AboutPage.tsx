@@ -232,8 +232,8 @@ export default function AboutPage() {
         </div>
       </div>
       
-      {/* CTA Section */}
-      <div className="py-20 px-4 bg-primary text-white">
+      {/* Careers Section */}
+      <div id="careers" className="py-20 px-4 bg-primary text-white">
         <div className="container mx-auto max-w-6xl text-center">
           <h2 className="text-3xl font-bold mb-6">Join Our Team</h2>
           <p className="text-xl max-w-3xl mx-auto mb-10">
@@ -245,6 +245,141 @@ export default function AboutPage() {
             <Button variant="outline" size="lg" className="bg-transparent border-white text-white hover:bg-white/10">
               Our Culture
             </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Press Section */}
+      <div id="press" className="py-20 px-4 bg-gray-50">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Press & Media</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Stay updated with the latest news, press releases, and media coverage about onSAT.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="bg-white rounded-xl overflow-hidden shadow-md">
+              <div className="p-6">
+                <span className="inline-block bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded mb-3">
+                  Press Release
+                </span>
+                <h3 className="text-xl font-bold mb-3">onSAT Expands Operations to South America</h3>
+                <p className="text-gray-500 mb-3">March 15, 2025</p>
+                <p className="text-gray-600 mb-4">
+                  onSAT Technologies announces the opening of its new regional headquarters in São Paulo, Brazil, 
+                  marking a significant expansion in the South American market.
+                </p>
+                <a href="#" className="text-primary font-medium hover:underline">Read more →</a>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl overflow-hidden shadow-md">
+              <div className="p-6">
+                <span className="inline-block bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded mb-3">
+                  Media Coverage
+                </span>
+                <h3 className="text-xl font-bold mb-3">Forbes: Top 10 Fleet Management Innovators</h3>
+                <p className="text-gray-500 mb-3">February 22, 2025</p>
+                <p className="text-gray-600 mb-4">
+                  onSAT has been recognized as one of the Top 10 Fleet Management Innovators by Forbes for its 
+                  groundbreaking satellite-based tracking solutions.
+                </p>
+                <a href="#" className="text-primary font-medium hover:underline">Read more →</a>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl overflow-hidden shadow-md">
+              <div className="p-6">
+                <span className="inline-block bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded mb-3">
+                  Press Release
+                </span>
+                <h3 className="text-xl font-bold mb-3">onSAT Partners with Global Logistics Leader</h3>
+                <p className="text-gray-500 mb-3">January 10, 2025</p>
+                <p className="text-gray-600 mb-4">
+                  onSAT announces a strategic partnership with one of the world's largest logistics companies 
+                  to deploy its advanced fleet management solution across 20,000 vehicles.
+                </p>
+                <a href="#" className="text-primary font-medium hover:underline">Read more →</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center mt-12">
+            <Button className="bg-primary text-white">View All Press Releases</Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Blog Section */}
+      <div id="blog" className="py-20 px-4 bg-white">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Latest from Our Blog</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Insights, industry trends, and expert perspectives on fleet management and telematics.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="flex flex-col h-full">
+              <div className="h-48 bg-gray-200 rounded-t-xl overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1610647752706-3bb12232b3ab?q=80&w=2070&auto=format&fit=crop" 
+                  alt="AI in Fleet Management" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="flex-grow p-6 bg-gray-50 rounded-b-xl">
+                <span className="text-gray-500 text-sm">March 18, 2025</span>
+                <h3 className="text-xl font-bold my-2">How AI is Transforming Fleet Management in 2025</h3>
+                <p className="text-gray-600 mb-4">
+                  Explore the latest AI applications in fleet management and how they're driving efficiency and cost savings.
+                </p>
+                <a href="#" className="text-primary font-medium hover:underline">Read more →</a>
+              </div>
+            </div>
+
+            <div className="flex flex-col h-full">
+              <div className="h-48 bg-gray-200 rounded-t-xl overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1529310399831-ed472b81d589?q=80&w=2069&auto=format&fit=crop" 
+                  alt="Satellite Coverage" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="flex-grow p-6 bg-gray-50 rounded-b-xl">
+                <span className="text-gray-500 text-sm">March 10, 2025</span>
+                <h3 className="text-xl font-bold my-2">Satellite Coverage: Why It Matters for Global Fleets</h3>
+                <p className="text-gray-600 mb-4">
+                  Discover why satellite-based tracking provides critical advantages for fleets operating in remote areas.
+                </p>
+                <a href="#" className="text-primary font-medium hover:underline">Read more →</a>
+              </div>
+            </div>
+
+            <div className="flex flex-col h-full">
+              <div className="h-48 bg-gray-200 rounded-t-xl overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1580377968103-83bdee7175a1?q=80&w=2070&auto=format&fit=crop" 
+                  alt="Fleet Security" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="flex-grow p-6 bg-gray-50 rounded-b-xl">
+                <span className="text-gray-500 text-sm">March 3, 2025</span>
+                <h3 className="text-xl font-bold my-2">5 Essential Security Features for Modern Fleet Management</h3>
+                <p className="text-gray-600 mb-4">
+                  Learn about the critical security features that every fleet management system should include.
+                </p>
+                <a href="#" className="text-primary font-medium hover:underline">Read more →</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center mt-12">
+            <Button className="bg-primary text-white">Visit Our Blog</Button>
           </div>
         </div>
       </div>

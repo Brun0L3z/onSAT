@@ -12,6 +12,8 @@ import AboutPage from "@/pages/AboutPage";
 import TermsPage from "@/pages/TermsPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 import CookiesPage from "@/pages/CookiesPage";
+import SecurityPage from "@/pages/SecurityPage";
+import GdprPage from "@/pages/GdprPage";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
@@ -29,6 +31,8 @@ function Router() {
         <Route path="/terms" component={TermsPage} />
         <Route path="/privacy" component={PrivacyPage} />
         <Route path="/cookies" component={CookiesPage} />
+        <Route path="/gdpr" component={GdprPage} />
+        <Route path="/security" component={SecurityPage} />
         <Route component={NotFound} />
       </Switch>
       <Footer />
