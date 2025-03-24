@@ -110,7 +110,7 @@ export default function ServicesPage() {
             </div>
             <div className="relative h-[500px] bg-gray-200 rounded-xl overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1585264550248-1778be3b9813?q=80&w=1974&auto=format&fit=crop"
+                src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=2070&auto=format&fit=crop"
                 alt="Fleet management technology"
                 className="absolute inset-0 w-full h-full object-cover"
               />
