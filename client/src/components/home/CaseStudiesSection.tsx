@@ -35,15 +35,24 @@ export default function CaseStudiesSection() {
   return (
     <section 
       ref={sectionRef}
-      className={`py-20 px-4 bg-white transition-all duration-1000 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'
-      }`}
+      style={{
+        padding: '5rem 1rem',
+        backgroundColor: 'white',
+        transition: 'all 1s',
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translateY(0)' : 'translateY(20px)'
+      }}
     >
       <div className="container mx-auto max-w-6xl">
         <div 
-          className={`text-center mb-12 transition-all duration-500 delay-200 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}
+          style={{
+            textAlign: 'center',
+            marginBottom: '3rem',
+            transition: 'all 0.5s',
+            transitionDelay: '0.2s',
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(10px)'
+          }}
         >
           <h2 className="text-4xl font-bold mb-4">Success Stories</h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -129,9 +138,13 @@ export default function CaseStudiesSection() {
           ))}
         </div>
 
-        <div className={`text-center transition-all duration-500 delay-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}>
+        <div style={{
+            textAlign: 'center',
+            transition: 'all 0.5s',
+            transitionDelay: '0.7s',
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(10px)'
+          }}>
           <Link href="/case-studies">
             <Button variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-white">
               View All Case Studies
