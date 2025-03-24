@@ -814,6 +814,173 @@ export const advancedFeatures = [
 
 
 
+export const caseStudies = [
+  {
+    id: 'global-logistics-fleet',
+    title: 'Global Logistics Fleet Optimization',
+    client: 'TransGlobal Logistics',
+    industry: 'Logistics & Transportation',
+    logoImage: 'https://images.unsplash.com/photo-1586880244406-556ebe35f282?q=80&w=1974&auto=format&fit=crop',
+    featuredImage: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop',
+    summary: 'How TransGlobal Logistics optimized their 2,500-vehicle fleet across 6 continents with onSAT\'s satellite tracking and AI analytics.',
+    challenge: 'TransGlobal Logistics manages a diverse fleet of 2,500 vehicles across 6 continents. They struggled with visibility gaps in remote areas, fuel wastage, maintenance delays, and security concerns that were costing them millions annually.',
+    solution: 'onSAT implemented a comprehensive fleet management solution featuring satellite tracking for global coverage, AI-powered route optimization, predictive maintenance scheduling, and advanced security monitoring.',
+    results: [
+      '32% reduction in fuel consumption through optimized routes and driving behavior analysis',
+      '78% decrease in vehicle theft incidents with enhanced security features',
+      '43% improvement in on-time delivery performance',
+      '2.8 million USD annual savings in operational costs',
+      'Near-elimination of visibility gaps, even in the most remote regions'
+    ],
+    testimonial: {
+      quote: "onSAT's global satellite coverage was a game-changer for our operations. For the first time, we have true visibility of our entire fleet, regardless of location, and the predictive maintenance features have dramatically reduced our downtime.",
+      author: "Maria Rodriguez",
+      title: "Chief Operations Officer, TransGlobal Logistics"
+    },
+    solutionDetails: [
+      { 
+        title: 'Satellite Tracking Implementation', 
+        description: 'Installed tamper-resistant GPS devices with satellite connectivity on all 2,500 vehicles, ensuring continuous tracking regardless of cellular coverage.' 
+      },
+      { 
+        title: 'AI-Powered Route Optimization', 
+        description: 'Deployed machine learning algorithms that analyze historical traffic patterns, weather conditions, and delivery time windows to generate optimal routes.' 
+      },
+      { 
+        title: 'Predictive Maintenance System', 
+        description: 'Implemented IoT sensors and diagnostic monitoring that predict maintenance needs before failures occur, scheduling service during natural downtime periods.' 
+      },
+      { 
+        title: 'Security Protocols', 
+        description: 'Activated geofencing, remote immobilization capabilities, and real-time security alerts to prevent theft and unauthorized use.' 
+      }
+    ]
+  },
+  {
+    id: 'mining-fleet-safety',
+    title: 'Mining Fleet Safety Transformation',
+    client: 'African Mineral Resources',
+    industry: 'Mining',
+    logoImage: 'https://images.unsplash.com/photo-1581094271901-8022df4466f9?q=80&w=2070&auto=format&fit=crop',
+    featuredImage: 'https://images.unsplash.com/photo-1624149074218-4765aefbcb4e?q=80&w=2112&auto=format&fit=crop',
+    summary: 'How African Mineral Resources improved safety metrics by 89% and reduced operational costs by 21% with onSAT\'s remote tracking solutions.',
+    challenge: 'African Mineral Resources operates mining vehicles in harsh, remote environments across four countries. They faced significant safety incidents, vehicle damage due to harsh terrain, inadequate visibility in remote areas, and high maintenance costs for specialized equipment.',
+    solution: 'onSAT deployed ruggedized tracking devices with satellite connectivity, specialized sensors for mining equipment monitoring, AI-driven driver behavior analysis, and preventive maintenance systems designed for heavy-duty vehicles.',
+    results: [
+      '89% reduction in safety incidents through driver monitoring and coaching',
+      '21% decrease in operational costs despite extreme environments',
+      '67% improvement in equipment lifespan through advanced maintenance scheduling',
+      'Complete visibility across all mining sites, including those in deep quarries',
+      'Enhanced compliance with mining safety regulations through automated reporting'
+    ],
+    testimonial: {
+      quote: "The safety improvements alone justified our investment in onSAT's solution. The ability to monitor driver behavior in real-time and provide targeted coaching has transformed our safety culture. Additionally, the maintenance predictions have saved us millions by preventing catastrophic equipment failures.",
+      author: "Dr. Kwame Nkrumah",
+      title: "Director of Operations, African Mineral Resources"
+    },
+    solutionDetails: [
+      { 
+        title: 'Ruggedized Hardware Installation', 
+        description: 'Deployed specialized tracking devices designed to withstand extreme dust, vibration, temperature fluctuations, and other harsh mining conditions.' 
+      },
+      { 
+        title: 'Driver Safety Monitoring', 
+        description: 'Implemented AI systems that detect unsafe driving patterns in real-time, providing immediate operator feedback and detailed coaching reports.' 
+      },
+      { 
+        title: 'Equipment-Specific Diagnostics', 
+        description: 'Integrated with mining equipment diagnostic systems to monitor specialized components and predict maintenance needs for complex machinery.' 
+      },
+      { 
+        title: 'Satellite Communication Network', 
+        description: 'Established reliable tracking and communication in deep quarries and remote locations through a comprehensive satellite connectivity solution.' 
+      }
+    ]
+  },
+  {
+    id: 'city-transit-optimization',
+    title: 'Smart City Transit Optimization',
+    client: 'MetroTransit Authority',
+    industry: 'Public Transportation',
+    logoImage: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop',
+    featuredImage: 'https://images.unsplash.com/photo-1529373814685-77242b02ebaf?q=80&w=2070&auto=format&fit=crop',
+    summary: 'How MetroTransit Authority improved on-time performance by 56% and passenger satisfaction by 78% with onSAT\'s transit management system.',
+    challenge: 'MetroTransit Authority operates 1,200 buses and 300 light rail vehicles in a major metropolitan area. They struggled with unpredictable traffic patterns causing schedule adherence issues, poor passenger communication during delays, and inefficient maintenance scheduling that reduced fleet availability.',
+    solution: 'onSAT implemented a comprehensive transit management system featuring real-time GPS tracking, AI-driven schedule optimization, passenger information systems integration, and a predictive maintenance platform designed specifically for transit fleets.',
+    results: [
+      '56% improvement in on-time performance across all routes',
+      '78% increase in passenger satisfaction ratings',
+      '23% reduction in maintenance costs through optimized scheduling',
+      '34% decrease in fuel consumption through improved route efficiency',
+      'Real-time passenger updates reduced perceived wait times by 31%'
+    ],
+    testimonial: {
+      quote: "The integration of onSAT's system with our passenger information displays has completely transformed how our riders experience public transit. Not only are our vehicles running more efficiently and on-time, but passengers now have accurate, real-time information that makes their journey predictable and stress-free.",
+      author: "Jennifer Park",
+      title: "Transit Operations Director, MetroTransit Authority"
+    },
+    solutionDetails: [
+      { 
+        title: 'Real-Time Fleet Monitoring', 
+        description: 'Deployed GPS tracking with traffic pattern analysis to provide minute-by-minute location updates and schedule projections.' 
+      },
+      { 
+        title: 'Dynamic Schedule Adjustment', 
+        description: 'Implemented AI algorithms that automatically adjust schedules based on real-time conditions, optimizing headways between vehicles.' 
+      },
+      { 
+        title: 'Passenger Information Integration', 
+        description: 'Connected the tracking system with digital displays at stops and in-app notifications to provide real-time arrival predictions to passengers.' 
+      },
+      { 
+        title: 'Transit-Specific Maintenance Platform', 
+        description: 'Customized preventive maintenance schedules based on route conditions, passenger loads, and vehicle-specific diagnostics to maximize fleet availability.' 
+      }
+    ]
+  },
+  {
+    id: 'emergency-response-fleet',
+    title: 'Emergency Response Fleet Management',
+    client: 'National Emergency Services',
+    industry: 'Emergency Services',
+    logoImage: 'https://images.unsplash.com/photo-1601972599720-36938d4ecd31?q=80&w=2057&auto=format&fit=crop',
+    featuredImage: 'https://images.unsplash.com/photo-1626015442720-a32cb30f1f94?q=80&w=2070&auto=format&fit=crop',
+    summary: 'How National Emergency Services reduced response times by 41% and improved resource allocation with onSAT\'s emergency services solution.',
+    challenge: 'National Emergency Services manages ambulances, fire trucks, and other emergency vehicles across an entire country. They faced critical challenges with response time optimization, resource allocation during major incidents, vehicle readiness issues, and coordination between different emergency service branches.',
+    solution: 'onSAT deployed a specialized emergency services management platform with real-time tracking, intelligent dispatch assistance, emergency vehicle maintenance prediction, and inter-agency coordination features.',
+    results: [
+      '41% reduction in average emergency response times nationwide',
+      '62% improvement in resource allocation efficiency during major incidents',
+      '94% vehicle readiness rate, up from 76% before implementation',
+      'Seamless coordination between police, fire, and medical services',
+      '28% reduction in operational costs despite increased service levels'
+    ],
+    testimonial: {
+      quote: "In emergency services, every second counts. onSAT's solution has given our dispatchers unprecedented visibility into vehicle locations and status, allowing us to send the right resources to emergencies faster than ever before. The system has literally helped us save lives.",
+      author: "Commander Sarah Johnson",
+      title: "National Operations Coordinator, National Emergency Services"
+    },
+    solutionDetails: [
+      { 
+        title: 'Emergency Dispatch Optimization', 
+        description: 'Implemented AI-powered dispatch recommendations that identify the optimal vehicle for each emergency based on location, capabilities, and current status.' 
+      },
+      { 
+        title: 'Incident Command Support', 
+        description: 'Deployed a real-time command view that shows all resources during major incidents, enabling efficient allocation and coordination of emergency vehicles.' 
+      },
+      { 
+        title: 'Critical Maintenance Alerting', 
+        description: 'Created specialized maintenance monitoring that prioritizes systems critical for emergency response, ensuring vehicle readiness for life-saving missions.' 
+      },
+      { 
+        title: 'Inter-Agency Coordination Platform', 
+        description: 'Developed secure information sharing capabilities that allow different emergency service branches to view and coordinate with each other\'s resources.' 
+      }
+    ]
+  }
+];
+
 export const footerLinks = {
   solutions: [
     { name: 'Satellite Tracking', href: '/services#satellite' },
@@ -824,6 +991,7 @@ export const footerLinks = {
   ],
   company: [
     { name: 'About Us', href: '/about' },
+    { name: 'Case Studies', href: '/case-studies' },
     { name: 'Careers', href: '/about#careers' },
     { name: 'Press', href: '/about#press' },
     { name: 'Blog', href: '/about#blog' },
