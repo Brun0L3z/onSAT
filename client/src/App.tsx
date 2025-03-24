@@ -15,6 +15,9 @@ import PrivacyPage from "@/pages/PrivacyPage";
 import CookiesPage from "@/pages/CookiesPage";
 import SecurityPage from "@/pages/SecurityPage";
 import GdprPage from "@/pages/GdprPage";
+import MiningFleetSafety from "@/pages/case-studies/MiningFleetSafety";
+import CityTransitOptimization from "@/pages/case-studies/CityTransitOptimization";
+import EmergencyResponseFleet from "@/pages/case-studies/EmergencyResponseFleet";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
@@ -29,6 +32,9 @@ function Router() {
         <Route path="/industries" component={IndustriesPage} />
         <Route path="/solutions" component={SolutionsPage} />
         <Route path="/case-studies" component={CaseStudiesPage} />
+        <Route path="/case-studies/mining-fleet-safety" component={MiningFleetSafety} />
+        <Route path="/case-studies/city-transit-optimization" component={CityTransitOptimization} />
+        <Route path="/case-studies/emergency-response-fleet" component={EmergencyResponseFleet} />
         <Route path="/contact" component={ContactPage} />
         <Route path="/terms" component={TermsPage} />
         <Route path="/privacy" component={PrivacyPage} />

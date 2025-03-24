@@ -72,7 +72,7 @@ export default function CaseStudiesSection() {
               }}
             >
               <Link 
-                href={`/case-studies#${study.id}`}
+                href={`/case-studies/${study.id}`}
                 className="block h-full"
               >
                 <Card 
