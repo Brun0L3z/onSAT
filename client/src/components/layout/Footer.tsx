@@ -35,12 +35,12 @@ const Footer = () => {
             <ul className="space-y-3">
               {footerLinks.solutions.map((link, index) => (
                 <li key={index}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-gray-400 hover:text-white transition-colors"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -51,12 +51,12 @@ const Footer = () => {
             <ul className="space-y-3">
               {footerLinks.company.map((link, index) => (
                 <li key={index}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-gray-400 hover:text-white transition-colors"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -85,15 +85,15 @@ const Footer = () => {
               &copy; {new Date().getFullYear()} onSAT Technologies. All rights reserved.
             </p>
             <div className="flex space-x-6">
-              <a href="#" className="text-gray-500 hover:text-white transition-colors">
+              <Link href="/terms" className="text-gray-500 hover:text-white transition-colors">
                 Terms
-              </a>
-              <a href="#" className="text-gray-500 hover:text-white transition-colors">
+              </Link>
+              <Link href="/privacy" className="text-gray-500 hover:text-white transition-colors">
                 Privacy
-              </a>
-              <a href="#" className="text-gray-500 hover:text-white transition-colors">
+              </Link>
+              <Link href="/cookies" className="text-gray-500 hover:text-white transition-colors">
                 Cookies
-              </a>
+              </Link>
             </div>
           </div>
         </div>
