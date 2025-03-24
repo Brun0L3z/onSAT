@@ -3,6 +3,7 @@ import { serviceItems } from "@/lib/constants";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { GlassButton } from "@/components/ui/glass-button";
+import { FeatureDetailsDialog } from "@/components/ui/feature-details-dialog";
 
 export default function ServicesPage() {
   // Change navbar background on this page
@@ -51,7 +52,18 @@ export default function ServicesPage() {
                   <CardDescription>{service.description}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button variant="outline" className="w-full">Learn More</Button>
+                  <FeatureDetailsDialog 
+                    feature={{
+                      title: service.title,
+                      description: service.description,
+                      fullDescription: service.fullDescription,
+                      benefits: service.benefits,
+                      useCases: service.useCases,
+                      image: service.image,
+                      icon: getIconPath(service.icon)
+                    }}
+                    trigger={<Button variant="outline" className="w-full">Learn More</Button>}
+                  />
                 </CardContent>
               </Card>
             ))}

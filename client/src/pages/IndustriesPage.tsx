@@ -3,6 +3,7 @@ import { industryItems } from "@/lib/constants";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { GlassButton } from "@/components/ui/glass-button";
+import { FeatureDetailsDialog } from "@/components/ui/feature-details-dialog";
 
 export default function IndustriesPage() {
   // Change navbar background on this page
@@ -84,7 +85,18 @@ export default function IndustriesPage() {
                   </ul>
                 </CardContent>
                 <CardFooter className="pt-0">
-                  <Button variant="outline" className="w-full">Learn More</Button>
+                  <FeatureDetailsDialog 
+                    feature={{
+                      title: industry.title,
+                      description: industry.description,
+                      fullDescription: industry.fullDescription,
+                      benefits: industry.benefits,
+                      useCases: industry.useCases,
+                      image: industry.image,
+                      icon: getIconPath(industry.icon)
+                    }}
+                    trigger={<Button variant="outline" className="w-full">Learn More</Button>}
+                  />
                 </CardFooter>
               </Card>
             ))}

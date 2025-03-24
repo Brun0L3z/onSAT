@@ -134,31 +134,169 @@ export const serviceItems = [
     icon: 'satellite',
     title: 'Satellite Tracking',
     description: 'Global positioning with advanced satellite technology for real-time location tracking of your fleet anywhere in the world.',
+    fullDescription: 'Our satellite tracking technology ensures continuous visibility of your fleet regardless of location or local infrastructure. Using a network of global satellites, our solution provides reliable tracking even in the most remote areas, harsh environments, or regions with limited cellular coverage.',
+    benefits: [
+      'Continuous tracking in remote areas without cellular coverage',
+      'Real-time position updates with configurable frequency',
+      'Historical route playback for comprehensive journey analysis',
+      'Accurate ETA calculations based on real-time conditions',
+      'Reliable operation in all weather conditions and environments'
+    ],
+    useCases: [
+      {
+        industry: 'Remote Transportation',
+        description: 'For vehicles operating in rural areas, deserts, mountains, or at sea, satellite tracking provides uninterrupted visibility regardless of cellular infrastructure limitations.'
+      },
+      {
+        industry: 'International Logistics',
+        description: 'Track cross-border shipments seamlessly without dealing with multiple cellular providers or coverage gaps when crossing different countries.'
+      },
+      {
+        industry: 'Critical Operations',
+        description: 'Ensure continuous monitoring of high-value assets, emergency vehicles, or security transports with redundant tracking systems that combine cellular and satellite technologies.'
+      }
+    ],
+    image: 'https://images.unsplash.com/photo-1529707571781-d9763fa0376e?q=80&w=2069&auto=format&fit=crop'
   },
   {
     icon: 'brain',
     title: 'AI-Powered Analytics',
     description: 'Intelligent data analysis and predictive maintenance recommendations to optimize fleet performance and reduce costs.',
+    fullDescription: 'Our artificial intelligence engine transforms the vast amounts of data collected from your vehicles into actionable insights. By analyzing patterns in driving behavior, vehicle performance, route efficiency, and maintenance history, our AI provides predictive recommendations to optimize operations and reduce costs.',
+    benefits: [
+      'Reduce maintenance costs with predictive maintenance scheduling',
+      'Identify potential vehicle issues before they cause breakdowns',
+      'Optimize routes based on historical traffic patterns and real-time conditions',
+      'Improve driver safety through behavioral analysis and coaching',
+      'Reduce fuel consumption with AI-optimized driving recommendations'
+    ],
+    useCases: [
+      {
+        industry: 'Large Fleet Operations',
+        description: 'Process millions of data points daily to extract patterns and anomalies that human analysts might miss, providing fleet managers with clear, actionable insights for operational improvements.'
+      },
+      {
+        industry: 'Logistics Optimization',
+        description: 'Analyze historical delivery data, traffic patterns, weather conditions, and vehicle performance to automatically generate optimal routes and schedules for maximum efficiency.'
+      },
+      {
+        industry: 'Preventive Fleet Maintenance',
+        description: 'Monitor engine diagnostics, component wear patterns, and operating conditions to predict maintenance needs before failures occur, reducing downtime and repair costs.'
+      }
+    ],
+    image: 'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?q=80&w=2070&auto=format&fit=crop'
   },
   {
     icon: 'shield',
     title: 'Advanced Security',
     description: 'Comprehensive vehicle security with real-time alerts, remote immobilization, and theft recovery services.',
+    fullDescription: 'Our advanced security features provide comprehensive protection for your vehicles and assets against theft, unauthorized use, and other security threats. Combining real-time monitoring, instant alerts, and remote control capabilities, we help you safeguard your fleet investments.',
+    benefits: [
+      'Immediate theft detection and recovery assistance',
+      'Remote vehicle immobilization to prevent unauthorized use',
+      'Geofence breach notifications for territory enforcement',
+      'After-hours movement alerts for suspicious activity detection',
+      'Driver authentication to prevent unauthorized vehicle access'
+    ],
+    useCases: [
+      {
+        industry: 'High-Value Asset Protection',
+        description: 'Secure expensive vehicles and equipment with multi-layered protection including tamper-resistant hardware, motion detection, and remote shutdown capabilities.'
+      },
+      {
+        industry: 'Fleet Security Management',
+        description: 'Enforce company policies regarding vehicle use with geofencing, after-hours movement detection, and driver authentication to prevent misuse and unauthorized access.'
+      },
+      {
+        industry: 'Theft Recovery',
+        description: 'In the event of theft, precise tracking enables quick recovery with specialized hardware that continues functioning even if traditional components are disabled.'
+      }
+    ],
+    image: 'https://images.unsplash.com/photo-1550565118-3a14e8d0386f?q=80&w=2070&auto=format&fit=crop'
   },
   {
     icon: 'line-chart',
     title: 'Performance Optimization',
     description: 'Detailed insights into driver behavior, fuel efficiency, and route optimization to maximize operational performance.',
+    fullDescription: 'Our performance optimization tools provide comprehensive analytics and actionable insights to improve every aspect of your fleet operations. From driver behavior to fuel efficiency and route planning, we help you identify opportunities for operational improvements and cost savings.',
+    benefits: [
+      'Reduce fuel consumption by up to 25% through driving behavior analysis',
+      'Minimize idle time with automated monitoring and driver coaching',
+      'Optimize routes to reduce mileage and increase productive time',
+      'Improve vehicle longevity through driving style analysis',
+      'Reduce environmental impact with emissions monitoring'
+    ],
+    useCases: [
+      {
+        industry: 'Delivery Services',
+        description: 'Analyze delivery routes, driver behavior, and vehicle performance to reduce time-per-delivery, increase stops-per-day, and improve customer satisfaction with more accurate ETAs.'
+      },
+      {
+        industry: 'Service Fleets',
+        description: 'Optimize technician dispatching, reduce response times, and increase the number of service calls completed daily through intelligent route planning and performance analytics.'
+      },
+      {
+        industry: 'Passenger Transportation',
+        description: 'Improve passenger experience with smoother driving style monitoring, reduce fuel costs with idle time reduction, and optimize routes for maximum comfort and efficiency.'
+      }
+    ],
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop'
   },
   {
     icon: 'smartphone',
     title: 'Mobile Fleet Management',
     description: 'Manage your entire fleet on-the-go with our intuitive mobile app, providing real-time access to critical data.',
+    fullDescription: 'Our mobile fleet management solution puts the power of our platform in your pocket, allowing you to monitor and manage your fleet from anywhere at any time. With our intuitive mobile app, you have immediate access to real-time vehicle locations, alerts, reports, and control functions.',
+    benefits: [
+      'Access real-time fleet information from anywhere',
+      'Receive instant notifications for critical events',
+      'Approve maintenance requests and dispatches on-the-go',
+      'View comprehensive dashboards and reports on mobile devices',
+      'Maintain operational control even when away from the office'
+    ],
+    useCases: [
+      {
+        industry: 'Field Management',
+        description: 'Enable supervisors and managers to monitor team locations, adjust assignments, and respond to client needs in real-time while in the field themselves.'
+      },
+      {
+        industry: 'Executive Oversight',
+        description: 'Provide company leadership with instant visibility into fleet operations, performance metrics, and critical alerts without requiring them to log into desktop systems.'
+      },
+      {
+        industry: 'Driver Communication',
+        description: 'Facilitate seamless communication between drivers and dispatchers with integrated messaging, navigation updates, and document sharing capabilities.'
+      }
+    ],
+    image: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?q=80&w=2070&auto=format&fit=crop'
   },
   {
     icon: 'cog',
     title: 'Maintenance Management',
     description: 'Automated service scheduling, maintenance alerts, and detailed vehicle health reports to prevent costly breakdowns.',
+    fullDescription: 'Our maintenance management system helps you implement a proactive approach to vehicle maintenance, reducing downtime and extending vehicle lifespan. By monitoring vehicle diagnostics, tracking service history, and automating maintenance scheduling, we help keep your fleet in optimal condition at all times.',
+    benefits: [
+      'Reduce vehicle downtime with preventive maintenance',
+      'Extend vehicle lifespan with proper service timing',
+      'Lower repair costs by addressing issues before they escalate',
+      'Maintain warranty compliance with documented service records',
+      'Optimize maintenance budgets with predictive cost analyses'
+    ],
+    useCases: [
+      {
+        industry: 'Commercial Fleets',
+        description: 'Implement automated maintenance scheduling based on mileage, engine hours, and diagnostic trouble codes to minimize downtime and maximize vehicle availability.'
+      },
+      {
+        industry: 'Heavy Equipment Management',
+        description: 'Monitor component wear, fluid levels, and operational parameters of specialized equipment to prevent costly breakdowns and extend machinery lifespan.'
+      },
+      {
+        industry: 'Warranty Compliance',
+        description: 'Maintain detailed service records with automated documentation to ensure compliance with warranty requirements and simplify warranty claim processes.'
+      }
+    ],
+    image: 'https://images.unsplash.com/photo-1518729366200-b143555c86a3?q=80&w=2039&auto=format&fit=crop'
   },
 ];
 
@@ -167,49 +305,225 @@ export const industryItems = [
     icon: 'truck',
     title: 'Logistics',
     description: 'Optimize your fleet operations with real-time tracking and advanced analytics.',
-    image: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=2070&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=2070&auto=format&fit=crop',
+    fullDescription: 'Our logistics solutions provide end-to-end visibility across your entire supply chain, enabling you to streamline operations, reduce costs, and improve delivery times. With real-time tracking and AI-powered analytics, you can make data-driven decisions to optimize routes, monitor driver behavior, and ensure on-time deliveries.',
+    benefits: [
+      'Reduce fuel consumption by up to 30% with optimized routing',
+      'Minimize idle time and unauthorized vehicle use',
+      'Improve delivery accuracy and customer satisfaction',
+      'Enhance driver safety and reduce maintenance costs',
+      'Gain comprehensive insights with detailed reporting and analytics'
+    ],
+    useCases: [
+      {
+        industry: 'Long-haul Transportation',
+        description: 'For cross-country and international shipping, our satellite coverage ensures continuous tracking even in remote areas without cellular service, while providing real-time ETA updates and automated customs documentation.'
+      },
+      {
+        industry: 'Last-mile Delivery',
+        description: 'Optimize urban delivery routes with traffic-aware algorithms, provide accurate delivery windows to customers, and capture electronic proof of delivery, all while monitoring driver behavior and vehicle efficiency.'
+      },
+      {
+        industry: 'Cold Chain Logistics',
+        description: 'Monitor temperature-sensitive cargo in real-time with specialized sensors integrated into our tracking system, ensuring compliance with regulations and immediate alerts for any threshold violations.'
+      }
+    ]
   },
   {
     icon: 'school',
     title: 'Education',
     description: 'Ensure student safety with advanced school bus tracking and monitoring.',
-    image: 'https://images.unsplash.com/photo-1583416750470-965b2707b355?q=80&w=1974&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1583416750470-965b2707b355?q=80&w=1974&auto=format&fit=crop',
+    fullDescription: 'Our education-focused fleet management solutions enhance student transportation safety, efficiency, and reliability. From real-time bus tracking for parents to comprehensive route optimization for school districts, we provide the tools needed to ensure safe and efficient student transport.',
+    benefits: [
+      'Increase student safety with real-time tracking and monitoring',
+      'Reduce transportation costs through route optimization',
+      'Provide peace of mind to parents with mobile tracking apps',
+      'Improve driver behavior and adherence to safety protocols',
+      'Simplify compliance with transportation regulations'
+    ],
+    useCases: [
+      {
+        industry: 'K-12 School Districts',
+        description: 'Enable parents to track school buses in real-time through a mobile app, receive notifications when buses are approaching, and optimize routes to minimize student time on buses while maximizing efficiency.'
+      },
+      {
+        industry: 'Universities and Colleges',
+        description: 'Manage campus shuttle services with accurate arrival predictions, occupancy monitoring, and integration with campus security systems for a safer and more efficient campus transportation experience.'
+      },
+      {
+        industry: 'Special Education Transportation',
+        description: 'Provide specialized tracking for special needs transportation, including monitoring of equipment, personalized pickup/dropoff protocols, and detailed reporting for compliance requirements.'
+      }
+    ]
   },
   {
     icon: 'hospital',
     title: 'Healthcare',
     description: 'Streamline medical transportation and equipment tracking for better patient care.',
-    image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop',
+    fullDescription: 'Our healthcare transportation solutions are designed to meet the unique challenges of medical logistics, equipment tracking, and patient transport. From ambulance fleet management to medical supply chain optimization, we help healthcare providers deliver timely and efficient care.',
+    benefits: [
+      'Reduce response times for emergency medical services',
+      'Track and manage medical equipment and supplies in transit',
+      'Optimize non-emergency medical transportation routes',
+      'Monitor temperature-sensitive medication and samples',
+      'Improve patient experience with accurate ETA notifications'
+    ],
+    useCases: [
+      {
+        industry: 'Emergency Medical Services',
+        description: 'Enhance dispatch efficiency with AI-powered routing that accounts for traffic and weather conditions, while providing real-time tracking of ambulances and vital equipment for hospital preparedness.'
+      },
+      {
+        industry: 'Medical Supply Chain',
+        description: 'Track critical medical supplies, equipment, and pharmaceuticals throughout the supply chain with temperature monitoring, chain of custody verification, and predictive inventory management.'
+      },
+      {
+        industry: 'Patient Transportation',
+        description: 'Optimize non-emergency medical transportation with patient-specific needs consideration, appointment scheduling integration, and detailed reporting for insurance and compliance purposes.'
+      }
+    ]
   },
   {
     icon: 'shield',
     title: 'Security',
     description: 'Enhance security operations with advanced vehicle and personnel tracking.',
-    image: 'https://images.unsplash.com/photo-1639322537231-2f206e06af84?q=80&w=1964&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1639322537231-2f206e06af84?q=80&w=1964&auto=format&fit=crop',
+    fullDescription: 'Our security-focused solutions provide comprehensive tracking and management for security vehicles, personnel, and assets. With real-time monitoring, geofencing capabilities, and immediate alerting, we help security organizations enhance their operational effectiveness and response capabilities.',
+    benefits: [
+      'Improve response times to security incidents',
+      'Track security personnel and vehicles in real-time',
+      'Set up geofence alerts for unauthorized movements',
+      'Enhance coordination between security teams',
+      'Generate detailed activity reports for post-incident analysis'
+    ],
+    useCases: [
+      {
+        industry: 'Private Security Firms',
+        description: 'Optimize patrol routes, verify guard tour compliance, and provide instant backup requests with location sharing for enhanced security operations and client reporting.'
+      },
+      {
+        industry: 'Cash-in-Transit Services',
+        description: 'Implement advanced route security with real-time tracking, panic button functionality, and remote immobilization capabilities to protect high-value assets in transit.'
+      },
+      {
+        industry: 'Event Security',
+        description: 'Coordinate security teams at large events with live personnel tracking, dynamic zone assignment, and integrated communication tools for comprehensive security coverage.'
+      }
+    ]
   },
   {
     icon: 'plane',
     title: 'Aviation',
     description: 'Optimize ground support equipment and airport vehicle management.',
-    image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop',
+    fullDescription: 'Our aviation solutions focus on ground support equipment (GSE) and airport vehicle management to improve operational efficiency, reduce delays, and enhance safety. With specialized tracking and management tools, we help airports and airlines streamline ground operations.',
+    benefits: [
+      'Reduce aircraft turnaround times with optimized GSE allocation',
+      'Minimize ground vehicle idle time and fuel consumption',
+      'Enhance airside safety with speed monitoring and geofencing',
+      'Improve maintenance scheduling for ground equipment',
+      'Provide comprehensive visibility of all ground operations'
+    ],
+    useCases: [
+      {
+        industry: 'Airport Operations',
+        description: 'Manage the entire ground vehicle fleet with real-time tracking, zone-based access control, and automated compliance with airside regulations for improved safety and efficiency.'
+      },
+      {
+        industry: 'Ground Handling Companies',
+        description: 'Optimize equipment utilization with intelligent dispatching, equipment health monitoring, and performance metrics to reduce turnaround times and operational costs.'
+      },
+      {
+        industry: 'Airline Catering',
+        description: 'Ensure timely delivery of catering services with synchronized scheduling, temperature monitoring for food safety, and integrated workflow management for seamless operations.'
+      }
+    ]
   },
   {
     icon: 'factory',
     title: 'Manufacturing',
     description: 'Enhance production efficiency with comprehensive asset tracking.',
-    image: 'https://images.unsplash.com/photo-1621905252472-943afaa20e20?q=80&w=2069&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1621905252472-943afaa20e20?q=80&w=2069&auto=format&fit=crop',
+    fullDescription: 'Our manufacturing solutions provide end-to-end visibility of your industrial vehicle fleet, equipment, and material handling assets. From forklifts to delivery trucks, we help manufacturing operations improve efficiency, safety, and resource utilization.',
+    benefits: [
+      'Optimize internal logistics and material movement',
+      'Reduce equipment downtime with predictive maintenance',
+      'Improve workplace safety with driver behavior monitoring',
+      'Enhance inventory management with accurate tracking',
+      'Integrate with manufacturing execution systems for unified operations'
+    ],
+    useCases: [
+      {
+        industry: 'Warehouse Operations',
+        description: 'Optimize forklift and material handling equipment utilization with indoor positioning, operator performance metrics, and automated safety compliance checking for efficient operations.'
+      },
+      {
+        industry: 'Just-in-Time Manufacturing',
+        description: 'Ensure precise timing of component deliveries with synchronized tracking of supplier shipments, yard management, and production line scheduling for minimal inventory costs.'
+      },
+      {
+        industry: 'Heavy Industry',
+        description: 'Track specialized industrial vehicles and equipment with rugged hardware solutions that withstand harsh environments, while monitoring safety parameters and operational efficiency.'
+      }
+    ]
   },
   {
     icon: 'building',
     title: 'Construction',
     description: 'Track and manage construction equipment and vehicles efficiently.',
-    image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop',
+    fullDescription: 'Our construction industry solutions deliver comprehensive tracking and management for heavy equipment, vehicles, and assets across multiple job sites. With specialized features for equipment utilization, maintenance, and security, we help construction companies maximize productivity and reduce costs.',
+    benefits: [
+      'Increase equipment utilization rates across job sites',
+      'Reduce theft and unauthorized use with geofencing',
+      'Optimize fuel consumption and maintenance scheduling',
+      'Improve project planning with accurate equipment availability data',
+      'Enhance billing accuracy for equipment usage'
+    ],
+    useCases: [
+      {
+        industry: 'General Contractors',
+        description: 'Manage diverse equipment fleets across multiple sites with real-time tracking, hours-of-service monitoring, and automated utilization reporting for optimized resource allocation.'
+      },
+      {
+        industry: 'Equipment Rental Companies',
+        description: 'Track rented equipment location and usage with accurate operational hours logging, preventive maintenance scheduling, and theft recovery capabilities for asset protection.'
+      },
+      {
+        industry: 'Infrastructure Projects',
+        description: 'Coordinate large-scale operations with comprehensive equipment tracking, operator efficiency metrics, and integration with project management software for streamlined workflows.'
+      }
+    ]
   },
   {
     icon: 'hammer',
     title: 'Mining',
     description: 'Optimize mining operations with advanced vehicle and equipment tracking.',
-    image: 'https://www.mining.com/wp-content/uploads/2023/09/AdobeStock_310088430-1024x728.jpeg'
+    image: 'https://www.mining.com/wp-content/uploads/2023/09/AdobeStock_310088430-1024x728.jpeg',
+    fullDescription: 'Our mining solutions are specifically designed for the challenging environments and specialized equipment used in mining operations. With ruggedized hardware and satellite connectivity, we provide continuous tracking and monitoring even in the most remote mining locations.',
+    benefits: [
+      'Enhance safety with real-time personnel and vehicle tracking',
+      'Optimize haul truck routes and loading/unloading cycles',
+      'Monitor equipment health in harsh operating conditions',
+      'Improve fuel efficiency and reduce maintenance costs',
+      'Ensure regulatory compliance with detailed operational logging'
+    ],
+    useCases: [
+      {
+        industry: 'Open-pit Mining',
+        description: 'Optimize haul truck routes, excavator utilization, and loading efficiency with GPS tracking, load monitoring, and integrated dispatch systems for maximum productivity and minimal cycle times.'
+      },
+      {
+        industry: 'Underground Mining',
+        description: 'Track personnel and equipment in underground environments with specialized positioning technology, environmental monitoring, and emergency response coordination for enhanced safety.'
+      },
+      {
+        industry: 'Remote Site Operations',
+        description: 'Maintain operational visibility in isolated locations with satellite-based tracking, autonomous vehicle monitoring, and comprehensive fleet management despite limited infrastructure.'
+      }
+    ]
   },
 ];
 
@@ -218,16 +532,85 @@ export const solutionFeatures = [
     icon: 'map-pin',
     title: 'Real-time Tracking',
     description: 'Monitor your fleet\'s location with precision GPS technology and satellite connectivity.',
+    fullDescription: 'Our real-time tracking solution provides continuous visibility of your entire fleet with second-by-second location updates. Using a combination of GPS, cellular, and satellite technologies, we ensure you always know where your vehicles are, even in the most remote locations or challenging environments.',
+    benefits: [
+      'Always know the exact location of every vehicle in your fleet',
+      'Track vehicles in remote areas with satellite connectivity',
+      'Receive accurate ETAs based on real-time conditions',
+      'Replay historical routes for analysis and reporting',
+      'View all vehicles on a single map interface for comprehensive oversight'
+    ],
+    useCases: [
+      {
+        industry: 'Delivery Companies',
+        description: 'Provide customers with accurate delivery windows and real-time tracking links, while enabling dispatchers to monitor and optimize routes for maximum efficiency.'
+      },
+      {
+        industry: 'Field Service',
+        description: 'Dispatch the closest technician to emergency calls, track time on site, and provide accurate arrival estimates to customers waiting for service.'
+      },
+      {
+        industry: 'Public Transportation',
+        description: 'Give passengers real-time bus or shuttle locations through public-facing apps, while maintaining comprehensive fleet visibility for operations managers.'
+      }
+    ],
+    image: 'https://images.unsplash.com/photo-1598886221201-df27fc125f13?q=80&w=2070&auto=format&fit=crop'
   },
   {
     icon: 'gauge',
     title: 'Performance Metrics',
     description: 'Comprehensive analytics on fuel usage, driving patterns, and vehicle health.',
+    fullDescription: 'Our performance metrics system collects and analyzes data from your vehicles to provide actionable insights into operational efficiency. From fuel consumption and driving behavior to maintenance needs and route optimization, our comprehensive analytics help you identify areas for improvement and make data-driven decisions.',
+    benefits: [
+      'Reduce fuel costs by identifying inefficient driving patterns',
+      'Extend vehicle lifespan with proper usage monitoring',
+      'Compare performance across drivers, vehicles, and routes',
+      'Identify training needs based on driving behavior analysis',
+      'Track key performance indicators with customizable dashboards'
+    ],
+    useCases: [
+      {
+        industry: 'Trucking Companies',
+        description: 'Analyze long-haul route efficiency, driver performance, and fuel consumption patterns to optimize operations and reduce per-mile costs across the entire fleet.'
+      },
+      {
+        industry: 'Rental Car Companies',
+        description: 'Monitor vehicle usage, driving behavior of renters, and vehicle health to optimize maintenance schedules and extend fleet lifespan.'
+      },
+      {
+        industry: 'Municipal Fleets',
+        description: 'Track usage patterns, idle time, and fuel efficiency of government vehicles to ensure responsible use of public resources and accountability.'
+      }
+    ],
+    image: 'https://images.unsplash.com/photo-1535320485706-44d43b919500?q=80&w=2070&auto=format&fit=crop'
   },
   {
     icon: 'bell',
     title: 'Instant Alerts',
     description: 'Receive notifications for critical events, maintenance needs, and security concerns.',
+    fullDescription: 'Our alert system keeps you informed of important events in real-time through multiple channels including email, SMS, mobile notifications, and within our platform. With customizable alert parameters, you can set thresholds and conditions that matter most to your operation, ensuring you never miss critical information.',
+    benefits: [
+      'Respond quickly to emergency situations and security threats',
+      'Prevent vehicle breakdowns with timely maintenance alerts',
+      'Improve driver safety by identifying risky behaviors immediately',
+      'Ensure compliance with company policies through violation notifications',
+      'Customize alert parameters and recipients for different event types'
+    ],
+    useCases: [
+      {
+        industry: 'Security Transport',
+        description: 'Receive immediate notifications for route deviations, unauthorized stops, or security breaches when transporting valuable or sensitive cargo, enabling rapid response.'
+      },
+      {
+        industry: 'Construction Equipment',
+        description: 'Get alerts for unauthorized use outside working hours, movement beyond geofenced areas, or when equipment enters or exits designated job sites.'
+      },
+      {
+        industry: 'Temperature-Controlled Transport',
+        description: 'Monitor refrigeration units with real-time alerts for temperature fluctuations, ensuring cargo integrity and compliance with health regulations.'
+      }
+    ],
+    image: 'https://images.unsplash.com/photo-1607278967323-74db946fb9dc?q=80&w=2070&auto=format&fit=crop'
   },
 ];
 
