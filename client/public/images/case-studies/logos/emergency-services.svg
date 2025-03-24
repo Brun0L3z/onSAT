@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#ffebee"/>
+  <circle cx="100" cy="100" r="70" fill="#cc0000" opacity="0.8"/>
+  <text x="100" y="85" font-family="Arial" font-size="14" fill="white" text-anchor="middle">National</text>
+  <text x="100" y="105" font-family="Arial" font-size="14" fill="white" text-anchor="middle">Emergency</text>
+  <text x="100" y="125" font-family="Arial" font-size="14" fill="white" text-anchor="middle">Services</text>
+  <rect x="85" y="40" width="30" height="30" fill="white"/>
+  <rect x="95" y="45" width="10" height="20" fill="#cc0000"/>
+  <rect x="90" y="50" width="20" height="10" fill="#cc0000"/>
+</svg>

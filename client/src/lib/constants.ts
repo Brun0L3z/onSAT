@@ -114,17 +114,17 @@ export const navLinks: NavLink[] = [
 
 export const heroSlides = [
   {
-    image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80',
+    image: '/images/hero/slide1.svg',
     title: 'Secure Your Fleet with Advanced AI & Satellite Technology',
     description: 'onSAT delivers premium fleet management solutions powered by cutting-edge technology to optimize operations and enhance security worldwide.',
   },
   {
-    image: 'https://media.licdn.com/dms/image/v2/D4D12AQEG2aR4fsy9GA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1677497622392?e=2147483647&v=beta&t=seG0p0z2Yl_726K9UPB79TqmitSrXq4x1YEN8xUW3Hk',
+    image: '/images/hero/slide2.svg',
     title: 'Real-time Fleet Monitoring & Analytics',
     description: 'Get comprehensive insights into your fleet operations with our state-of-the-art telematics solutions.',
   },
   {
-    image: 'https://uffizio.com/wp-content/uploads/2024/02/ADAS-50-1.jpg',
+    image: '/images/hero/slide3.svg',
     title: 'AI-Powered Fleet Management',
     description: 'Leverage artificial intelligence to optimize routes, improve driver safety, and reduce operational costs.',
   },
@@ -944,8 +944,8 @@ export const caseStudies = [
     title: 'Emergency Response Fleet Management',
     client: 'National Emergency Services',
     industry: 'Emergency Services',
-    logoImage: 'https://images.unsplash.com/photo-1601972599720-36938d4ecd31?q=80&w=2057&auto=format&fit=crop',
-    featuredImage: 'https://images.unsplash.com/photo-1626015442720-a32cb30f1f94?q=80&w=2070&auto=format&fit=crop',
+    logoImage: '/images/case-studies/logos/emergency-services.svg',
+    featuredImage: '/images/case-studies/featured/emergency-response.svg',
     summary: 'How National Emergency Services reduced response times by 41% and improved resource allocation with onSAT\'s emergency services solution.',
     challenge: 'National Emergency Services manages ambulances, fire trucks, and other emergency vehicles across an entire country. They faced critical challenges with response time optimization, resource allocation during major incidents, vehicle readiness issues, and coordination between different emergency service branches.',
     solution: 'onSAT deployed a specialized emergency services management platform with real-time tracking, intelligent dispatch assistance, emergency vehicle maintenance prediction, and inter-agency coordination features.',
