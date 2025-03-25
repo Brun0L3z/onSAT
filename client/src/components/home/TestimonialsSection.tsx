@@ -159,16 +159,16 @@ const TestimonialsSection = () => {
                 </div>
                 {/* Position testimonial author info at the bottom with flex-end */}
                 <div className="flex items-center mt-auto">
-                  <div className="w-12 h-12 rounded-full mr-4 overflow-hidden">
+                  <div className="w-12 h-12 rounded-full mr-4 overflow-hidden flex-shrink-0">
                     <img 
                       src={testimonial.image} 
                       alt={testimonial.name}
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div>
-                    <h4 className="font-bold">{testimonial.name}</h4>
-                    <p className="text-sm text-gray-500">{testimonial.position}</p>
+                  <div className="min-w-0">
+                    <h4 className="font-bold truncate">{testimonial.name}</h4>
+                    <p className="text-sm text-gray-500 truncate">{testimonial.position}</p>
                   </div>
                 </div>
               </div>

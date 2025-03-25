@@ -58,6 +58,7 @@ const SectorCard = ({ title, icon, description, details, imageSrc, videoId }: Se
       className="relative w-[290px] h-[400px] mx-auto cursor-pointer perspective-1000"
       onMouseEnter={() => setIsFlipped(true)}
       onMouseLeave={() => setIsFlipped(false)}
+      onClick={() => setIsFlipped(!isFlipped)} // Added for touch devices
     >
       <div 
         className={`absolute inset-0 w-full h-full transform-style-3d transition-all duration-500 ${
@@ -145,7 +146,7 @@ const SectorCards = () => {
 
   return (
     <div className="container mx-auto px-4 relative z-10" style={{ marginTop: "-70px" }}>
-      <div className="flex justify-center lg:justify-between flex-wrap gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center">
         {sectors.map((sector, index) => (
           <SectorCard 
             key={index}
