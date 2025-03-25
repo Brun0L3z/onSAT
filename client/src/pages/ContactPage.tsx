@@ -19,7 +19,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { 
   MapPin, 
   Phone, 
-  Mail
+  Mail,
+  FileText,
+  Download
 } from "lucide-react";
 import { useInViewAnimation } from "@/lib/animations";
 
@@ -190,7 +192,7 @@ const ContactPage = () => {
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl shadow-lg p-8 contact-item opacity-0">
+              <div className="bg-white rounded-xl shadow-lg p-8 contact-item opacity-0 mb-8">
                 <h2 className="text-2xl font-bold mb-6">Global Offices</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {globalOffices.map((office, index) => (
@@ -206,6 +208,33 @@ const ContactPage = () => {
                       </ul>
                     </div>
                   ))}
+                </div>
+              </div>
+              
+              <div className="bg-white rounded-xl shadow-lg p-8 contact-item opacity-0">
+                <h2 className="text-2xl font-bold mb-6">Download Brochures</h2>
+                <p className="mb-4">Learn more about onSAT with our detailed brochures.</p>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <a 
+                    href="/brochures/onSAT-Company-Profile.pdf" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex-1"
+                  >
+                    <GlassButton variant="outline" size="lg" className="w-full flex items-center justify-center gap-2">
+                      <FileText className="h-5 w-5" /> Company Profile
+                    </GlassButton>
+                  </a>
+                  <a 
+                    href="/brochures/onSAT-Solutions-Brochure.pdf" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex-1"
+                  >
+                    <GlassButton variant="outline" size="lg" className="w-full flex items-center justify-center gap-2">
+                      <Download className="h-5 w-5" /> Solutions Guide
+                    </GlassButton>
+                  </a>
                 </div>
               </div>
             </div>
