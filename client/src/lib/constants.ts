@@ -157,7 +157,7 @@ export const serviceItems = [
         description: 'Ensure continuous monitoring of high-value assets, emergency vehicles, or security transports with redundant tracking systems that combine cellular and satellite technologies.'
       }
     ],
-    image: 'https://images.unsplash.com/photo-1529707571781-d9763fa0376e?q=80&w=2069&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=2072&auto=format&fit=crop'
   },
   {
     icon: 'brain',
