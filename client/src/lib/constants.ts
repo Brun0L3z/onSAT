@@ -659,7 +659,7 @@ export const contactInfo = [
   {
     icon: 'map-pin',
     title: 'Address',
-    content: '1234 Tech Boulevard, Innovation District\nSan Francisco, CA 94105',
+    content: '254 Chapman Rd, Ste 208 #22301\nNewark, Delaware 19702\nUnited States of America',
   },
   {
     icon: 'phone',

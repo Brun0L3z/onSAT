@@ -151,8 +151,9 @@ export default function CookiesPage() {
             </p>
             <p>
               onSAT, Inc.<br />
-              1234 Tech Boulevard<br />
-              San Francisco, CA 94105<br />
+              254 Chapman Rd, Ste 208 #22301<br />
+              Newark, Delaware 19702<br />
+              United States of America<br />
               Email: info@myonsat.com<br />
               Phone: +1 (555) 123-4567
             </p>
