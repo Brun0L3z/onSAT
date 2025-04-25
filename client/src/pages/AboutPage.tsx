@@ -150,16 +150,16 @@ export default function AboutPage() {
             <div className="bg-white rounded-xl overflow-hidden shadow-md">
               <div className="h-64 relative">
                 <img 
-                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop" 
-                  alt="CEO" 
+                  src="/images/leadership/zuo-bruno.jpeg" 
+                  alt="Zuo Bruno - CEO" 
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold mb-1">David Okonkwo</h3>
+                <h3 className="text-xl font-bold mb-1">Zuo Bruno</h3>
                 <p className="text-primary font-medium mb-4">Chief Executive Officer</p>
                 <p className="text-gray-600 mb-4">
-                  Former Director of Engineering at SpaceX with 15+ years experience in satellite communications.
+                  Renowned Cyber Security Expert with extensive experience in information security and satellite communications technology.
                 </p>
               </div>
             </div>
