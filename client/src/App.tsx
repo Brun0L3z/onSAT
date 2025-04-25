@@ -2,6 +2,7 @@ import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
+import ZohoChat from "@/components/ui/zoho-chat";
 import NotFound from "@/pages/not-found";
 import HomePage from "@/pages/HomePage";
 import ContactPage from "@/pages/ContactPage";
@@ -71,6 +72,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <Router />
       <Toaster />
+      <ZohoChat />
     </QueryClientProvider>
   );
 }
