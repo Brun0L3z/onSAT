@@ -626,7 +626,7 @@ export const testimonials = [
     quote: 'After implementing onSAT\'s solution, our mining fleet efficiency improved by 35%. Their hardware withstands the harshest conditions in our operations throughout Cameroon.',
     name: 'Emmanuel Nkosi',
     position: 'Fleet Manager, CamMining Corp',
-    image: 'https://images.unsplash.com/photo-1578496479932-143eb3a98869?q=80&w=1974&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?q=80&w=2070&auto=format&fit=crop'
   },
   {
     quote: 'The security features have been critical for our business. We recovered four stolen trucks within days of installation, saving us millions in potential losses.',
@@ -644,7 +644,7 @@ export const testimonials = [
     quote: 'onSAT\'s AI-powered analytics helped us identify optimal routes through challenging terrain, reducing fuel consumption by 28% and improving delivery times significantly.',
     name: 'Nala Mbeki',
     position: 'Operations Manager, Cape Town Express',
-    image: 'https://images.unsplash.com/photo-1535956733170-0a6dc1b6d458?q=80&w=1974&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?q=80&w=2071&auto=format&fit=crop'
   }
 ];
 
