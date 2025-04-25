@@ -21,6 +21,16 @@ import EmergencyResponseFleet from "@/pages/case-studies/EmergencyResponseFleet"
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
+// Industry pages
+import LogisticsPage from "@/pages/industries/LogisticsPage";
+import EducationPage from "@/pages/industries/EducationPage";
+import HealthcarePage from "@/pages/industries/HealthcarePage";
+import SecurityIndustryPage from "@/pages/industries/SecurityPage";
+import AviationPage from "@/pages/industries/AviationPage";
+import ManufacturingPage from "@/pages/industries/ManufacturingPage";
+import ConstructionPage from "@/pages/industries/ConstructionPage";
+import MiningPage from "@/pages/industries/MiningPage";
+
 function Router() {
   return (
     <>
@@ -30,6 +40,14 @@ function Router() {
         <Route path="/about" component={AboutPage} />
         <Route path="/services" component={ServicesPage} />
         <Route path="/industries" component={IndustriesPage} />
+        <Route path="/industries/logistics" component={LogisticsPage} />
+        <Route path="/industries/education" component={EducationPage} />
+        <Route path="/industries/healthcare" component={HealthcarePage} />
+        <Route path="/industries/security" component={SecurityIndustryPage} />
+        <Route path="/industries/aviation" component={AviationPage} />
+        <Route path="/industries/manufacturing" component={ManufacturingPage} />
+        <Route path="/industries/construction" component={ConstructionPage} />
+        <Route path="/industries/mining" component={MiningPage} />
         <Route path="/solutions" component={SolutionsPage} />
         <Route path="/case-studies" component={CaseStudiesPage} />
         <Route path="/case-studies/mining-fleet-safety" component={MiningFleetSafety} />
