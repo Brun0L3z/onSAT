@@ -184,16 +184,16 @@ export default function AboutPage() {
             <div className="bg-white rounded-xl overflow-hidden shadow-md">
               <div className="h-64 relative">
                 <img 
-                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070&auto=format&fit=crop" 
-                  alt="COO" 
+                  src="https://cdn-media.leanin.org/leanin-circles/2019-03-29/1553830200800/DA8F0386-5922-4F54-8787-C8C601519971.jpeg" 
+                  alt="Sodo Bah - COO" 
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold mb-1">Michael Diallo</h3>
+                <h3 className="text-xl font-bold mb-1">Sodo Bah</h3>
                 <p className="text-primary font-medium mb-4">Chief Operations Officer</p>
                 <p className="text-gray-600 mb-4">
-                  Former operations executive at Uber with expertise in scaling global logistics platforms.
+                  Pan-African leader with extensive experience in marketing and operations across multiple industries.
                 </p>
               </div>
             </div>
