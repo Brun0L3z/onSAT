@@ -167,16 +167,16 @@ export default function AboutPage() {
             <div className="bg-white rounded-xl overflow-hidden shadow-md">
               <div className="h-64 relative">
                 <img 
-                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1976&auto=format&fit=crop" 
-                  alt="CTO" 
+                  src="https://uploads.concordia.net/2018/09/06154357/Samba-Bathily_Picture_0.jpg" 
+                  alt="Samba Bathily - Managing Director" 
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold mb-1">Sarah Nkosi</h3>
-                <p className="text-primary font-medium mb-4">Chief Technology Officer</p>
+                <h3 className="text-xl font-bold mb-1">Samba Bathily</h3>
+                <p className="text-primary font-medium mb-4">Managing Director</p>
                 <p className="text-gray-600 mb-4">
-                  AI expert with PhD from MIT and previous leadership roles at Google AI and DeepMind.
+                  Global business leader with extensive experience in international markets and strategic partnerships across Africa and beyond.
                 </p>
               </div>
             </div>
