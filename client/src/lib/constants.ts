@@ -620,31 +620,31 @@ export const testimonials = [
     quote: 'onSAT\'s technology has transformed logistics across our African operations. Their satellite coverage in remote areas allowed us to track shipments where no other system worked.',
     name: 'Amara Okonkwo',
     position: 'Director of Operations, PanAfrican Logistics',
-    image: 'https://randomuser.me/api/portraits/women/79.jpg'
+    image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=1974&auto=format&fit=crop'
   },
   {
     quote: 'After implementing onSAT\'s solution, our mining fleet efficiency improved by 35%. Their hardware withstands the harshest conditions in our operations throughout Cameroon.',
     name: 'Emmanuel Nkosi',
     position: 'Fleet Manager, CamMining Corp',
-    image: 'https://randomuser.me/api/portraits/men/66.jpg'
+    image: 'https://images.unsplash.com/photo-1578496479932-143eb3a98869?q=80&w=1974&auto=format&fit=crop'
   },
   {
     quote: 'The security features have been critical for our business. We recovered four stolen trucks within days of installation, saving us millions in potential losses.',
     name: 'Fatima Diallo',
     position: 'Security Director, TransSahara Freight',
-    image: 'https://randomuser.me/api/portraits/women/59.jpg'
+    image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=1974&auto=format&fit=crop'
   },
   {
     quote: 'Implementing onSAT\'s fleet management system across our 120+ vehicles has been transformative for our business operations throughout West Africa. The customer service team has been exceptional.',
     name: 'David Okafor',
     position: 'Logistics Director, AfriDeliver',
-    image: 'https://randomuser.me/api/portraits/men/22.jpg'
+    image: 'https://images.unsplash.com/photo-1506634064465-7dab4de896ed?q=80&w=1976&auto=format&fit=crop'
   },
   {
     quote: 'onSAT\'s AI-powered analytics helped us identify optimal routes through challenging terrain, reducing fuel consumption by 28% and improving delivery times significantly.',
     name: 'Nala Mbeki',
     position: 'Operations Manager, Cape Town Express',
-    image: 'https://randomuser.me/api/portraits/women/89.jpg'
+    image: 'https://images.unsplash.com/photo-1535956733170-0a6dc1b6d458?q=80&w=1974&auto=format&fit=crop'
   }
 ];
 
