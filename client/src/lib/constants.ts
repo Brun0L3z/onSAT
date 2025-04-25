@@ -297,7 +297,7 @@ export const serviceItems = [
         description: 'Maintain detailed service records with automated documentation to ensure compliance with warranty requirements and simplify warranty claim processes.'
       }
     ],
-    image: 'https://images.unsplash.com/photo-1518729366200-b143555c86a3?q=80&w=2039&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1617720978293-94635f0dc7fd?q=80&w=2070&auto=format&fit=crop'
   },
 ];
 
