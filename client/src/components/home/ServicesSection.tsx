@@ -9,6 +9,7 @@ import {
   Cog, 
   ArrowRight
 } from "lucide-react";
+import { FeatureDetailsDialog } from "@/components/ui/feature-details-dialog";
 
 const ServiceSection = () => {
   useInViewAnimation('.service-card');
@@ -54,12 +55,21 @@ const ServiceSection = () => {
               </div>
               <h3 className="text-xl font-bold mb-3">{service.title}</h3>
               <p className="text-gray-600 mb-6">{service.description}</p>
-              <a
-                href="#"
-                className="text-primary font-medium hover:underline inline-flex items-center"
-              >
-                Learn more <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
+              <FeatureDetailsDialog 
+                feature={{
+                  title: service.title,
+                  description: service.description,
+                  fullDescription: service.fullDescription,
+                  benefits: service.benefits,
+                  useCases: service.useCases,
+                  image: service.image
+                }}
+                trigger={
+                  <button className="text-primary font-medium hover:underline inline-flex items-center bg-transparent p-0 border-0">
+                    Learn more <ArrowRight className="ml-2 h-4 w-4" />
+                  </button>
+                }
+              />
             </div>
           ))}
         </div>
