@@ -140,7 +140,7 @@ const SectorCards = () => {
       description: "Global coverage for cross-border operations with reliable tracking anywhere on Earth.",
       details: "Our global satellite coverage ensures uninterrupted tracking for international humanitarian missions and cross-border operations.",
       imageSrc: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop",
-      videoId: "jNQXAC9IVRw" // Example YouTube video ID
+      videoId: "On0uxwV6Xf4" // Updated YouTube video ID for International Orgs
     }
   ];
 
