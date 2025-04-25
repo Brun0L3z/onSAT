@@ -111,8 +111,8 @@ export default function SecurityPage() {
           <p className="text-gray-700 mb-6">
             For any security-related questions or to report potential security issues, please contact our dedicated security team.
           </p>
-          <a href="mailto:security@onsat.com" className="inline-block bg-primary text-white py-3 px-6 rounded-md font-medium hover:bg-primary-dark transition-colors">
-            security@onsat.com
+          <a href="mailto:info@myonsat.com" className="inline-block bg-primary text-white py-3 px-6 rounded-md font-medium hover:bg-primary-dark transition-colors">
+            info@myonsat.com
           </a>
         </div>
       </div>

@@ -669,7 +669,7 @@ export const contactInfo = [
   {
     icon: 'mail',
     title: 'Email',
-    content: 'info@onsat.tech',
+    content: 'info@myonsat.com',
   },
 ];
 

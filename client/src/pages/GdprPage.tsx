@@ -116,8 +116,8 @@ export default function GdprPage() {
           <p className="text-gray-700 mb-6">
             For any questions about our GDPR compliance or to exercise your data rights, please contact our Data Protection Officer.
           </p>
-          <a href="mailto:dpo@onsat.com" className="inline-block bg-primary text-white py-3 px-6 rounded-md font-medium hover:bg-primary-dark transition-colors">
-            dpo@onsat.com
+          <a href="mailto:info@myonsat.com" className="inline-block bg-primary text-white py-3 px-6 rounded-md font-medium hover:bg-primary-dark transition-colors">
+            info@myonsat.com
           </a>
         </div>
       </div>

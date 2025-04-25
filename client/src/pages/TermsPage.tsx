@@ -107,7 +107,7 @@ export default function TermsPage() {
               onSAT, Inc.<br />
               1234 Tech Boulevard<br />
               San Francisco, CA 94105<br />
-              Email: legal@onsat.tech<br />
+              Email: info@myonsat.com<br />
               Phone: +1 (555) 123-4567
             </p>
           </div>
