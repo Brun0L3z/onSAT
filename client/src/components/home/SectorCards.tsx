@@ -124,7 +124,7 @@ const SectorCards = () => {
       description: "Optimize your vehicle fleet with comprehensive tracking, analytics and management tools.",
       details: "Our advanced analytics, fuel monitoring, and driver behavior tracking help businesses optimize operations and reduce fleet management costs.",
       imageSrc: "https://images.pexels.com/photos/2519374/pexels-photo-2519374.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-      videoId: "XIMLoLxmTDw" // Example YouTube video ID
+      videoId: "ALh43A86D2Y" // Updated YouTube video ID
     },
     {
       title: "Governments",
