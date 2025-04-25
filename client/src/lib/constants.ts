@@ -863,7 +863,7 @@ export const caseStudies = [
     client: 'African Mineral Resources',
     industry: 'Mining',
     logoImage: 'https://images.unsplash.com/photo-1618677831708-0e7fda3148b8?q=80&w=2074&auto=format&fit=crop',
-    featuredImage: 'https://images.unsplash.com/photo-1602618135005-165bc6b7e847?q=80&w=2070&auto=format&fit=crop',
+    featuredImage: 'https://images.unsplash.com/photo-1605257399596-60a5162c720e?q=80&w=2070&auto=format&fit=crop',
     summary: 'How African Mineral Resources improved safety metrics by 89% and reduced operational costs by 21% with onSAT\'s remote tracking solutions.',
     challenge: 'African Mineral Resources operates mining vehicles in harsh, remote environments across four countries. They faced significant safety incidents, vehicle damage due to harsh terrain, inadequate visibility in remote areas, and high maintenance costs for specialized equipment.',
     solution: 'onSAT deployed ruggedized tracking devices with satellite connectivity, specialized sensors for mining equipment monitoring, AI-driven driver behavior analysis, and preventive maintenance systems designed for heavy-duty vehicles.',
