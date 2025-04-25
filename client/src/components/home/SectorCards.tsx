@@ -132,7 +132,7 @@ const SectorCards = () => {
       description: "Secure monitoring for official vehicles with encrypted communications and priority support.",
       details: "We provide high-security tracking systems for government agencies with advanced encryption and priority satellite communications.",
       imageSrc: "https://images.pexels.com/photos/208702/pexels-photo-208702.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-      videoId: "9bZkp7q19f0" // Example YouTube video ID
+      videoId: "lirywUuQWIM" // Updated YouTube video ID
     },
     {
       title: "International Orgs",
