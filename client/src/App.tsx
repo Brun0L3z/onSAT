@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -21,6 +21,7 @@ import CityTransitOptimization from "@/pages/case-studies/CityTransitOptimizatio
 import EmergencyResponseFleet from "@/pages/case-studies/EmergencyResponseFleet";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { useEffect } from "react";
 
 // Industry pages
 import LogisticsPage from "@/pages/industries/LogisticsPage";
@@ -32,9 +33,39 @@ import ManufacturingPage from "@/pages/industries/ManufacturingPage";
 import ConstructionPage from "@/pages/industries/ConstructionPage";
 import MiningPage from "@/pages/industries/MiningPage";
 
+// Scroll to top component that will reset scroll position on route change
+function ScrollToTop() {
+  const [location] = useLocation();
+  
+  useEffect(() => {
+    // Get the hash fragment from the URL (if any)
+    const hash = window.location.hash;
+    
+    if (hash) {
+      // If URL contains a hash, first scroll to top
+      window.scrollTo(0, 0);
+      
+      // Then try to find the element with that ID and scroll to it after a short delay
+      // The delay gives the page time to render completely
+      setTimeout(() => {
+        const element = document.getElementById(hash.slice(1));
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    } else {
+      // If no hash in URL, just scroll to top
+      window.scrollTo(0, 0);
+    }
+  }, [location]);
+  
+  return null;
+}
+
 function Router() {
   return (
     <>
+      <ScrollToTop />
       <Navbar />
       <Switch>
         <Route path="/" component={HomePage} />
