@@ -101,7 +101,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className })
       <button
         aria-label="Select language"
         className={cn(
-          "flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-all duration-300",
+          "flex items-center gap-1.5 p-2 rounded-full text-sm transition-all duration-300",
           isOpen 
             ? "bg-white/20 backdrop-blur-md shadow-inner" 
             : "bg-white/10 backdrop-blur-sm hover:bg-white/15",
@@ -114,17 +114,10 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className })
           initial={{ scale: 1 }}
           animate={isOpen ? 'hover' : 'initial'}
           variants={flagVariants}
-          className="text-lg"
+          className="text-sm"
         >
           {languages[language].flag}
         </motion.span>
-        <span className="hidden md:block">{languages[language].name}</span>
-        <ChevronDown 
-          className={cn(
-            "h-4 w-4 transition-transform duration-200", 
-            isOpen ? "rotate-180" : ""
-          )} 
-        />
       </button>
 
       <AnimatePresence>
