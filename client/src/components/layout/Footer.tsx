@@ -85,6 +85,14 @@ const Footer = () => {
               &copy; {new Date().getFullYear()} onSAT Technologies. All rights reserved.
             </p>
             <div className="flex space-x-6">
+              <a 
+                href="http://portal.myonsat.com/jsp/login.jsp"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-500 hover:text-white transition-colors"
+              >
+                Login
+              </a>
               <Link href="/terms" className="text-gray-500 hover:text-white transition-colors">
                 Terms
               </Link>

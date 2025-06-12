@@ -142,9 +142,21 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Language Switcher and Contact Button */}
-        <div className="hidden md:flex items-center gap-4">
+        {/* Language Switcher and Buttons */}
+        <div className="hidden md:flex items-center gap-3">
           <LanguageSwitcher className={isScrolled ? "text-primary" : "text-white"} />
+          <a
+            href="http://portal.myonsat.com/jsp/login.jsp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GlassButton 
+              variant="ghost" 
+              className={isScrolled ? "text-primary hover:bg-primary/10" : "text-white hover:bg-white/10"}
+            >
+              Login
+            </GlassButton>
+          </a>
           <GlassButton 
             variant="outline" 
             className={isScrolled ? "text-primary" : "text-white border-white hover:text-blue-100"}
@@ -226,17 +238,34 @@ const Navbar = () => {
               <h3 className="font-semibold text-gray-700 mb-2">Language</h3>
               <LanguageSwitcher className="text-gray-700" />
             </div>
-            <GlassButton 
-              variant="default" 
-              size="lg" 
-              className="w-full" 
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                setIsZohoFormOpen(true);
-              }}
-            >
-              Get Started
-            </GlassButton>
+            <div className="space-y-3">
+              <a
+                href="http://portal.myonsat.com/jsp/login.jsp"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <GlassButton 
+                  variant="ghost" 
+                  size="lg" 
+                  className="w-full text-primary"
+                >
+                  Login
+                </GlassButton>
+              </a>
+              <GlassButton 
+                variant="default" 
+                size="lg" 
+                className="w-full" 
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  setIsZohoFormOpen(true);
+                }}
+              >
+                Get Started
+              </GlassButton>
+            </div>
           </div>
         </div>
       )}
