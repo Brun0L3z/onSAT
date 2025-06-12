@@ -147,10 +147,10 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <Carousel className="w-full max-w-5xl mx-auto">
+          <Carousel className="w-full max-w-7xl mx-auto" opts={{ align: "start", loop: true }}>
             <CarouselContent className="-ml-2 md:-ml-4">
-              <CarouselItem className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3">
-                <div className="bg-white rounded-xl overflow-hidden shadow-md">
+              <CarouselItem className="pl-2 md:pl-4 basis-full md:basis-1/2 lg:basis-1/4">
+                <div className="bg-white rounded-xl overflow-hidden shadow-md h-[480px] flex flex-col">
                   <div className="h-64 relative">
                     <img 
                       src="/images/leadership/zuo-bruno.jpeg" 
@@ -158,18 +158,18 @@ export default function AboutPage() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="p-6">
+                  <div className="p-6 flex-1 flex flex-col">
                     <h3 className="text-xl font-bold mb-1">Zuo Bruno</h3>
                     <p className="text-primary font-medium mb-4">Chief Executive Officer</p>
-                    <p className="text-gray-600 mb-4">
+                    <p className="text-gray-600 text-sm flex-1">
                       Renowned Cyber Security Expert with extensive experience in information security and satellite communications technology.
                     </p>
                   </div>
                 </div>
               </CarouselItem>
 
-              <CarouselItem className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3">
-                <div className="bg-white rounded-xl overflow-hidden shadow-md">
+              <CarouselItem className="pl-2 md:pl-4 basis-full md:basis-1/2 lg:basis-1/4">
+                <div className="bg-white rounded-xl overflow-hidden shadow-md h-[480px] flex flex-col">
                   <div className="h-64 relative">
                     <img 
                       src="https://uploads.concordia.net/2018/09/06154357/Samba-Bathily_Picture_0.jpg" 
@@ -177,18 +177,18 @@ export default function AboutPage() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="p-6">
+                  <div className="p-6 flex-1 flex flex-col">
                     <h3 className="text-xl font-bold mb-1">Samba Bathily</h3>
                     <p className="text-primary font-medium mb-4">Managing Director</p>
-                    <p className="text-gray-600 mb-4">
+                    <p className="text-gray-600 text-sm flex-1">
                       Global business leader with extensive experience in international markets and strategic partnerships across Africa and beyond.
                     </p>
                   </div>
                 </div>
               </CarouselItem>
 
-              <CarouselItem className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3">
-                <div className="bg-white rounded-xl overflow-hidden shadow-md">
+              <CarouselItem className="pl-2 md:pl-4 basis-full md:basis-1/2 lg:basis-1/4">
+                <div className="bg-white rounded-xl overflow-hidden shadow-md h-[480px] flex flex-col">
                   <div className="h-64 relative">
                     <img 
                       src="https://cdn-media.leanin.org/leanin-circles/2019-03-29/1553830200800/DA8F0386-5922-4F54-8787-C8C601519971.jpeg" 
@@ -196,18 +196,18 @@ export default function AboutPage() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="p-6">
+                  <div className="p-6 flex-1 flex flex-col">
                     <h3 className="text-xl font-bold mb-1">Sodo Bah</h3>
                     <p className="text-primary font-medium mb-4">Chief Operations Officer</p>
-                    <p className="text-gray-600 mb-4">
+                    <p className="text-gray-600 text-sm flex-1">
                       Pan-African leader with extensive experience in marketing and operations across multiple industries.
                     </p>
                   </div>
                 </div>
               </CarouselItem>
 
-              <CarouselItem className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3">
-                <div className="bg-white rounded-xl overflow-hidden shadow-md">
+              <CarouselItem className="pl-2 md:pl-4 basis-full md:basis-1/2 lg:basis-1/4">
+                <div className="bg-white rounded-xl overflow-hidden shadow-md h-[480px] flex flex-col">
                   <div className="h-64 relative">
                     <img 
                       src="https://media.licdn.com/dms/image/v2/C5603AQF5MNl6eXpJPQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1655097217225?e=1755129600&v=beta&t=7REBI41Uf0bapUNF-LCyG2L9jANnfS5bgK641pd8RyY" 
@@ -215,10 +215,10 @@ export default function AboutPage() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="p-6">
+                  <div className="p-6 flex-1 flex flex-col">
                     <h3 className="text-xl font-bold mb-1">Alex Aduobe</h3>
                     <p className="text-primary font-medium mb-4">Chief Technology Officer</p>
-                    <p className="text-gray-600 mb-4">
+                    <p className="text-gray-600 text-sm flex-1">
                       Technology visionary with expertise in AI, satellite communications, and scalable software architecture for global fleet management systems.
                     </p>
                   </div>
