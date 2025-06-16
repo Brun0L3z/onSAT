@@ -116,6 +116,8 @@ const Navbar = () => {
                 <div 
                   className="absolute left-0 mt-2 w-max bg-white rounded-lg shadow-xl p-6 grid grid-cols-3 gap-6 z-50"
                   style={{ minWidth: '600px' }}
+                  onMouseEnter={() => setActiveMenu(index)}
+                  onMouseLeave={() => setActiveMenu(-1)}
                 >
                   {link.megaMenu.map((section, sectionIndex) => (
                     <div key={sectionIndex} className="space-y-3">
