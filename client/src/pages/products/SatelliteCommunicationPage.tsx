@@ -4,9 +4,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { ZohoForm } from '@/components/ui/zoho-form';
+import { CoverageMapDialog } from '@/components/ui/coverage-map-dialog';
 
 export default function SatelliteCommunicationPage() {
   const [isZohoFormOpen, setIsZohoFormOpen] = useState(false);
+  const [isCoverageMapOpen, setIsCoverageMapOpen] = useState(false);
 
   const features = [
     {
@@ -132,7 +134,11 @@ export default function SatelliteCommunicationPage() {
               >
                 Get Satellite Coverage
               </Button>
-              <Button size="lg" variant="outline">
+              <Button 
+                size="lg" 
+                variant="outline"
+                onClick={() => setIsCoverageMapOpen(true)}
+              >
                 Coverage Map
               </Button>
             </div>
@@ -312,7 +318,11 @@ export default function SatelliteCommunicationPage() {
                 <p className="text-gray-600 mb-6">
                   Explore our real-time satellite coverage map to see signal strength and availability in your area of operations.
                 </p>
-                <Button size="lg" className="bg-primary hover:bg-primary/90">
+                <Button 
+                  size="lg" 
+                  className="bg-primary hover:bg-primary/90"
+                  onClick={() => setIsCoverageMapOpen(true)}
+                >
                   View Coverage Map
                 </Button>
               </div>
@@ -347,6 +357,9 @@ export default function SatelliteCommunicationPage() {
 
       {/* Zoho Form Dialog */}
       <ZohoForm open={isZohoFormOpen} onOpenChange={setIsZohoFormOpen} />
+      
+      {/* Coverage Map Dialog */}
+      <CoverageMapDialog open={isCoverageMapOpen} onOpenChange={setIsCoverageMapOpen} />
     </div>
   );
 }
