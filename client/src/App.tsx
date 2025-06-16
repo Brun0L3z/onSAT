@@ -33,6 +33,9 @@ import ManufacturingPage from "@/pages/industries/ManufacturingPage";
 import ConstructionPage from "@/pages/industries/ConstructionPage";
 import MiningPage from "@/pages/industries/MiningPage";
 
+// Product pages
+import GpsTrackingPage from "@/pages/products/GpsTrackingPage";
+
 // Scroll to top component that will reset scroll position on route change
 function ScrollToTop() {
   const [location] = useLocation();
@@ -71,6 +74,7 @@ function Router() {
         <Route path="/" component={HomePage} />
         <Route path="/about" component={AboutPage} />
         <Route path="/services" component={ServicesPage} />
+        <Route path="/products/gps-tracking" component={GpsTrackingPage} />
         <Route path="/industries" component={IndustriesPage} />
         <Route path="/industries/logistics" component={LogisticsPage} />
         <Route path="/industries/education" component={EducationPage} />

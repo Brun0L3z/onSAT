@@ -127,13 +127,13 @@ const Navbar = () => {
                       <ul className="space-y-1">
                         {section.items.map((item, itemIndex) => (
                           <li key={itemIndex}>
-                            <a
+                            <Link
                               href={item.path}
                               className="text-gray-600 hover:text-primary transition-colors block py-1 flex items-center text-sm"
                             >
                               {renderIcon(item.icon)}
                               {item.label}
-                            </a>
+                            </Link>
                           </li>
                         ))}
                       </ul>
@@ -223,14 +223,14 @@ const Navbar = () => {
                         <ul className="space-y-1 pl-2">
                           {section.items.map((item, itemIndex) => (
                             <li key={itemIndex}>
-                              <a
+                              <Link
                                 href={item.path}
                                 className="text-gray-600 hover:text-primary transition-colors block py-1 text-sm flex items-center"
                                 onClick={() => setIsMobileMenuOpen(false)}
                               >
                                 {renderIcon(item.icon)}
                                 {item.label}
-                              </a>
+                              </Link>
                             </li>
                           ))}
                         </ul>
