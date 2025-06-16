@@ -147,13 +147,16 @@ const Navbar = () => {
         <div className="hidden lg:flex items-center gap-3">
           <LanguageSwitcher className={isScrolled ? "text-primary" : "text-white"} />
           <a
-            href="http://portal.myonsat.com/jsp/login.jsp"
+            href="http://portal.myonsat.com/jsp/zuoix_login.jsp"
             target="_blank"
             rel="noopener noreferrer"
           >
             <GlassButton 
-              variant="ghost" 
-              className={isScrolled ? "text-primary hover:bg-primary/10" : "text-white hover:bg-white/10"}
+              variant="default" 
+              className={`${isScrolled ? 
+                "bg-primary text-white hover:bg-primary/90 shadow-lg" : 
+                "bg-white/10 text-white hover:bg-white/20 border-white/30 shadow-lg backdrop-blur-md"
+              } font-semibold transition-all duration-300 hover:shadow-xl hover:scale-105`}
             >
               Login
             </GlassButton>
@@ -241,16 +244,16 @@ const Navbar = () => {
             </div>
             <div className="space-y-3">
               <a
-                href="http://portal.myonsat.com/jsp/login.jsp"
+                href="http://portal.myonsat.com/jsp/zuoix_login.jsp"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <GlassButton 
-                  variant="ghost" 
+                  variant="default" 
                   size="lg" 
-                  className="w-full text-primary"
+                  className="w-full bg-primary text-white hover:bg-primary/90 shadow-lg font-semibold transition-all duration-300 hover:shadow-xl"
                 >
                   Login
                 </GlassButton>
