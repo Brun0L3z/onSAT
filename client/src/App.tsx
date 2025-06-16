@@ -35,6 +35,7 @@ import MiningPage from "@/pages/industries/MiningPage";
 
 // Product pages
 import GpsTrackingPage from "@/pages/products/GpsTrackingPage";
+import SatelliteCommunicationPage from "@/pages/products/SatelliteCommunicationPage";
 
 // Scroll to top component that will reset scroll position on route change
 function ScrollToTop() {
@@ -75,6 +76,7 @@ function Router() {
         <Route path="/about" component={AboutPage} />
         <Route path="/services" component={ServicesPage} />
         <Route path="/products/gps-tracking" component={GpsTrackingPage} />
+        <Route path="/products/satellite-communication" component={SatelliteCommunicationPage} />
         <Route path="/industries" component={IndustriesPage} />
         <Route path="/industries/logistics" component={LogisticsPage} />
         <Route path="/industries/education" component={EducationPage} />

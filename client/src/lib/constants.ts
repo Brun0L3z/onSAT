@@ -26,7 +26,7 @@ export const navLinks: NavLink[] = [
         title: 'Tracking Solutions',
         items: [
           { label: 'Real-time GPS Tracking', path: '/products/gps-tracking', icon: 'map-pin' },
-          { label: 'Satellite Communication', path: '/services#satellite', icon: 'satellite' },
+          { label: 'Satellite Communication', path: '/products/satellite-communication', icon: 'satellite' },
           { label: 'Asset Monitoring', path: '/services#monitoring', icon: 'boxes' },
           { label: 'Fleet Dashboard', path: '/services#dashboard', icon: 'layout-dashboard' },
         ]
