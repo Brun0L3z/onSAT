@@ -18,9 +18,8 @@ export interface NavLink {
 export const navLinks: NavLink[] = [
   { title: 'Home', path: '/' },
   { title: 'About Us', path: '/about' },
-  { title: 'Case Studies', path: '/case-studies' },
   { 
-    title: 'Services', 
+    title: 'Products', 
     path: '/services',
     megaMenu: [
       {
@@ -29,14 +28,16 @@ export const navLinks: NavLink[] = [
           { label: 'Real-time GPS Tracking', path: '/services#tracking', icon: 'map-pin' },
           { label: 'Satellite Communication', path: '/services#satellite', icon: 'satellite' },
           { label: 'Asset Monitoring', path: '/services#monitoring', icon: 'boxes' },
+          { label: 'Fleet Dashboard', path: '/services#dashboard', icon: 'layout-dashboard' },
         ]
       },
       {
         title: 'Management Tools',
         items: [
-          { label: 'Fleet Dashboard', path: '/services#dashboard', icon: 'layout-dashboard' },
           { label: 'Maintenance Scheduler', path: '/services#maintenance', icon: 'calendar' },
           { label: 'Driver Management', path: '/services#driver', icon: 'user' },
+          { label: 'Performance Analytics', path: '/services#analytics', icon: 'bar-chart' },
+          { label: 'Route Optimization', path: '/services#routing', icon: 'route' },
         ]
       },
       {
@@ -45,36 +46,7 @@ export const navLinks: NavLink[] = [
           { label: 'Theft Recovery', path: '/services#recovery', icon: 'shield-alert' },
           { label: 'Remote Immobilization', path: '/services#immobilization', icon: 'car' },
           { label: 'Security Alerts', path: '/services#alerts', icon: 'bell' },
-        ]
-      }
-    ]
-  },
-  { 
-    title: 'Industries', 
-    path: '/industries',
-    megaMenu: [
-      {
-        title: 'Transportation',
-        items: [
-          { label: 'Logistics & Shipping', path: '/industries#logistics', icon: 'truck' },
-          { label: 'Public Transit', path: '/industries#transit', icon: 'bus' },
-          { label: 'Ride Sharing Services', path: '/industries#rideshare', icon: 'car' },
-        ]
-      },
-      {
-        title: 'Specialized Sectors',
-        items: [
-          { label: 'Construction', path: '/industries#construction', icon: 'hard-hat' },
-          { label: 'Agriculture', path: '/industries#agriculture', icon: 'tractor' },
-          { label: 'Emergency Services', path: '/industries#emergency', icon: 'siren' },
-        ]
-      },
-      {
-        title: 'Government & Public',
-        items: [
-          { label: 'Law Enforcement', path: '/industries#law', icon: 'badge' },
-          { label: 'Military Transport', path: '/industries#military', icon: 'shield' },
-          { label: 'Utility Vehicles', path: '/industries#utility', icon: 'truck-flatbed' },
+          { label: 'Emergency Response', path: '/services#emergency', icon: 'siren' },
         ]
       }
     ]
@@ -84,27 +56,30 @@ export const navLinks: NavLink[] = [
     path: '/solutions',
     megaMenu: [
       {
-        title: 'Data & Analytics',
+        title: 'Industry Solutions',
         items: [
-          { label: 'AI-Powered Insights', path: '/solutions#ai', icon: 'brain-circuit' },
-          { label: 'Predictive Maintenance', path: '/solutions#predictive', icon: 'wrench' },
-          { label: 'Performance Reporting', path: '/solutions#reporting', icon: 'bar-chart' },
+          { label: 'Logistics & Transportation', path: '/industries/logistics', icon: 'truck' },
+          { label: 'Healthcare Services', path: '/industries/healthcare', icon: 'heart-pulse' },
+          { label: 'Education Sector', path: '/industries/education', icon: 'graduation-cap' },
+          { label: 'Security Services', path: '/industries/security', icon: 'shield' },
         ]
       },
       {
-        title: 'Connectivity',
+        title: 'Specialized Sectors',
         items: [
-          { label: 'Global Coverage', path: '/solutions#global', icon: 'globe' },
-          { label: 'IoT Integration', path: '/solutions#iot', icon: 'chip' },
-          { label: 'Custom API Solutions', path: '/solutions#api', icon: 'code' },
+          { label: 'Manufacturing', path: '/industries/manufacturing', icon: 'factory' },
+          { label: 'Construction', path: '/industries/construction', icon: 'hard-hat' },
+          { label: 'Mining Operations', path: '/industries/mining', icon: 'pickaxe' },
+          { label: 'Aviation', path: '/industries/aviation', icon: 'plane' },
         ]
       },
       {
-        title: 'Enterprise Solutions',
+        title: 'Case Studies',
         items: [
-          { label: 'Large Fleet Management', path: '/solutions#large-fleet', icon: 'layers' },
-          { label: 'Multi-location Tracking', path: '/solutions#multi-location', icon: 'map' },
-          { label: 'Custom Implementation', path: '/solutions#custom', icon: 'settings' },
+          { label: 'Mining Fleet Safety', path: '/case-studies/mining-fleet-safety', icon: 'pickaxe' },
+          { label: 'City Transit Optimization', path: '/case-studies/city-transit-optimization', icon: 'bus' },
+          { label: 'Emergency Response Fleet', path: '/case-studies/emergency-response-fleet', icon: 'siren' },
+          { label: 'View All Case Studies', path: '/case-studies', icon: 'file-text' },
         ]
       }
     ]

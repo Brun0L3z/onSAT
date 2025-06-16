@@ -81,20 +81,21 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-6">
+        <div className="hidden lg:flex items-center space-x-8">
           {navLinks.map((link, index) => (
             <div 
               key={index}
               ref={(el) => (menuRefs.current[index] = el)}
               className="relative"
+              onMouseEnter={() => link.megaMenu && setActiveMenu(index)}
+              onMouseLeave={() => setActiveMenu(-1)}
             >
               {link.megaMenu ? (
                 <button
-                  className={`font-medium px-2 py-1 rounded-md flex items-center gap-1 ${
+                  className={`font-medium px-3 py-2 rounded-md flex items-center gap-1 ${
                     isScrolled ? 'text-gray-700 hover:text-primary' : 'text-white hover:text-blue-300'
                   } transition-colors`}
                   onClick={() => toggleMegaMenu(index)}
-                  onMouseEnter={() => setActiveMenu(index)}
                 >
                   {link.title}
                   <ChevronDown className="h-4 w-4" />
@@ -102,7 +103,7 @@ const Navbar = () => {
               ) : (
                 <Link 
                   href={link.path} 
-                  className={`font-medium px-2 py-1 rounded-md flex items-center gap-1 ${
+                  className={`font-medium px-3 py-2 rounded-md flex items-center gap-1 ${
                     isScrolled ? 'text-gray-700 hover:text-primary' : 'text-white hover:text-blue-300'
                   } transition-colors`}
                 >
@@ -113,20 +114,20 @@ const Navbar = () => {
               {/* Mega Menu */}
               {link.megaMenu && activeMenu === index && (
                 <div 
-                  className="absolute left-0 mt-2 w-max bg-white rounded-lg shadow-xl p-6 grid grid-cols-3 gap-8 z-50"
-                  style={{ minWidth: '660px' }}
+                  className="absolute left-0 mt-2 w-max bg-white rounded-lg shadow-xl p-6 grid grid-cols-3 gap-6 z-50"
+                  style={{ minWidth: '600px' }}
                 >
                   {link.megaMenu.map((section, sectionIndex) => (
-                    <div key={sectionIndex} className="space-y-4">
-                      <h3 className="font-bold text-gray-800 pb-2 border-b border-gray-200">
+                    <div key={sectionIndex} className="space-y-3">
+                      <h3 className="font-bold text-gray-800 pb-2 border-b border-gray-200 text-sm">
                         {section.title}
                       </h3>
-                      <ul className="space-y-2">
+                      <ul className="space-y-1">
                         {section.items.map((item, itemIndex) => (
                           <li key={itemIndex}>
                             <a
                               href={item.path}
-                              className="text-gray-600 hover:text-primary transition-colors block py-1 flex items-center"
+                              className="text-gray-600 hover:text-primary transition-colors block py-1 flex items-center text-sm"
                             >
                               {renderIcon(item.icon)}
                               {item.label}
@@ -143,7 +144,7 @@ const Navbar = () => {
         </div>
 
         {/* Language Switcher and Buttons */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <LanguageSwitcher className={isScrolled ? "text-primary" : "text-white"} />
           <a
             href="http://portal.myonsat.com/jsp/login.jsp"
@@ -169,7 +170,7 @@ const Navbar = () => {
         {/* Mobile Menu Button */}
         <button
           onClick={toggleMobileMenu}
-          className="md:hidden focus:outline-none"
+          className="lg:hidden focus:outline-none"
           aria-label="Toggle menu"
         >
           {isMobileMenuOpen ? (
@@ -182,7 +183,7 @@ const Navbar = () => {
 
       {/* Mobile Navigation Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white absolute top-full left-0 w-full shadow-lg py-4 px-4 max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden bg-white absolute top-full left-0 w-full shadow-lg py-4 px-4 max-h-[80vh] overflow-y-auto">
           <div className="flex flex-col space-y-4">
             {navLinks.map((link, index) => (
               <div key={index} className="space-y-2">
