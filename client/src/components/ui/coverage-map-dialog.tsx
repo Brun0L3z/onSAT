@@ -65,102 +65,125 @@ export function CoverageMapDialog({ open, onOpenChange }: CoverageMapDialogProps
           {/* Interactive World Map */}
           <Card className="border-0 shadow-lg">
             <CardContent className="p-6">
-              <div className="relative bg-gradient-to-br from-blue-900 to-blue-800 rounded-lg p-8 text-white min-h-[400px]">
-                {/* World Map SVG */}
-                <svg
-                  viewBox="0 0 1000 500"
-                  className="w-full h-full"
-                  style={{ maxHeight: '400px' }}
-                >
-                  {/* Simplified world map paths */}
-                  {/* North America */}
-                  <path
-                    d="M100,80 L250,70 L280,120 L270,180 L200,190 L150,160 L100,140 Z"
-                    fill={selectedRegion === 'North America' ? '#60A5FA' : '#3B82F6'}
-                    stroke="#1E40AF"
-                    strokeWidth="1"
-                    className="cursor-pointer hover:opacity-80 transition-opacity"
-                    onClick={() => setSelectedRegion(selectedRegion === 'North America' ? null : 'North America')}
+              <div className="relative rounded-lg overflow-hidden">
+                {/* World Map Image with Overlay */}
+                <div className="relative">
+                  <img 
+                    src="/attached_assets/world-map_1750083110478.png" 
+                    alt="Global Coverage Map"
+                    className="w-full h-auto max-h-[400px] object-cover"
                   />
-                  {/* Europe */}
-                  <path
-                    d="M450,80 L520,70 L550,100 L540,140 L480,150 L450,120 Z"
-                    fill={selectedRegion === 'Europe' ? '#34D399' : '#10B981'}
-                    stroke="#059669"
-                    strokeWidth="1"
-                    className="cursor-pointer hover:opacity-80 transition-opacity"
-                    onClick={() => setSelectedRegion(selectedRegion === 'Europe' ? null : 'Europe')}
-                  />
-                  {/* Asia */}
-                  <path
-                    d="M550,80 L750,70 L800,120 L780,180 L700,190 L600,170 L550,130 Z"
-                    fill={selectedRegion === 'Asia Pacific' ? '#A78BFA' : '#8B5CF6'}
-                    stroke="#7C3AED"
-                    strokeWidth="1"
-                    className="cursor-pointer hover:opacity-80 transition-opacity"
-                    onClick={() => setSelectedRegion(selectedRegion === 'Asia Pacific' ? null : 'Asia Pacific')}
-                  />
-                  {/* Africa */}
-                  <path
-                    d="M450,200 L550,190 L580,280 L550,350 L480,360 L450,300 Z"
-                    fill={selectedRegion === 'Africa' ? '#F87171' : '#EF4444'}
-                    stroke="#DC2626"
-                    strokeWidth="1"
-                    className="cursor-pointer hover:opacity-80 transition-opacity"
-                    onClick={() => setSelectedRegion(selectedRegion === 'Africa' ? null : 'Africa')}
-                  />
-                  {/* South America */}
-                  <path
-                    d="M250,220 L350,210 L380,300 L350,380 L280,370 L250,320 Z"
-                    fill={selectedRegion === 'Latin America' ? '#FBBF24' : '#F59E0B'}
-                    stroke="#D97706"
-                    strokeWidth="1"
-                    className="cursor-pointer hover:opacity-80 transition-opacity"
-                    onClick={() => setSelectedRegion(selectedRegion === 'Latin America' ? null : 'Latin America')}
-                  />
-                  {/* Australia */}
-                  <path
-                    d="M750,300 L850,290 L870,330 L850,360 L770,350 Z"
-                    fill={selectedRegion === 'Oceania' ? '#A78BFA' : '#8B5CF6'}
-                    stroke="#7C3AED"
-                    strokeWidth="1"
-                    className="cursor-pointer hover:opacity-80 transition-opacity"
-                    onClick={() => setSelectedRegion(selectedRegion === 'Oceania' ? null : 'Oceania')}
-                  />
+                  
+                  {/* Interactive Overlay */}
+                  <div className="absolute inset-0">
+                    {/* Clickable regions - positioned over the map */}
+                    {/* North America */}
+                    <div 
+                      className="absolute cursor-pointer hover:bg-blue-500/20 transition-colors rounded-lg"
+                      style={{ 
+                        left: '8%', 
+                        top: '15%', 
+                        width: '20%', 
+                        height: '35%' 
+                      }}
+                      onClick={() => setSelectedRegion(selectedRegion === 'North America' ? null : 'North America')}
+                      title="North America - Click for details"
+                    ></div>
+                    
+                    {/* Europe */}
+                    <div 
+                      className="absolute cursor-pointer hover:bg-green-500/20 transition-colors rounded-lg"
+                      style={{ 
+                        left: '45%', 
+                        top: '18%', 
+                        width: '15%', 
+                        height: '25%' 
+                      }}
+                      onClick={() => setSelectedRegion(selectedRegion === 'Europe' ? null : 'Europe')}
+                      title="Europe - Click for details"
+                    ></div>
+                    
+                    {/* Asia */}
+                    <div 
+                      className="absolute cursor-pointer hover:bg-purple-500/20 transition-colors rounded-lg"
+                      style={{ 
+                        left: '55%', 
+                        top: '15%', 
+                        width: '35%', 
+                        height: '40%' 
+                      }}
+                      onClick={() => setSelectedRegion(selectedRegion === 'Asia Pacific' ? null : 'Asia Pacific')}
+                      title="Asia Pacific - Click for details"
+                    ></div>
+                    
+                    {/* Africa */}
+                    <div 
+                      className="absolute cursor-pointer hover:bg-red-500/20 transition-colors rounded-lg"
+                      style={{ 
+                        left: '42%', 
+                        top: '40%', 
+                        width: '18%', 
+                        height: '40%' 
+                      }}
+                      onClick={() => setSelectedRegion(selectedRegion === 'Africa' ? null : 'Africa')}
+                      title="Africa - Click for details"
+                    ></div>
+                    
+                    {/* South America */}
+                    <div 
+                      className="absolute cursor-pointer hover:bg-yellow-500/20 transition-colors rounded-lg"
+                      style={{ 
+                        left: '22%', 
+                        top: '50%', 
+                        width: '15%', 
+                        height: '35%' 
+                      }}
+                      onClick={() => setSelectedRegion(selectedRegion === 'Latin America' ? null : 'Latin America')}
+                      title="Latin America - Click for details"
+                    ></div>
+                    
+                    {/* Australia/Oceania */}
+                    <div 
+                      className="absolute cursor-pointer hover:bg-purple-500/20 transition-colors rounded-lg"
+                      style={{ 
+                        left: '78%', 
+                        top: '65%', 
+                        width: '12%', 
+                        height: '15%' 
+                      }}
+                      onClick={() => setSelectedRegion(selectedRegion === 'Oceania' ? null : 'Oceania')}
+                      title="Oceania - Click for details"
+                    ></div>
 
-                  {/* Satellite indicators */}
-                  <g>
-                    {/* Satellite icons */}
-                    <circle cx="200" cy="50" r="4" fill="#FEF3C7" className="animate-pulse" />
-                    <circle cx="500" cy="40" r="4" fill="#FEF3C7" className="animate-pulse" />
-                    <circle cx="700" cy="60" r="4" fill="#FEF3C7" className="animate-pulse" />
-                    <circle cx="350" cy="150" r="4" fill="#FEF3C7" className="animate-pulse" />
-                    <circle cx="600" cy="250" r="4" fill="#FEF3C7" className="animate-pulse" />
-                  </g>
+                    {/* Satellite indicators */}
+                    <div className="absolute top-2 left-20 w-3 h-3 bg-yellow-400 rounded-full animate-pulse shadow-lg"></div>
+                    <div className="absolute top-4 left-1/2 w-3 h-3 bg-yellow-400 rounded-full animate-pulse shadow-lg"></div>
+                    <div className="absolute top-6 right-20 w-3 h-3 bg-yellow-400 rounded-full animate-pulse shadow-lg"></div>
+                    <div className="absolute top-1/3 left-1/3 w-3 h-3 bg-yellow-400 rounded-full animate-pulse shadow-lg"></div>
+                    <div className="absolute bottom-1/3 right-1/3 w-3 h-3 bg-yellow-400 rounded-full animate-pulse shadow-lg"></div>
 
-                  {/* Coverage area indicators */}
-                  <g opacity="0.3">
-                    <circle cx="200" cy="50" r="80" fill="none" stroke="#FEF3C7" strokeWidth="1" strokeDasharray="5,5" className="animate-pulse" />
-                    <circle cx="500" cy="40" r="80" fill="none" stroke="#FEF3C7" strokeWidth="1" strokeDasharray="5,5" className="animate-pulse" />
-                    <circle cx="700" cy="60" r="80" fill="none" stroke="#FEF3C7" strokeWidth="1" strokeDasharray="5,5" className="animate-pulse" />
-                  </g>
-                </svg>
+                    {/* Coverage area rings */}
+                    <div className="absolute top-2 left-20 w-16 h-16 border-2 border-yellow-400/50 rounded-full animate-ping pointer-events-none"></div>
+                    <div className="absolute top-4 left-1/2 w-16 h-16 border-2 border-yellow-400/50 rounded-full animate-ping pointer-events-none"></div>
+                    <div className="absolute top-6 right-20 w-16 h-16 border-2 border-yellow-400/50 rounded-full animate-ping pointer-events-none"></div>
+                  </div>
+                </div>
 
                 {/* Legend */}
-                <div className="absolute bottom-4 left-4 bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg">
                   <div className="flex items-center gap-2 mb-2">
-                    <div className="w-3 h-3 bg-yellow-300 rounded-full animate-pulse"></div>
-                    <span className="text-sm">Active Satellites</span>
+                    <div className="w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>
+                    <span className="text-sm text-gray-800">Active Satellites</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 border border-yellow-300 rounded-full"></div>
-                    <span className="text-sm">Coverage Area</span>
+                    <div className="w-3 h-3 border-2 border-yellow-400 rounded-full"></div>
+                    <span className="text-sm text-gray-800">Coverage Area</span>
                   </div>
                 </div>
 
                 {/* Click instruction */}
-                <div className="absolute top-4 right-4 bg-white/10 backdrop-blur-sm rounded-lg p-3">
-                  <span className="text-sm">Click on regions for details</span>
+                <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg">
+                  <span className="text-sm text-gray-800">Click on regions for details</span>
                 </div>
               </div>
             </CardContent>
