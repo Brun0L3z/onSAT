@@ -69,7 +69,7 @@ export function CoverageMapDialog({ open, onOpenChange }: CoverageMapDialogProps
                 {/* World Map Image with Overlay */}
                 <div className="relative">
                   <img 
-                    src="/attached_assets/world-map_1750083110478.png" 
+                    src="https://ultravioletsim.com/wp-content/uploads/2021/07/world-map.png" 
                     alt="Global Coverage Map"
                     className="w-full h-auto max-h-[400px] object-cover"
                   />
