@@ -477,7 +477,7 @@ curl -X GET "http://YOUR_SERVER_IP/webservice?token=getLiveData&user=yourusernam
                 <Card className="border-0 shadow-lg bg-blue-50">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-3">
-                      <AlertTriangle className="h-5 w-5 text-blue-600 mt-0.5" />
+                      <Clock className="h-5 w-5 text-blue-600 mt-0.5" />
                       <div>
                         <h4 className="font-semibold text-blue-900 mb-1">API Call Frequency</h4>
                         <p className="text-blue-800 text-sm">
