@@ -1,65 +1,34 @@
-
-import { Code, Book, Key, Database, Zap, Shield, GitBranch, Terminal, Clock, Copy, CheckCircle, Star, Users, Globe, Rocket } from 'lucide-react';
+import { Code, Book, Database, Zap, Shield, GitBranch, Terminal } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { ZohoForm } from '@/components/ui/zoho-form';
 
 export default function DeveloperPage() {
   const [isZohoFormOpen, setIsZohoFormOpen] = useState(false);
-  const [copiedCode, setCopiedCode] = useState<string | null>(null);
-
-  const copyToClipboard = (code: string, language: string) => {
-    navigator.clipboard.writeText(code);
-    setCopiedCode(language);
-    setTimeout(() => setCopiedCode(null), 2000);
-  };
-
-  useEffect(() => {
-    // Add scroll animations
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-fadeInUp');
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    const elements = document.querySelectorAll('.fade-in-section');
-    elements.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
 
   const apiFeatures = [
     {
       icon: <Database className="h-8 w-8 text-primary" />,
       title: "Live Vehicle Data API",
-      description: "Access real-time vehicle location, status, GPS data, and telemetry information for your entire fleet.",
-      highlight: "Real-time Updates"
+      description: "Access real-time vehicle location, status, GPS data, and telemetry information for your entire fleet."
     },
     {
       icon: <Shield className="h-8 w-8 text-primary" />,
       title: "Company-Based Access",
-      description: "Secure authentication with username/password credentials and company-specific data access control.",
-      highlight: "Enterprise Security"
+      description: "Secure authentication with username/password credentials and company-specific data access control."
     },
     {
       icon: <Zap className="h-8 w-8 text-primary" />,
       title: "Real-time Updates",
-      description: "Get live updates every 2 minutes with current vehicle positions, speed, ignition status, and more.",
-      highlight: "2 Min Intervals"
+      description: "Get live updates every 2 minutes with current vehicle positions, speed, ignition status, and more."
     },
     {
       icon: <Code className="h-8 w-8 text-primary" />,
       title: "Multiple Languages",
-      description: "Complete code examples in Python, JavaScript, PHP, and cURL for easy integration.",
-      highlight: "4+ Languages"
+      description: "Complete code examples in Python, JavaScript, PHP, and cURL for easy integration."
     }
   ];
 
@@ -92,7 +61,6 @@ function getOnsatLiveData(serverIp, username, password, companyName) {
           const jsonData = JSON.parse(data);
           resolve(jsonData);
         } catch (error) {
-          // Handle plain text error responses
           const trimmedData = data.trim();
           if (trimmedData === "No Company Found") {
             reject(new Error("Authentication Failed: No Company Found"));
@@ -126,15 +94,6 @@ import json
 def get_onsat_live_data(server_ip, username, password, company_name):
     """
     Retrieves live vehicle data from the onSAT API.
-    
-    Args:
-        server_ip (str): The IP address or domain of the onSAT server
-        username (str): Your onSAT username
-        password (str): Your onSAT password
-        company_name (str): The company name to retrieve data for
-    
-    Returns:
-        dict: Vehicle data if successful, or error message
     """
     api_url = (
         f"http://{server_ip}/webservice?"
@@ -172,12 +131,7 @@ def get_onsat_live_data(server_ip, username, password, company_name):
 
 # Usage example
 if __name__ == "__main__":
-    SERVER_IP = "YOUR_SERVER_IP"
-    USERNAME = "yourusername"
-    PASSWORD = "yourpassword"
-    COMPANY = "COMPANY_NAME"
-    
-    data = get_onsat_live_data(SERVER_IP, USERNAME, PASSWORD, COMPANY)
+    data = get_onsat_live_data("YOUR_SERVER_IP", "username", "password", "COMPANY")
     
     if "error" in data:
         print(f"API Error: {data['error']}")
@@ -187,8 +141,6 @@ if __name__ == "__main__":
         for vehicle in vehicles:
             print(f"Vehicle: {vehicle.get('Vehicle_No')}, Status: {vehicle.get('Status')}")`,
     curl: `# onSAT Live Data API - cURL
-# Replace YOUR_SERVER_IP, yourusername, yourpassword, and COMPANY_NAME with actual values
-
 curl -X GET "http://YOUR_SERVER_IP/webservice?token=getLiveData&user=yourusername&pass=yourpassword&company=COMPANY_NAME&format=json" \\
   --connect-timeout 10 \\
   --max-time 30
@@ -213,62 +165,49 @@ curl -X GET "http://YOUR_SERVER_IP/webservice?token=getLiveData&user=yourusernam
 #       }
 #     ]
 #   }
-# }
-
-# Error responses (plain text):
-# "No Company Found" - Company not associated with user
-# "No User Found" - Invalid username/password
-# "License Expired" - Vehicle or user license expired`
+# }`
   };
 
   const vehicleDataFields = [
     {
       field: "Vehicle_Name",
       type: "String",
-      description: "Name identifier of the vehicle",
-      example: "Fleet001"
+      description: "Name identifier of the vehicle"
     },
     {
       field: "Latitude / Longitude",
       type: "String",
-      description: "Current GPS coordinates of the vehicle",
-      example: "22.2991333, 70.8080594"
+      description: "Current GPS coordinates of the vehicle"
     },
     {
       field: "GPS",
       type: "String",
-      description: "GPS status - 'ON' or 'OFF'",
-      example: "ON"
+      description: "GPS status - 'ON' or 'OFF'"
     },
     {
       field: "Status",
       type: "String",
-      description: "Current vehicle status - 'STOP', 'MOVING', etc.",
-      example: "MOVING"
+      description: "Current vehicle status - 'STOP', 'MOVING', etc."
     },
     {
       field: "Speed",
       type: "String",
-      description: "Current speed of the vehicle",
-      example: "45 km/h"
+      description: "Current speed of the vehicle"
     },
     {
       field: "IGN",
       type: "String",
-      description: "Ignition status - 'ON' or 'OFF'",
-      example: "ON"
+      description: "Ignition status - 'ON' or 'OFF'"
     },
     {
       field: "Power",
       type: "String",
-      description: "Power status - 'ON' or 'OFF'",
-      example: "ON"
+      description: "Power status - 'ON' or 'OFF'"
     },
     {
       field: "battery_percentage",
       type: "Number",
-      description: "Device battery percentage (0-100)",
-      example: "95"
+      description: "Device battery percentage (0-100)"
     }
   ];
 
@@ -276,209 +215,137 @@ curl -X GET "http://YOUR_SERVER_IP/webservice?token=getLiveData&user=yourusernam
     {
       title: "Fleet Management System Integration",
       description: "Integrate onSAT live vehicle data into your existing fleet management platform",
-      technologies: ["HTTP GET Requests", "JSON Processing", "Database Storage"],
-      icon: <Database className="h-6 w-6" />,
-      difficulty: "Beginner"
+      technologies: ["HTTP GET Requests", "JSON Processing", "Database Storage"]
     },
     {
       title: "Mobile Application Development",
       description: "Build mobile apps that display real-time vehicle tracking and status",
-      technologies: ["React Native", "Flutter", "Native iOS/Android"],
-      icon: <Globe className="h-6 w-6" />,
-      difficulty: "Intermediate"
+      technologies: ["React Native", "Flutter", "Native iOS/Android"]
     },
     {
       title: "Business Intelligence Integration",
       description: "Import vehicle data into BI tools for analytics and reporting",
-      technologies: ["Scheduled Data Import", "Power BI", "Tableau Connectors"],
-      icon: <Users className="h-6 w-6" />,
-      difficulty: "Advanced"
+      technologies: ["Scheduled Data Import", "Power BI", "Tableau Connectors"]
     },
     {
       title: "Custom Dashboard Development",
       description: "Create custom web dashboards with live vehicle tracking",
-      technologies: ["JavaScript", "Real-time Updates", "Map Integration"],
-      icon: <Zap className="h-6 w-6" />,
-      difficulty: "Intermediate"
-    }
-  ];
-
-  const developerTools = [
-    {
-      title: "API Testing Console",
-      description: "Interactive console to test API endpoints in real-time with live response validation",
-      icon: <Terminal className="h-12 w-12 text-primary" />,
-      features: ["Live Testing", "Response Validation", "Error Debugging"]
-    },
-    {
-      title: "Comprehensive Documentation",
-      description: "Complete API documentation with interactive examples and best practices",
-      icon: <Book className="h-12 w-12 text-primary" />,
-      features: ["Code Examples", "Best Practices", "Troubleshooting"]
-    },
-    {
-      title: "Code Repository",
-      description: "Ready-to-use code samples, SDKs, and templates for rapid development",
-      icon: <GitBranch className="h-12 w-12 text-primary" />,
-      features: ["Sample Code", "SDKs", "Templates"]
+      technologies: ["JavaScript", "Real-time Updates", "Map Integration"]
     }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
-      {/* Hero Section with Animated Background */}
-      <section className="relative py-20 px-4 overflow-hidden">
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/5 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-400/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-400/5 rounded-full blur-3xl animate-pulse delay-2000"></div>
-        </div>
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-16 fade-in-section">
-            <div className="inline-flex items-center mb-6 p-1 bg-white/50 backdrop-blur-sm rounded-full border border-primary/20">
-              <Badge className="mr-3 bg-gradient-to-r from-primary to-blue-600 text-white hover:from-primary/90 hover:to-blue-600/90">
-                <Code className="h-4 w-4 mr-2" />
-                Developer Platform
-              </Badge>
-              <span className="text-sm text-gray-600 mr-4">🚀 Now Available</span>
-            </div>
-            
-            <h1 className="text-6xl md:text-7xl font-bold text-gray-900 mb-6 bg-gradient-to-r from-gray-900 via-blue-900 to-primary bg-clip-text text-transparent">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-white">
+      {/* Hero Section */}
+      <section className="relative py-20 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <Badge className="mb-4 bg-primary/10 text-primary hover:bg-primary/20">
+              <Code className="h-4 w-4 mr-2" />
+              Developer Platform
+            </Badge>
+            <h1 className="text-5xl font-bold text-gray-900 mb-6">
               Build with onSAT APIs
             </h1>
-            
-            <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto mb-10 leading-relaxed">
-              Integrate real-time vehicle tracking data into your applications using the onSAT Live Data API. 
-              Access live GPS coordinates, vehicle status, speed, ignition data, and more for comprehensive fleet management solutions.
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+              Integrate real-time vehicle tracking data into your applications using the onSAT Live Data API. Access live GPS coordinates, vehicle status, speed, ignition data, and more for comprehensive fleet management solutions.
             </p>
-            
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg" 
                 onClick={() => setIsZohoFormOpen(true)}
-                className="bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-600/90 text-white px-10 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                className="bg-primary hover:bg-primary/90"
               >
-                <Rocket className="mr-2 h-5 w-5" />
                 Get API Access
               </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="border-2 border-primary text-primary hover:bg-primary hover:text-white px-10 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
-              >
-                <Book className="mr-2 h-5 w-5" />
+              <Button size="lg" variant="outline">
                 View Documentation
               </Button>
             </div>
           </div>
 
-          {/* Enhanced API Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20 fade-in-section">
-            {[
-              { value: "2 min", label: "Update Frequency", icon: <Clock className="h-6 w-6" /> },
-              { value: "JSON", label: "Response Format", icon: <Code className="h-6 w-6" /> },
-              { value: "Live", label: "Real-time Data", icon: <Zap className="h-6 w-6" /> },
-              { value: "24/7", label: "API Access", icon: <Shield className="h-6 w-6" /> }
-            ].map((stat, index) => (
-              <Card key={index} className="text-center border-0 shadow-lg bg-white/70 backdrop-blur-sm hover:shadow-xl transition-all duration-300 hover:scale-105">
-                <CardContent className="p-6">
-                  <div className="flex justify-center mb-3 text-primary">
-                    {stat.icon}
-                  </div>
-                  <div className="text-4xl font-bold text-primary mb-2">{stat.value}</div>
-                  <div className="text-gray-600 font-medium">{stat.label}</div>
-                </CardContent>
-              </Card>
-            ))}
+          {/* API Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary mb-2">2 min</div>
+              <div className="text-gray-600">Update Frequency</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary mb-2">JSON</div>
+              <div className="text-gray-600">Response Format</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary mb-2">Live</div>
+              <div className="text-gray-600">Real-time Data</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary mb-2">24/7</div>
+              <div className="text-gray-600">API Access</div>
+            </div>
           </div>
 
-          {/* Enhanced Authentication Section */}
-          <div className="fade-in-section">
-            <Card className="border-0 shadow-2xl bg-gradient-to-r from-blue-50 to-indigo-50 mb-20 overflow-hidden">
-              <CardContent className="p-10">
-                <div className="flex items-start gap-6">
-                  <div className="bg-primary/10 p-4 rounded-2xl">
-                    <Shield className="h-10 w-10 text-primary" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-3xl font-bold text-gray-900 mb-6">Authentication & Access</h3>
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                      <div className="space-y-4">
-                        <h4 className="font-bold text-gray-900 mb-4 text-lg flex items-center">
-                          <Key className="h-5 w-5 mr-2 text-primary" />
-                          Account Requirements
-                        </h4>
-                        <div className="space-y-3 text-gray-700">
-                          {[
-                            "Company User or Sub-Account level access",
-                            "Valid onSAT username and password",
-                            "Company must be associated with your account",
-                            "Admin/Reseller accounts not supported"
-                          ].map((req, idx) => (
-                            <div key={idx} className="flex items-center">
-                              <CheckCircle className="h-4 w-4 text-green-500 mr-3 flex-shrink-0" />
-                              <span>{req}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="space-y-4">
-                        <h4 className="font-bold text-gray-900 mb-4 text-lg flex items-center">
-                          <Globe className="h-5 w-5 mr-2 text-primary" />
-                          Portal Access
-                        </h4>
-                        <p className="text-gray-700 mb-4">
-                          Partner login portal for account management and API key generation:
-                        </p>
-                        <a 
-                          href="http://portal.myonsat.com/jsp/zuoix_login.jsp"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium shadow-lg"
-                        >
-                          <Globe className="h-4 w-4 mr-2" />
-                          Access Portal
-                        </a>
-                      </div>
+          {/* Authentication Section */}
+          <Card className="border-0 shadow-lg bg-blue-50 mb-16">
+            <CardContent className="p-8">
+              <div className="flex items-start gap-4">
+                <Shield className="h-8 w-8 text-primary mt-1" />
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Authentication & Access</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-semibold text-gray-900 mb-2">Account Requirements</h4>
+                      <ul className="text-gray-700 space-y-1 text-sm">
+                        <li>• Company User or Sub-Account level access</li>
+                        <li>• Valid onSAT username and password</li>
+                        <li>• Company must be associated with your account</li>
+                        <li>• Admin/Reseller accounts not supported</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-gray-900 mb-2">Portal Access</h4>
+                      <p className="text-gray-700 text-sm mb-2">
+                        Partner login portal for account management:
+                      </p>
+                      <a 
+                        href="http://portal.myonsat.com/jsp/zuoix_login.jsp"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary hover:text-primary/80 text-sm font-medium"
+                      >
+                        portal.myonsat.com/jsp/zuoix_login.jsp
+                      </a>
                     </div>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-          </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
-      {/* Enhanced API Features */}
+      {/* API Features */}
       <section className="py-20 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16 fade-in-section">
-            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
               Comprehensive API Platform
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Everything you need to build powerful fleet management applications with enterprise-grade reliability.
+              Everything you need to build powerful fleet management applications.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 fade-in-section">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {apiFeatures.map((feature, index) => (
-              <Card key={index} className="border-0 shadow-lg hover:shadow-2xl transition-all duration-500 group hover:scale-105 bg-gradient-to-br from-white to-gray-50">
-                <CardHeader className="pb-4">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="bg-primary/10 p-3 rounded-xl group-hover:bg-primary/20 transition-colors">
-                      {feature.icon}
-                    </div>
-                    <Badge className="bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 border-green-200">
-                      {feature.highlight}
-                    </Badge>
+              <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <CardHeader>
+                  <div className="mb-4">
+                    {feature.icon}
                   </div>
-                  <CardTitle className="text-2xl group-hover:text-primary transition-colors">{feature.title}</CardTitle>
+                  <CardTitle className="text-xl">{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+                  <p className="text-gray-600">{feature.description}</p>
                 </CardContent>
               </Card>
             ))}
@@ -486,209 +353,142 @@ curl -X GET "http://YOUR_SERVER_IP/webservice?token=getLiveData&user=yourusernam
         </div>
       </section>
 
-      {/* Enhanced API Documentation */}
-      <section className="py-20 px-4 bg-gradient-to-br from-gray-50 to-slate-100">
+      {/* API Documentation */}
+      <section className="py-20 px-4 bg-gray-50">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16 fade-in-section">
-            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
               API Documentation & Examples
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Complete documentation with interactive code examples and comprehensive testing tools.
+              Complete documentation with code examples and interactive testing.
             </p>
           </div>
 
-          <div className="fade-in-section">
-            <Tabs defaultValue="endpoints" className="w-full">
-              <TabsList className="grid w-full grid-cols-3 mb-8 bg-white shadow-lg rounded-xl p-2">
-                <TabsTrigger value="endpoints" className="rounded-lg font-semibold">API Endpoints</TabsTrigger>
-                <TabsTrigger value="examples" className="rounded-lg font-semibold">Code Examples</TabsTrigger>
-                <TabsTrigger value="webhooks" className="rounded-lg font-semibold">Data Fields</TabsTrigger>
-              </TabsList>
+          <Tabs defaultValue="endpoints" className="w-full">
+            <TabsList className="grid w-full grid-cols-3 mb-8">
+              <TabsTrigger value="endpoints">API Endpoints</TabsTrigger>
+              <TabsTrigger value="examples">Code Examples</TabsTrigger>
+              <TabsTrigger value="fields">Data Fields</TabsTrigger>
+            </TabsList>
 
-              <TabsContent value="endpoints">
-                <div className="space-y-6">
-                  {endpoints.map((endpoint, index) => (
-                    <Card key={index} className="border-0 shadow-lg bg-white">
-                      <CardContent className="p-8">
-                        <div className="flex items-start justify-between mb-6">
-                          <div className="flex items-center gap-4 flex-1">
-                            <Badge className="bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 border-green-200 text-sm font-semibold px-3 py-1">
-                              {endpoint.method}
-                            </Badge>
-                            <div className="bg-gray-50 px-4 py-3 rounded-lg border flex-1 min-w-0">
-                              <code className="text-sm font-mono text-gray-800 break-all">
-                                {endpoint.endpoint}
-                              </code>
-                            </div>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => copyToClipboard(endpoint.endpoint, 'endpoint')}
-                              className="shrink-0"
-                            >
-                              {copiedCode === 'endpoint' ? <CheckCircle className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                            </Button>
-                          </div>
+            <TabsContent value="endpoints">
+              <div className="space-y-4">
+                {endpoints.map((endpoint, index) => (
+                  <Card key={index} className="border-0 shadow-lg">
+                    <CardContent className="p-6">
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-center gap-4">
+                          <Badge className="bg-green-100 text-green-800">
+                            {endpoint.method}
+                          </Badge>
+                          <code className="bg-gray-100 px-3 py-1 rounded text-sm font-mono break-all">
+                            {endpoint.endpoint}
+                          </code>
                         </div>
-                        <div className="space-y-3">
-                          <p className="text-gray-700 font-medium">{endpoint.description}</p>
-                          <p className="text-sm text-gray-500 bg-gray-50 p-3 rounded-lg">
-                            <strong>Returns:</strong> {endpoint.response}
-                          </p>
-                        </div>
+                      </div>
+                      <p className="text-gray-700 mb-2">{endpoint.description}</p>
+                      <p className="text-sm text-gray-500">Returns: {endpoint.response}</p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="examples">
+              <Tabs defaultValue="javascript" className="w-full">
+                <TabsList className="grid w-full grid-cols-3 mb-6">
+                  <TabsTrigger value="javascript">JavaScript</TabsTrigger>
+                  <TabsTrigger value="python">Python</TabsTrigger>
+                  <TabsTrigger value="curl">cURL</TabsTrigger>
+                </TabsList>
+
+                {Object.entries(codeExamples).map(([lang, code]) => (
+                  <TabsContent key={lang} value={lang}>
+                    <Card className="border-0 shadow-lg">
+                      <CardContent className="p-6">
+                        <pre className="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto">
+                          <code>{code}</code>
+                        </pre>
                       </CardContent>
                     </Card>
-                  ))}
+                  </TabsContent>
+                ))}
+              </Tabs>
+            </TabsContent>
+
+            <TabsContent value="fields">
+              <div className="space-y-4">
+                <div className="mb-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Vehicle Data Fields</h3>
+                  <p className="text-gray-600 text-sm">Key data fields returned by the onSAT Live Data API in the VehicleData array:</p>
                 </div>
-              </TabsContent>
-
-              <TabsContent value="examples">
-                <Tabs defaultValue="javascript" className="w-full">
-                  <TabsList className="grid w-full grid-cols-3 mb-6 bg-white shadow-md rounded-lg">
-                    <TabsTrigger value="javascript" className="font-semibold">JavaScript</TabsTrigger>
-                    <TabsTrigger value="python" className="font-semibold">Python</TabsTrigger>
-                    <TabsTrigger value="curl" className="font-semibold">cURL</TabsTrigger>
-                  </TabsList>
-
-                  {Object.entries(codeExamples).map(([lang, code]) => (
-                    <TabsContent key={lang} value={lang}>
-                      <Card className="border-0 shadow-lg bg-white overflow-hidden">
-                        <CardHeader className="bg-gray-900 text-white flex flex-row items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <Code className="h-5 w-5" />
-                            <span className="font-semibold capitalize">{lang} Example</span>
+                {vehicleDataFields.map((field, index) => (
+                  <Card key={index} className="border-0 shadow-lg">
+                    <CardContent className="p-6">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-3 mb-2">
+                            <code className="bg-gray-100 px-2 py-1 rounded text-sm font-mono text-gray-800">
+                              {field.field}
+                            </code>
+                            <Badge variant="outline" className="text-xs">
+                              {field.type}
+                            </Badge>
                           </div>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => copyToClipboard(code, lang)}
-                            className="text-white hover:bg-white/10"
-                          >
-                            {copiedCode === lang ? (
-                              <>
-                                <CheckCircle className="h-4 w-4 mr-2" />
-                                Copied!
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="h-4 w-4 mr-2" />
-                                Copy Code
-                              </>
-                            )}
-                          </Button>
-                        </CardHeader>
-                        <CardContent className="p-0">
-                          <pre className="bg-gray-900 text-gray-100 p-6 overflow-x-auto text-sm leading-relaxed">
-                            <code>{code}</code>
-                          </pre>
-                        </CardContent>
-                      </Card>
-                    </TabsContent>
-                  ))}
-                </Tabs>
-              </TabsContent>
-
-              <TabsContent value="webhooks">
-                <div className="space-y-6">
-                  <div className="mb-8 fade-in-section">
-                    <h3 className="text-2xl font-bold text-gray-900 mb-4">Vehicle Data Fields</h3>
-                    <p className="text-gray-600">Key data fields returned by the onSAT Live Data API in the VehicleData array:</p>
-                  </div>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {vehicleDataFields.map((field, index) => (
-                      <Card key={index} className="border-0 shadow-lg bg-white hover:shadow-xl transition-all duration-300">
-                        <CardContent className="p-6">
-                          <div className="flex items-start justify-between mb-4">
-                            <div className="flex-1">
-                              <div className="flex items-center gap-3 mb-3">
-                                <code className="bg-gradient-to-r from-gray-100 to-gray-200 px-3 py-2 rounded-lg text-sm font-mono text-gray-800 font-semibold">
-                                  {field.field}
-                                </code>
-                                <Badge variant="outline" className="text-xs font-semibold">
-                                  {field.type}
-                                </Badge>
-                              </div>
-                              <p className="text-gray-600 text-sm mb-3">{field.description}</p>
-                              {field.example && (
-                                <div className="bg-blue-50 p-2 rounded text-xs">
-                                  <span className="text-blue-600 font-semibold">Example: </span>
-                                  <code className="text-blue-800">{field.example}</code>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                  
-                  <Card className="border-0 shadow-lg bg-gradient-to-r from-blue-50 to-indigo-50 mt-8">
-                    <CardContent className="p-8">
-                      <div className="flex items-start gap-4">
-                        <div className="bg-blue-100 p-3 rounded-xl">
-                          <Zap className="h-6 w-6 text-blue-600" />
-                        </div>
-                        <div>
-                          <h4 className="font-bold text-blue-900 mb-2 text-lg">API Call Frequency</h4>
-                          <p className="text-blue-800">
-                            <strong>Recommended frequency:</strong> 120 seconds (2 minutes) per call to prevent rate limiting and ensure consistent service availability.
-                          </p>
+                          <p className="text-gray-600 text-sm">{field.description}</p>
                         </div>
                       </div>
                     </CardContent>
                   </Card>
-                </div>
-              </TabsContent>
-            </Tabs>
-          </div>
+                ))}
+                <Card className="border-0 shadow-lg bg-blue-50">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-3">
+                      <Zap className="h-5 w-5 text-blue-600 mt-0.5" />
+                      <div>
+                        <h4 className="font-semibold text-blue-900 mb-1">API Call Frequency</h4>
+                        <p className="text-blue-800 text-sm">
+                          Recommended frequency: 120 seconds (2 minutes) per call to prevent rate limiting and ensure consistent service availability.
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+          </Tabs>
         </div>
       </section>
 
-      {/* Enhanced Integration Guides */}
+      {/* Integration Guides */}
       <section className="py-20 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16 fade-in-section">
-            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
               Integration Guides
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Step-by-step guides for common integration scenarios with difficulty ratings and technology stacks.
+              Step-by-step guides for common integration scenarios.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 fade-in-section">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {integrationGuides.map((guide, index) => (
-              <Card key={index} className="border-0 shadow-lg hover:shadow-2xl transition-all duration-500 group hover:scale-105 bg-gradient-to-br from-white to-gray-50">
+              <Card key={index} className="border-0 shadow-lg">
                 <CardHeader>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="bg-primary/10 p-3 rounded-xl group-hover:bg-primary/20 transition-colors">
-                      {guide.icon}
-                    </div>
-                    <Badge 
-                      className={`font-semibold ${
-                        guide.difficulty === 'Beginner' ? 'bg-green-100 text-green-800' :
-                        guide.difficulty === 'Intermediate' ? 'bg-yellow-100 text-yellow-800' :
-                        'bg-red-100 text-red-800'
-                      }`}
-                    >
-                      {guide.difficulty}
-                    </Badge>
-                  </div>
-                  <CardTitle className="text-xl group-hover:text-primary transition-colors">{guide.title}</CardTitle>
+                  <CardTitle className="text-xl">{guide.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-600 mb-6 leading-relaxed">{guide.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-6">
+                  <p className="text-gray-600 mb-4">{guide.description}</p>
+                  <div className="flex flex-wrap gap-2 mb-4">
                     {guide.technologies.map((tech, techIndex) => (
-                      <Badge key={techIndex} variant="secondary" className="text-xs bg-gray-100 text-gray-700 hover:bg-gray-200">
+                      <Badge key={techIndex} variant="secondary" className="text-xs">
                         {tech}
                       </Badge>
                     ))}
                   </div>
-                  <Button variant="outline" size="sm" className="w-full group-hover:bg-primary group-hover:text-white transition-colors">
-                    <Book className="mr-2 h-4 w-4" />
+                  <Button variant="outline" size="sm">
                     View Guide
                   </Button>
                 </CardContent>
@@ -698,73 +498,65 @@ curl -X GET "http://YOUR_SERVER_IP/webservice?token=getLiveData&user=yourusernam
         </div>
       </section>
 
-      {/* Enhanced Developer Tools */}
-      <section className="py-20 px-4 bg-gradient-to-br from-gray-50 to-slate-100">
+      {/* Developer Tools */}
+      <section className="py-20 px-4 bg-gray-50">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16 fade-in-section">
-            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
               Developer Tools & Resources
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Everything you need to build, test, and deploy your applications with confidence.
+              Everything you need to build, test, and deploy your applications.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 fade-in-section">
-            {developerTools.map((tool, index) => (
-              <Card key={index} className="border-0 shadow-lg text-center hover:shadow-2xl transition-all duration-500 group hover:scale-105 bg-white">
-                <CardContent className="p-10">
-                  <div className="mb-6 group-hover:scale-110 transition-transform duration-300">
-                    {tool.icon}
-                  </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-primary transition-colors">{tool.title}</h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">{tool.description}</p>
-                  <div className="space-y-2 mb-6">
-                    {tool.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-center justify-center text-sm text-gray-500">
-                        <Star className="h-3 w-3 mr-2 text-yellow-500" />
-                        {feature}
-                      </div>
-                    ))}
-                  </div>
-                  <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-white transition-colors">
-                    Access Tool
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <Card className="border-0 shadow-lg text-center">
+              <CardContent className="p-8">
+                <Terminal className="h-12 w-12 text-primary mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-gray-900 mb-2">API Testing Console</h3>
+                <p className="text-gray-600 mb-4">Interactive console to test API endpoints in real-time</p>
+                <Button variant="outline">Open Console</Button>
+              </CardContent>
+            </Card>
+            <Card className="border-0 shadow-lg text-center">
+              <CardContent className="p-8">
+                <Book className="h-12 w-12 text-primary mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Documentation</h3>
+                <p className="text-gray-600 mb-4">Comprehensive API documentation with examples</p>
+                <Button variant="outline">View Docs</Button>
+              </CardContent>
+            </Card>
+            <Card className="border-0 shadow-lg text-center">
+              <CardContent className="p-8">
+                <GitBranch className="h-12 w-12 text-primary mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Code Samples</h3>
+                <p className="text-gray-600 mb-4">Ready-to-use code samples and templates</p>
+                <Button variant="outline">Browse GitHub</Button>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
-      {/* Enhanced CTA Section */}
-      <section className="py-20 px-4 bg-gradient-to-r from-primary via-blue-600 to-indigo-600 relative overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="20" height="20" xmlns="http://www.w3.org/2000/svg"%3E%3Cdefs%3E%3Cpattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"%3E%3Cpath d="M 20 0 L 0 0 0 20" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/%3E%3C/pattern%3E%3C/defs%3E%3Crect width="100%25" height="100%25" fill="url(%23grid)" /%3E%3C/svg%3E')] opacity-30"></div>
-        
-        <div className="max-w-4xl mx-auto text-center relative z-10 fade-in-section">
-          <h2 className="text-5xl md:text-6xl font-bold text-white mb-8">
+      {/* CTA Section */}
+      <section className="py-20 px-4 bg-primary">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl font-bold text-white mb-6">
             Start Building Today
           </h2>
-          <p className="text-xl md:text-2xl text-blue-100 mb-10 leading-relaxed">
-            Get instant access to our APIs and start integrating fleet management data into your applications within minutes.
+          <p className="text-xl text-blue-100 mb-8">
+            Get instant access to our APIs and start integrating fleet management data into your applications.
           </p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               size="lg" 
               variant="secondary"
               onClick={() => setIsZohoFormOpen(true)}
-              className="bg-white text-primary hover:bg-gray-100 px-10 py-4 text-lg font-semibold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
             >
-              <Key className="mr-2 h-5 w-5" />
               Get API Key
             </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="border-2 border-white text-white hover:bg-white hover:text-primary px-10 py-4 text-lg font-semibold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
-            >
-              <Users className="mr-2 h-5 w-5" />
+            <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-primary">
               Contact Developer Support
             </Button>
           </div>
