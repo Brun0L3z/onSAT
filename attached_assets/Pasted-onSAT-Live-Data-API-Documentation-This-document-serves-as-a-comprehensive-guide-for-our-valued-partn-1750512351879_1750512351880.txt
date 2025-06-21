@@ -1,0 +1,644 @@
+onSAT Live Data API Documentation
+This document serves as a comprehensive guide for our valued partners, detailing the integration with the onSAT Live Data API. Designed to facilitate efficient fleet management and asset tracking via advanced satellite communication, this API empowers authorized partners to retrieve real-time vehicle data crucial for their business operations.
+
+onSAT Partner Login Portal: http://portal.myonsat.com/jsp/zuoix_login.jsp
+
+1. API Endpoint
+The onSAT Live Data API utilizes a streamlined endpoint for the retrieval of vehicle data.
+
+Base URL: ServerIP/webservice
+
+Current Full API Link:
+ServerIP/webservice?token=getLiveData&user={UserName}&pass={Password}&company={CompanyName}&format=json
+
+Note: Partners are requested to replace ServerIP with the specific IP address or domain provided by onSAT for their integration.
+
+2. Authentication (Current Method)
+Authentication for accessing the onSAT Live Data API is currently achieved by including the designated user (username) and pass (password) parameters directly within the URL as query parameters.
+
+Important Considerations for Partners:
+
+This API supports access for "Company User" or "Company Sub-Account / Normal User" level accounts only.
+
+"Admin" or "Reseller" level user accounts are not permitted to use this API.
+
+Valid username and password credentials are mandatory to access and view vehicle data.
+
+The specified company name in the request must be explicitly associated with your user account. Data retrieval for a company not linked to your user account will not be successful.
+
+3. Input Parameters
+The API requires the following parameters to be passed as query string parameters in the URL:
+
+Parameter
+
+Type
+
+Description
+
+Required
+
+Example
+
+token
+
+String
+
+Always getLiveData for live vehicle data.
+
+Yes
+
+getLiveData
+
+user
+
+String
+
+Your onSAT username.
+
+Yes
+
+yourusername
+
+pass
+
+String
+
+Your onSAT password.
+
+Yes
+
+yourpassword
+
+company
+
+String
+
+The name of the company whose vehicle data you want.
+
+Yes
+
+ABCD
+
+format
+
+String
+
+The desired output format. Always json.
+
+Yes
+
+json
+
+Note: Partners cannot request data for multiple companies in a single API call; however, we support nesting.
+
+4. Output Responses
+The API returns data in JSON format or specific error messages depending on the request's validity.
+
+4.1. Success Response
+If the request is successful and vehicle data is available, the API will return a JSON object containing an array of VehicleData.
+
+Example JSON Output:
+
+{
+  "root": {
+    "VehicleData": [
+      {
+        "Vehicle_Name": "0",
+        "Company": "ABCD",
+        "Temperature": "--",
+        "Latitude": "22.2991333",
+        "GPS": "ON",
+        "Vehicle_No": "010203",
+        "Door1": "--",
+        "Door4": "--",
+        "Branch": "APBC",
+        "Vehicletype": "Personal Tracker",
+        "Door2": "--",
+        "Door3": "--",
+        "GPSActual Time": "01-12-2022 12:46:18",
+        "Datetime": "01-12-2022 12:46:18",
+        "Status": "STOP",
+        "DeviceModel": "GT06N",
+        "Speed": "0",
+        "AC": "--",
+        "Imeino": "1234567890",
+        "Odometer": "0",
+        "POI": "-",
+        "Driver_Middle_Name": "--",
+        "Longitude": "70.8080594",
+        "Immobilize_State": "--",
+        "IGN": "OFF",
+        "Driver_First_Name": "Jason",
+        "Angle": "147",
+        "SOS": "--",
+        "Fuel": [],
+        "battery_percentage": 100,
+        "ExternalVolt": "0.00",
+        "Driver_Last_Name": "Bourne",
+        "Power": "ON",
+        "Location": "Valsad"
+      }
+      // More vehicle objects can be included here
+    ]
+  }
+}
+
+Key Fields in VehicleData:
+
+Field
+
+Type
+
+Description
+
+Vehicle_Name
+
+String
+
+Name of the vehicle.
+
+Company
+
+String
+
+The company associated with the vehicle.
+
+Temperature
+
+String
+
+Current temperature reading (if available).
+
+Latitude
+
+String
+
+Current latitude of the vehicle.
+
+GPS
+
+String
+
+GPS status ("ON" or "OFF").
+
+Vehicle_No
+
+String
+
+Vehicle registration number.
+
+Door1 to Door4
+
+String
+
+Door status (if available).
+
+Branch
+
+String
+
+Branch name.
+
+Vehicletype
+
+String
+
+Type of vehicle (e.g., "Personal Tracker").
+
+GPSActual Time
+
+String
+
+Timestamp of the GPS data.
+
+Datetime
+
+String
+
+Timestamp of the data record.
+
+Status
+
+String
+
+Current vehicle status (e.g., "STOP").
+
+DeviceModel
+
+String
+
+Model of the tracking device.
+
+Speed
+
+String
+
+Current speed of the vehicle.
+
+AC
+
+String
+
+AC status (if available).
+
+Imeino
+
+String
+
+IMEI number of the tracking device.
+
+Odometer
+
+String
+
+Odometer reading.
+
+POI
+
+String
+
+Point of Interest.
+
+Driver_First_Name
+
+String
+
+Driver's first name.
+
+Driver_Middle_Name
+
+String
+
+Driver's middle name.
+
+Driver_Last_Name
+
+String
+
+Driver's last name.
+
+Longitude
+
+String
+
+Current longitude of the vehicle.
+
+Immobilize_State
+
+String
+
+Immobilization status.
+
+IGN
+
+String
+
+Ignition status ("ON" or "OFF").
+
+Angle
+
+String
+
+Direction angle.
+
+SOS
+
+String
+
+SOS button status.
+
+Fuel
+
+Array
+
+Fuel level data (can be empty).
+
+battery_percentage
+
+Number
+
+Device battery percentage.
+
+ExternalVolt
+
+String
+
+External voltage reading.
+
+Power
+
+String
+
+Power status ("ON" or "OFF").
+
+Location
+
+String
+
+Last known location.
+
+4.2. Error Responses
+The API returns plain text error messages in case of issues:
+
+Error Message
+
+Description
+
+No Company Found
+
+The company parameter provided does not exist or is not associated with the authenticated user.
+
+No User Found
+
+The user and pass credentials are invalid, or the user account does not exist.
+
+License Expired
+
+The vehicle's or user's license has expired, preventing data retrieval.
+
+5. API Call Frequency
+The recommended API call frequency is 120 seconds (2 minutes) per call when requesting data based on a company user account. Adhering to this frequency helps prevent API rate limiting or blocking, ensuring consistent service availability for all partners.
+
+6. Code Samples (Current API Interaction)
+Here are code samples demonstrating how to call the onSAT Live Data API using its current implementation (username/password in URL query parameters), with enhanced error handling. These examples are provided for immediate integration with the existing API.
+
+Important: Partners must replace ServerIP, yourusername, yourpassword, and CompanyName with their actual, assigned values.
+
+6.1. Python
+import requests
+import json
+
+def get_onsat_live_data(server_ip, username, password, company_name):
+    """
+    Retrieves live vehicle data from the onSAT API using its current URL-based authentication.
+
+    Args:
+        server_ip (str): The IP address or domain of the onSAT server.
+        username (str): Your onSAT username.
+        password (str): Your onSAT password.
+        company_name (str): The name of the company to retrieve data for.
+
+    Returns:
+        dict: A dictionary containing the vehicle data if successful,
+              or an error message.
+    """
+    api_url = (
+        f"http://{server_ip}/webservice?"
+        f"token=getLiveData&"
+        f"user={username}&"
+        f"pass={password}&"
+        f"company={company_name}&"
+        f"format=json"
+    )
+
+    try:
+        response = requests.get(api_url, timeout=10) # Add a timeout for network requests
+        response.raise_for_status()  # Raise an exception for HTTP errors (4xx or 5xx)
+
+        content_type = response.headers.get('Content-Type', '')
+        if 'application/json' in content_type:
+            return response.json()
+        else:
+            response_text = response.text.strip()
+            if response_text == "No Company Found":
+                return {"error": "Authentication Failed: No Company Found for the given user."}
+            elif response_text == "No User Found":
+                return {"error": "Authentication Failed: Invalid username or password."}
+            elif response_text == "License Expired":
+                return {"error": "License Expired: Vehicle or user license has expired."}
+            else:
+                return {"error": f"API returned non-JSON response or unexpected error: {response_text}"}
+
+    except requests.exceptions.Timeout:
+        return {"error": "Request timed out: The server took too long to respond."}
+    except requests.exceptions.ConnectionError:
+        return {"error": "Connection Error: Could not connect to the onSAT server. Check the server IP and network connectivity."}
+    except requests.exceptions.HTTPError as e:
+        return {"error": f"HTTP Error: {e.response.status_code} - {e.response.text.strip()}"}
+    except json.JSONDecodeError:
+        return {"error": "JSON Decode Error: Failed to parse JSON response from the API."}
+    except Exception as e:
+        return {"error": f"An unexpected error occurred: {e}"}
+
+# --- Usage Example ---
+if __name__ == "__main__":
+    # Replace with your actual onSAT details provided by onSAT
+    SERVER_IP = "YOUR_SERVER_IP"  # e.g., "192.168.1.100" or "api.myonsat.com"
+    USERNAME = "yourusername"
+    PASSWORD = "yourpassword"
+    COMPANY = "ABCD"
+
+    print("Attempting to fetch data from current API...")
+    data = get_onsat_live_data(SERVER_IP, USERNAME, PASSWORD, COMPANY)
+
+    if "error" in data:
+        print(f"API Call Failed: {data['error']}")
+    else:
+        print("\nAPI Call Successful!")
+        print(json.dumps(data, indent=2))
+        if data.get("root") and data["root"].get("VehicleData"):
+            print(f"\nSuccessfully retrieved data for {len(data['root']['VehicleData'])} vehicles.")
+            for vehicle in data['root']['VehicleData']:
+                print(f"Vehicle No: {vehicle.get('Vehicle_No')}, Status: {vehicle.get('Status')}, Location: {vehicle.get('Location')}")
+        else:
+            print("No vehicle data found in the response.")
+
+    # --- Example with known error conditions (for testing) ---
+    # print("\n--- Testing Error Cases ---")
+    # data_bad_ip = get_onsat_live_data("bad.server.ip", USERNAME, PASSWORD, COMPANY)
+    # print(f"\nBad IP Test: {data_bad_ip['error']}")
+    # data_bad_user = get_onsat_live_data(SERVER_IP, "invalid_user", PASSWORD, COMPANY)
+    # print(f"\nInvalid User Test (simulated): {data_bad_user['error']}")
+
+6.2. PHP
+<?php
+
+function getOnsatLiveData($serverIp, $username, $password, $companyName) {
+    $apiUrl = sprintf(
+        "http://%s/webservice?token=getLiveData&user=%s&pass=%s&company=%s&format=json",
+        urlencode($serverIp),
+        urlencode($username),
+        urlencode($password),
+        urlencode($companyName)
+    );
+
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $apiUrl);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // Consider setting to true in production with proper CA certs
+
+    $response = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $contentType = curl_getinfo($ch, CURLINFO_CONTENT_TYPE);
+    $curlError = curl_errno($ch);
+    $curlErrorMessage = curl_error($ch);
+
+    curl_close($ch);
+
+    if ($curlError) {
+        return ['error' => "cURL Error (" . $curlError . "): " . $curlErrorMessage];
+    }
+
+    if ($httpCode >= 400) {
+        $error_message = "HTTP Error " . $httpCode;
+        $trimmed_response = trim($response);
+        if (!empty($trimmed_response)) {
+            $error_message .= ": " . $trimmed_response;
+        }
+        return ['error' => $error_message];
+    }
+
+    if (strpos($contentType, 'application/json') !== false) {
+        $data = json_decode($response, true);
+        if (json_last_error() === JSON_ERROR_NONE) {
+            return $data;
+        } else {
+            return ['error' => 'Failed to decode JSON response. JSON Error: ' . json_last_error_msg() . '. Raw: ' . $response];
+        }
+    } else {
+        $trimmed_response = trim($response);
+        if ($trimmed_response == "No Company Found") {
+            return ["error" => "Authentication Failed: No Company Found for the given user."];
+        } elseif ($trimmed_response == "No User Found") {
+            return ["error" => "Authentication Failed: Invalid username or password."];
+        } elseif ($trimmed_response == "License Expired") {
+            return ["error" => "License Expired: Vehicle or user license has expired."];
+        } else {
+            return ['error' => 'API returned non-JSON response or unexpected error: ' . $trimmed_response];
+        }
+    }
+}
+
+// --- Usage Example ---
+// Replace with your actual onSAT details provided by onSAT
+$serverIp = "YOUR_SERVER_IP";
+$username = "yourusername";
+$password = "yourpassword";
+$company  = "ABCD";
+
+echo "Attempting to fetch data from current API...\n";
+$data = getOnsatLiveData($serverIp, $username, $password, $company);
+
+if (isset($data['error'])) {
+    echo "API Call Failed: " . $data['error'] . "\n";
+} else {
+    echo "API Call Successful!\n";
+    echo "<pre>";
+    echo json_encode($data, JSON_PRETTY_PRINT) . "\n";
+    echo "</pre>";
+    if (isset($data['root']['VehicleData']) && is_array($data['root']['VehicleData'])) {
+        echo "Successfully retrieved data for " . count($data['root']['VehicleData']) . " vehicles.\n";
+        foreach ($data['root']['VehicleData'] as $vehicle) {
+            echo "Vehicle No: " . ($vehicle['Vehicle_No'] ?? 'N/A') . ", Status: " . ($vehicle['Status'] ?? 'N/A') . ", Location: " . ($vehicle['Location'] ?? 'N/A') . "\n";
+        }
+    } else {
+        echo "No vehicle data found in the response.\n";
+    }
+}
+
+// --- Example with known error conditions (for testing) ---
+// echo "\n--- Testing Error Cases ---\n";
+// $data_bad_ip = getOnsatLiveData("bad.server.ip", $username, $password, $company);
+// echo "Bad IP Test: " . $data_bad_ip['error'] . "\n";
+// $data_bad_user = getOnsatLiveData($serverIp, "invalid_user", $password, $company);
+// echo "Invalid User Test (simulated): " . $data_bad_user['error'] . "\n";
+
+?>
+
+6.3. JavaScript (Node.js with fetch)
+async function getOnsatLiveData(serverIp, username, password, companyName) {
+    const apiUrl = `http://${serverIp}/webservice?token=getLiveData&user=${encodeURIComponent(username)}&pass=${encodeURIComponent(password)}&company=${encodeURIComponent(companyName)}&format=json`;
+
+    try {
+        const response = await fetch(apiUrl, {
+            signal: AbortSignal.timeout(10000)
+        });
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            let specificError = `HTTP Error ${response.status}: ${errorText.trim()}`;
+
+            if (errorText.trim() === "No Company Found") {
+                specificError = "Authentication Failed: No Company Found for the given user.";
+            } else if (errorText.trim() === "No User Found") {
+                specificError = "Authentication Failed: Invalid username or password.";
+            } else if (errorText.trim() === "License Expired") {
+                specificError = "License Expired: Vehicle or user license has expired.";
+            }
+            return { error: specificError };
+        }
+
+        const contentType = response.headers.get('content-type');
+        if (contentType && contentType.includes('application/json')) {
+            try {
+                return await response.json();
+            } catch (jsonError) {
+                return { error: `JSON Decode Error: Failed to parse JSON response from the API. Raw: ${await response.text()}` };
+            }
+        } else {
+            const responseText = await response.text();
+            return { error: `API returned non-JSON response or unexpected error: ${responseText.trim()}` };
+        }
+
+    } catch (error) {
+        if (error.name === 'AbortError') {
+            return { error: "Request timed out: The server took too long to respond." };
+        } else if (error.name === 'TypeError' && error.message.includes('Failed to fetch')) {
+             return { error: "Network Error: Could not connect to the onSAT server. Check the server IP and network connectivity." };
+        }
+        return { error: `An unexpected error occurred: ${error.message}` };
+    }
+}
+
+// --- Usage Example ---
+(async () => {
+    // Replace with your actual onSAT details provided by onSAT
+    const SERVER_IP = "YOUR_SERVER_IP";
+    const USERNAME = "yourusername";
+    const PASSWORD = "yourpassword";
+    const COMPANY = "ABCD";
+
+    console.log("Attempting to fetch data from current API...");
+    const data = await getOnsatLiveData(SERVER_IP, USERNAME, PASSWORD, COMPANY);
+
+    if (data.error) {
+        console.error(`API Call Failed: ${data.error}`);
+    } else {
+        console.log("API Call Successful!");
+        console.log(JSON.stringify(data, null, 2));
+        if (data.root && data.root.VehicleData && Array.isArray(data.root.VehicleData)) {
+            console.log(`\nSuccessfully retrieved data for ${data.root.VehicleData.length} vehicles.`);
+            data.root.VehicleData.forEach(vehicle => {
+                console.log(`Vehicle No: ${vehicle.Vehicle_No || 'N/A'}, Status: ${vehicle.Status || 'N/A'}, Location: ${vehicle.Location || 'N/A'}`);
+            });
+        } else {
+            console.log("No vehicle data found in the response.");
+        }
+    }
+
+    // --- Example with known error conditions (for testing) ---
+    // console.log("\n--- Testing Error Cases ---");
+    // const data_bad_ip = await getOnsatLiveData("bad.server.ip", USERNAME, PASSWORD, COMPANY);
+    // console.error(`\nBad IP Test: ${data_bad_ip.error}`);
+    // const data_bad_user = await getOnsatLiveData(SERVER_IP, "invalid_user", PASSWORD, COMPANY);
+    // console.error(`\nInvalid User Test (simulated): ${data_bad_user.error}`);
+})();
+
+7. Best Practices and Troubleshooting for Partners
+Error Handling: We strongly advise partners to implement robust error handling in their applications to gracefully manage potential API failures, including network issues, invalid credentials, or expired licenses.
+
+Rate Limiting: To ensure optimal service for all partners, please adhere strictly to the recommended API call frequency of 120 seconds (2 minutes) per call. Implementing a delay or queuing mechanism for your API calls will help prevent rate limiting or temporary blocking.
+
+URL Encoding: It is crucial to ensure that all query parameters (user, pass, company) are properly URL-encoded, particularly if they contain any special characters. The provided code samples correctly handle this encoding.
+
+Secure Credential Management: Under no circumstances should sensitive credentials (such as usernames, passwords, or future API keys/tokens) be hardcoded directly into client-side code or public repositories. We recommend using secure environment variables or a dedicated secure configuration management system.
+
+Server IP Verification: Partners should verify the correct ServerIP with onSAT support. This IP address may occasionally change or be specific to your deployment environment.
+
+License Status: If you consistently receive the "License Expired" message, please contact onSAT support immediately to inquire about renewing your user or the affected vehicle's license.
+
+Content-Type Validation: As demonstrated in the provided code examples, it is a best practice to inspect the Content-Type header of the API response to accurately determine whether the returned data is in JSON format or a plain text error message.
+
+8. Support
+For any API-related inquiries, technical support, or issues pertaining to your onSAT account or vehicle data, our dedicated support team is ready to assist. Please contact onSAT support directly through your established official channels. We are committed to ensuring a smooth and secure integration experience for all our partners.

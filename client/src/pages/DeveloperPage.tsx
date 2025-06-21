@@ -12,161 +12,257 @@ export default function DeveloperPage() {
   const apiFeatures = [
     {
       icon: <Database className="h-8 w-8 text-primary" />,
-      title: "Real-time Data API",
-      description: "Access live vehicle location, status, and telemetry data through our RESTful API endpoints."
+      title: "Live Vehicle Data API",
+      description: "Access real-time vehicle location, status, GPS data, and telemetry information for your entire fleet."
     },
     {
       icon: <Shield className="h-8 w-8 text-primary" />,
-      title: "Secure Authentication",
-      description: "OAuth 2.0 and API key authentication with role-based access control for your applications."
+      title: "Company-Based Access",
+      description: "Secure authentication with username/password credentials and company-specific data access control."
     },
     {
       icon: <Zap className="h-8 w-8 text-primary" />,
-      title: "Webhooks & Events",
-      description: "Real-time notifications for vehicle events, alerts, and status changes via webhooks."
+      title: "Real-time Updates",
+      description: "Get live updates every 2 minutes with current vehicle positions, speed, ignition status, and more."
     },
     {
       icon: <Code className="h-8 w-8 text-primary" />,
-      title: "SDKs & Libraries",
-      description: "Pre-built SDKs for popular programming languages including Python, JavaScript, Java, and C#."
+      title: "Multiple Languages",
+      description: "Complete code examples in Python, JavaScript, PHP, and cURL for easy integration."
     }
   ];
 
   const endpoints = [
     {
       method: "GET",
-      endpoint: "/api/v1/vehicles",
-      description: "Retrieve list of all vehicles in your fleet",
-      response: "Array of vehicle objects with current status"
-    },
-    {
-      method: "GET",
-      endpoint: "/api/v1/vehicles/{id}/location",
-      description: "Get real-time location data for specific vehicle",
-      response: "GPS coordinates, speed, heading, and timestamp"
-    },
-    {
-      method: "POST",
-      endpoint: "/api/v1/geofences",
-      description: "Create new geofence boundaries",
-      response: "Created geofence object with ID"
-    },
-    {
-      method: "GET",
-      endpoint: "/api/v1/alerts",
-      description: "Retrieve active alerts and notifications",
-      response: "Array of alert objects with severity and details"
+      endpoint: "ServerIP/webservice?token=getLiveData&user={UserName}&pass={Password}&company={CompanyName}&format=json",
+      description: "Retrieve live vehicle data for your company",
+      response: "JSON object with VehicleData array containing real-time tracking information"
     }
   ];
 
   const codeExamples = {
-    javascript: `// Initialize onSAT API client
-const onSAT = require('@onsat/api-client');
-const client = new onSAT.Client({
-  apiKey: 'your-api-key',
-  baseURL: 'https://api.onsat.com/v1'
-});
+    javascript: `// onSAT Live Data API - JavaScript/Node.js
+const https = require('https');
 
-// Get vehicle locations
-async function getFleetLocations() {
-  try {
-    const vehicles = await client.vehicles.list();
-    const locations = await Promise.all(
-      vehicles.map(v => client.vehicles.getLocation(v.id))
-    );
-    return locations;
-  } catch (error) {
-    console.error('API Error:', error);
-  }
-}`,
-    python: `# onSAT Python SDK
-import onsat
-
-# Initialize client
-client = onsat.Client(
-    api_key='your-api-key',
-    base_url='https://api.onsat.com/v1'
-)
-
-# Get vehicle data
-def get_vehicle_telemetry(vehicle_id):
-    try:
-        vehicle = client.vehicles.get(vehicle_id)
-        location = client.vehicles.get_location(vehicle_id)
-        telemetry = client.vehicles.get_telemetry(vehicle_id)
-        
-        return {
-            'vehicle': vehicle,
-            'location': location,
-            'telemetry': telemetry
+function getOnsatLiveData(serverIp, username, password, companyName) {
+  return new Promise((resolve, reject) => {
+    const apiUrl = \`http://\${serverIp}/webservice?token=getLiveData&user=\${encodeURIComponent(username)}&pass=\${encodeURIComponent(password)}&company=\${encodeURIComponent(companyName)}&format=json\`;
+    
+    https.get(apiUrl, { timeout: 10000 }, (response) => {
+      let data = '';
+      
+      response.on('data', (chunk) => {
+        data += chunk;
+      });
+      
+      response.on('end', () => {
+        try {
+          const jsonData = JSON.parse(data);
+          resolve(jsonData);
+        } catch (error) {
+          // Handle plain text error responses
+          const trimmedData = data.trim();
+          if (trimmedData === "No Company Found") {
+            reject(new Error("Authentication Failed: No Company Found"));
+          } else if (trimmedData === "No User Found") {
+            reject(new Error("Authentication Failed: Invalid credentials"));
+          } else if (trimmedData === "License Expired") {
+            reject(new Error("License Expired"));
+          } else {
+            reject(new Error(\`Unexpected response: \${trimmedData}\`));
+          }
         }
-    except onsat.APIError as e:
-        print(f"API Error: {e}")`,
-    curl: `# Get vehicle list
-curl -X GET "https://api.onsat.com/v1/vehicles" \\
-  -H "Authorization: Bearer your-api-key" \\
-  -H "Content-Type: application/json"
+      });
+    }).on('error', (error) => {
+      reject(error);
+    });
+  });
+}
 
-# Create geofence
-curl -X POST "https://api.onsat.com/v1/geofences" \\
-  -H "Authorization: Bearer your-api-key" \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "name": "Warehouse Zone",
-    "type": "circle",
-    "center": {"lat": 40.7128, "lng": -74.0060},
-    "radius": 500
-  }'`
+// Usage example
+getOnsatLiveData('YOUR_SERVER_IP', 'yourusername', 'yourpassword', 'COMPANY_NAME')
+  .then(data => {
+    console.log('Vehicle data:', data.root.VehicleData);
+  })
+  .catch(error => {
+    console.error('API Error:', error.message);
+  });`,
+    python: `# onSAT Live Data API - Python
+import requests
+import json
+
+def get_onsat_live_data(server_ip, username, password, company_name):
+    """
+    Retrieves live vehicle data from the onSAT API.
+    
+    Args:
+        server_ip (str): The IP address or domain of the onSAT server
+        username (str): Your onSAT username
+        password (str): Your onSAT password
+        company_name (str): The company name to retrieve data for
+    
+    Returns:
+        dict: Vehicle data if successful, or error message
+    """
+    api_url = (
+        f"http://{server_ip}/webservice?"
+        f"token=getLiveData&"
+        f"user={username}&"
+        f"pass={password}&"
+        f"company={company_name}&"
+        f"format=json"
+    )
+    
+    try:
+        response = requests.get(api_url, timeout=10)
+        response.raise_for_status()
+        
+        content_type = response.headers.get('Content-Type', '')
+        if 'application/json' in content_type:
+            return response.json()
+        else:
+            response_text = response.text.strip()
+            if response_text == "No Company Found":
+                return {"error": "Authentication Failed: No Company Found"}
+            elif response_text == "No User Found":
+                return {"error": "Authentication Failed: Invalid credentials"}
+            elif response_text == "License Expired":
+                return {"error": "License Expired"}
+            else:
+                return {"error": f"Unexpected response: {response_text}"}
+                
+    except requests.exceptions.Timeout:
+        return {"error": "Request timed out"}
+    except requests.exceptions.ConnectionError:
+        return {"error": "Could not connect to onSAT server"}
+    except Exception as e:
+        return {"error": f"An error occurred: {e}"}
+
+# Usage example
+if __name__ == "__main__":
+    SERVER_IP = "YOUR_SERVER_IP"
+    USERNAME = "yourusername"
+    PASSWORD = "yourpassword"
+    COMPANY = "COMPANY_NAME"
+    
+    data = get_onsat_live_data(SERVER_IP, USERNAME, PASSWORD, COMPANY)
+    
+    if "error" in data:
+        print(f"API Error: {data['error']}")
+    else:
+        print("Vehicle data retrieved successfully!")
+        vehicles = data.get("root", {}).get("VehicleData", [])
+        for vehicle in vehicles:
+            print(f"Vehicle: {vehicle.get('Vehicle_No')}, Status: {vehicle.get('Status')}")`,
+    curl: `# onSAT Live Data API - cURL
+# Replace YOUR_SERVER_IP, yourusername, yourpassword, and COMPANY_NAME with actual values
+
+curl -X GET "http://YOUR_SERVER_IP/webservice?token=getLiveData&user=yourusername&pass=yourpassword&company=COMPANY_NAME&format=json" \\
+  --connect-timeout 10 \\
+  --max-time 30
+
+# Example response (successful):
+# {
+#   "root": {
+#     "VehicleData": [
+#       {
+#         "Vehicle_Name": "Fleet001",
+#         "Company": "COMPANY_NAME",
+#         "Latitude": "22.2991333",
+#         "Longitude": "70.8080594",
+#         "GPS": "ON",
+#         "Vehicle_No": "010203",
+#         "Status": "MOVING",
+#         "Speed": "45",
+#         "Location": "Mumbai",
+#         "IGN": "ON",
+#         "Power": "ON",
+#         "battery_percentage": 95
+#       }
+#     ]
+#   }
+# }
+
+# Error responses (plain text):
+# "No Company Found" - Company not associated with user
+# "No User Found" - Invalid username/password
+# "License Expired" - Vehicle or user license expired`
   };
 
-  const webhookEvents = [
+  const vehicleDataFields = [
     {
-      event: "vehicle.location.updated",
-      description: "Triggered when vehicle location changes",
-      frequency: "Real-time"
+      field: "Vehicle_Name",
+      type: "String",
+      description: "Name identifier of the vehicle"
     },
     {
-      event: "vehicle.alert.created",
-      description: "New alert generated for vehicle",
-      frequency: "Immediate"
+      field: "Latitude / Longitude",
+      type: "String",
+      description: "Current GPS coordinates of the vehicle"
     },
     {
-      event: "geofence.entry",
-      description: "Vehicle enters defined geofence",
-      frequency: "Immediate"
+      field: "GPS",
+      type: "String",
+      description: "GPS status - 'ON' or 'OFF'"
     },
     {
-      event: "geofence.exit",
-      description: "Vehicle exits defined geofence",
-      frequency: "Immediate"
+      field: "Status",
+      type: "String",
+      description: "Current vehicle status - 'STOP', 'MOVING', etc."
     },
     {
-      event: "vehicle.maintenance.due",
-      description: "Maintenance schedule reminder",
-      frequency: "Daily"
+      field: "Speed",
+      type: "String",
+      description: "Current speed of the vehicle"
+    },
+    {
+      field: "IGN",
+      type: "String",
+      description: "Ignition status - 'ON' or 'OFF'"
+    },
+    {
+      field: "Power",
+      type: "String",
+      description: "Power status - 'ON' or 'OFF'"
+    },
+    {
+      field: "battery_percentage",
+      type: "Number",
+      description: "Device battery percentage (0-100)"
+    },
+    {
+      field: "Location",
+      type: "String",
+      description: "Last known location name"
+    },
+    {
+      field: "Datetime",
+      type: "String",
+      description: "Timestamp of the data record"
     }
   ];
 
   const integrationGuides = [
     {
-      title: "Fleet Management Integration",
-      description: "Connect onSAT data with existing fleet management systems",
-      technologies: ["REST API", "Webhooks", "Database Sync"]
+      title: "Fleet Management System Integration",
+      description: "Integrate onSAT live vehicle data into your existing fleet management platform",
+      technologies: ["HTTP GET Requests", "JSON Processing", "Database Storage"]
     },
     {
-      title: "Mobile App Development",
-      description: "Build custom mobile applications using our SDKs",
+      title: "Mobile Application Development",
+      description: "Build mobile apps that display real-time vehicle tracking and status",
       technologies: ["React Native", "Flutter", "Native iOS/Android"]
     },
     {
-      title: "Dashboard Integration",
-      description: "Embed real-time tracking in your existing dashboards",
-      technologies: ["JavaScript SDK", "iFrame Widgets", "Custom UI"]
+      title: "Business Intelligence Integration",
+      description: "Import vehicle data into BI tools for analytics and reporting",
+      technologies: ["Scheduled Data Import", "Power BI", "Tableau Connectors"]
     },
     {
-      title: "IoT Platform Integration",
-      description: "Connect with IoT platforms and edge computing systems",
-      technologies: ["MQTT", "WebSockets", "Edge APIs"]
+      title: "Custom Dashboard Development",
+      description: "Create custom web dashboards with live vehicle tracking",
+      technologies: ["JavaScript", "Real-time Updates", "Map Integration"]
     }
   ];
 
@@ -184,7 +280,7 @@ curl -X POST "https://api.onsat.com/v1/geofences" \\
               Build with onSAT APIs
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-              Powerful APIs and SDKs to integrate fleet management and telematics data into your applications. Build custom solutions with real-time vehicle tracking, analytics, and IoT data.
+              Integrate real-time vehicle tracking data into your applications using the onSAT Live Data API. Access live GPS coordinates, vehicle status, speed, ignition data, and more for comprehensive fleet management solutions.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
@@ -203,22 +299,59 @@ curl -X POST "https://api.onsat.com/v1/geofences" \\
           {/* API Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
             <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">99.9%</div>
-              <div className="text-gray-600">API Uptime</div>
+              <div className="text-3xl font-bold text-primary mb-2">2 min</div>
+              <div className="text-gray-600">Update Frequency</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">&lt;100ms</div>
-              <div className="text-gray-600">Response Time</div>
+              <div className="text-3xl font-bold text-primary mb-2">JSON</div>
+              <div className="text-gray-600">Response Format</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">50+</div>
-              <div className="text-gray-600">API Endpoints</div>
+              <div className="text-3xl font-bold text-primary mb-2">Live</div>
+              <div className="text-gray-600">Real-time Data</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-bold text-primary mb-2">24/7</div>
-              <div className="text-gray-600">Developer Support</div>
+              <div className="text-gray-600">API Access</div>
             </div>
           </div>
+
+          {/* Authentication Section */}
+          <Card className="border-0 shadow-lg bg-blue-50 mb-16">
+            <CardContent className="p-8">
+              <div className="flex items-start gap-4">
+                <Shield className="h-8 w-8 text-primary mt-1" />
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Authentication & Access</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-semibold text-gray-900 mb-2">Account Requirements</h4>
+                      <ul className="text-gray-700 space-y-1 text-sm">
+                        <li>• Company User or Sub-Account level access</li>
+                        <li>• Valid onSAT username and password</li>
+                        <li>• Company must be associated with your account</li>
+                        <li>• Admin/Reseller accounts not supported</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-gray-900 mb-2">Portal Access</h4>
+                      <p className="text-gray-700 text-sm mb-2">
+                        Partner login portal for account management:
+                      </p>
+                      <a 
+                        href="http://portal.myonsat.com/jsp/zuoix_login.jsp"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary hover:text-primary/80 text-sm font-medium"
+                      >
+                        portal.myonsat.com/jsp/zuoix_login.jsp
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
@@ -268,7 +401,7 @@ curl -X POST "https://api.onsat.com/v1/geofences" \\
             <TabsList className="grid w-full grid-cols-3 mb-8">
               <TabsTrigger value="endpoints">API Endpoints</TabsTrigger>
               <TabsTrigger value="examples">Code Examples</TabsTrigger>
-              <TabsTrigger value="webhooks">Webhooks</TabsTrigger>
+              <TabsTrigger value="webhooks">Data Fields</TabsTrigger>
             </TabsList>
 
             <TabsContent value="endpoints">
@@ -318,19 +451,42 @@ curl -X POST "https://api.onsat.com/v1/geofences" \\
 
             <TabsContent value="webhooks">
               <div className="space-y-4">
-                {webhookEvents.map((webhook, index) => (
+                <div className="mb-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Vehicle Data Fields</h3>
+                  <p className="text-gray-600 text-sm">Key data fields returned by the onSAT Live Data API in the VehicleData array:</p>
+                </div>
+                {vehicleDataFields.map((field, index) => (
                   <Card key={index} className="border-0 shadow-lg">
                     <CardContent className="p-6">
-                      <div className="flex items-center justify-between mb-4">
-                        <div>
-                          <h3 className="font-semibold text-gray-900 mb-1">{webhook.event}</h3>
-                          <p className="text-gray-600 text-sm">{webhook.description}</p>
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-3 mb-2">
+                            <code className="bg-gray-100 px-2 py-1 rounded text-sm font-mono text-gray-800">
+                              {field.field}
+                            </code>
+                            <Badge variant="outline" className="text-xs">
+                              {field.type}
+                            </Badge>
+                          </div>
+                          <p className="text-gray-600 text-sm">{field.description}</p>
                         </div>
-                        <Badge variant="outline">{webhook.frequency}</Badge>
                       </div>
                     </CardContent>
                   </Card>
                 ))}
+                <Card className="border-0 shadow-lg bg-blue-50">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="h-5 w-5 text-blue-600 mt-0.5" />
+                      <div>
+                        <h4 className="font-semibold text-blue-900 mb-1">API Call Frequency</h4>
+                        <p className="text-blue-800 text-sm">
+                          Recommended frequency: 120 seconds (2 minutes) per call to prevent rate limiting and ensure consistent service availability.
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
             </TabsContent>
           </Tabs>
