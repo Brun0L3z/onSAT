@@ -1,4 +1,4 @@
-import { Code, Book, Key, Database, Zap, Shield, GitBranch, Terminal } from 'lucide-react';
+import { Code, Book, Key, Database, Zap, Shield, GitBranch, Terminal, Clock } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -477,7 +477,7 @@ curl -X GET "http://YOUR_SERVER_IP/webservice?token=getLiveData&user=yourusernam
                 <Card className="border-0 shadow-lg bg-blue-50">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-3">
-                      <Clock className="h-5 w-5 text-blue-600 mt-0.5" />
+                      <Zap className="h-5 w-5 text-blue-600 mt-0.5" />
                       <div>
                         <h4 className="font-semibold text-blue-900 mb-1">API Call Frequency</h4>
                         <p className="text-blue-800 text-sm">
