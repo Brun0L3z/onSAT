@@ -12,6 +12,7 @@ import SolutionsPage from "@/pages/SolutionsPage";
 import AboutPage from "@/pages/AboutPage";
 import CaseStudiesPage from "@/pages/CaseStudiesPage";
 import TermsPage from "@/pages/TermsPage";
+import DeveloperPage from "@/pages/DeveloperPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 import CookiesPage from "@/pages/CookiesPage";
 import SecurityPage from "@/pages/SecurityPage";
@@ -97,6 +98,7 @@ function Router() {
         <Route path="/case-studies/emergency-response-fleet" component={EmergencyResponseFleet} />
         <Route path="/contact" component={ContactPage} />
         <Route path="/terms" component={TermsPage} />
+        <Route path="/developer" component={DeveloperPage} />
         <Route path="/privacy" component={PrivacyPage} />
         <Route path="/cookies" component={CookiesPage} />
         <Route path="/gdpr" component={GdprPage} />
