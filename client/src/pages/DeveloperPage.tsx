@@ -6,11 +6,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useState } from 'react';
 import { ZohoForm } from '@/components/ui/zoho-form';
 import { IntegrationGuideDialog, IntegrationGuideData } from '@/components/ui/integration-guide-dialog';
+import { ApiTestingConsole } from '@/components/ui/api-testing-console';
 
 export default function DeveloperPage() {
   const [isZohoFormOpen, setIsZohoFormOpen] = useState(false);
   const [selectedGuide, setSelectedGuide] = useState<IntegrationGuideData | null>(null);
   const [isGuideDialogOpen, setIsGuideDialogOpen] = useState(false);
+  const [isApiConsoleOpen, setIsApiConsoleOpen] = useState(false);
 
   const openGuideDialog = (guideId: string) => {
     const guide = detailedGuides.find(g => g.id === guideId);
@@ -2815,7 +2817,7 @@ export default FleetAnalytics;`,
                 <Terminal className="h-12 w-12 text-primary mx-auto mb-4" />
                 <h3 className="text-xl font-bold text-gray-900 mb-2">API Testing Console</h3>
                 <p className="text-gray-600 mb-4">Interactive console to test API endpoints in real-time</p>
-                <Button variant="outline">Open Console</Button>
+                <Button variant="outline" onClick={() => setIsApiConsoleOpen(true)}>Open Console</Button>
               </CardContent>
             </Card>
             <Card className="border-0 shadow-lg text-center">
@@ -2870,6 +2872,12 @@ export default FleetAnalytics;`,
         open={isGuideDialogOpen} 
         onOpenChange={setIsGuideDialogOpen}
         guide={selectedGuide}
+      />
+      
+      {/* API Testing Console */}
+      <ApiTestingConsole 
+        open={isApiConsoleOpen} 
+        onOpenChange={setIsApiConsoleOpen}
       />
     </div>
   );

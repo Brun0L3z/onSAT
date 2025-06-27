@@ -1,4 +1,4 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -55,6 +55,9 @@ export function IntegrationGuideDialog({ open, onOpenChange, guide }: Integratio
             {getIcon(guide.title)}
             {guide.title}
           </DialogTitle>
+          <DialogDescription>
+            {guide.description}
+          </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-6">
