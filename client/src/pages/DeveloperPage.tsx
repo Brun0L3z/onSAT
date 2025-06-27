@@ -1,4 +1,4 @@
-import { Code, Book, Database, Zap, Shield, GitBranch, Terminal } from 'lucide-react';
+import { Code, Book, Database, Zap, Shield, GitBranch, Terminal, Download } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -2824,8 +2824,21 @@ export default FleetAnalytics;`,
               <CardContent className="p-8">
                 <Book className="h-12 w-12 text-primary mx-auto mb-4" />
                 <h3 className="text-xl font-bold text-gray-900 mb-2">Documentation</h3>
-                <p className="text-gray-600 mb-4">Comprehensive API documentation with examples</p>
-                <Button variant="outline">View Docs</Button>
+                <p className="text-gray-600 mb-4">Download comprehensive API documentation and pricing guide</p>
+                <Button 
+                  variant="outline"
+                  onClick={() => {
+                    const link = document.createElement('a');
+                    link.href = '/brochures/onSAT-API-Documentation.pdf';
+                    link.download = 'onSAT-API-Documentation.pdf';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                  }}
+                >
+                  <Download className="h-4 w-4 mr-2" />
+                  Download API Docs
+                </Button>
               </CardContent>
             </Card>
             <Card className="border-0 shadow-lg text-center">
