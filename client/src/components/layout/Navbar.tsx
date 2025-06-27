@@ -171,7 +171,7 @@ const Navbar = () => {
           </a>
           <GlassButton 
             variant="outline" 
-            className={isScrolled || isProductPage ? "text-primary" : "text-white border-white hover:text-blue-100"}
+            className={isScrolled || isOtherPage ? "text-primary" : "text-white border-white hover:text-blue-100"}
             onClick={() => setIsZohoFormOpen(true)}
           >
             Get Started
@@ -185,9 +185,9 @@ const Navbar = () => {
           aria-label="Toggle menu"
         >
           {isMobileMenuOpen ? (
-            <X className={`h-6 w-6 ${isScrolled || isProductPage ? 'text-gray-800' : 'text-white'}`} />
+            <X className={`h-6 w-6 ${isScrolled || isOtherPage ? 'text-gray-800' : 'text-white'}`} />
           ) : (
-            <Menu className={`h-6 w-6 ${isScrolled || isProductPage ? 'text-gray-800' : 'text-white'}`} />
+            <Menu className={`h-6 w-6 ${isScrolled || isOtherPage ? 'text-gray-800' : 'text-white'}`} />
           )}
         </button>
       </div>
