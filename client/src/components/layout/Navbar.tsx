@@ -14,8 +14,13 @@ const Navbar = () => {
   const [isZohoFormOpen, setIsZohoFormOpen] = useState(false);
   const menuRefs = useRef<Array<HTMLDivElement | null>>([]);
   const [location] = useLocation();
+  const isHomePage = location === "/";
   const isContactPage = location === "/contact";
   const isProductPage = location.startsWith("/products/");
+  const isDeveloperPage = location === "/developer";
+  const isIndustryPage = location.startsWith("/industries/");
+  const isCaseStudyPage = location.startsWith("/case-studies/");
+  const isOtherPage = !isHomePage;
   
   // Dynamic icon rendering function
   const renderIcon = (iconName?: string) => {
@@ -68,18 +73,16 @@ const Navbar = () => {
       className={`fixed w-full z-50 py-4 transition-all duration-300 ${
         isScrolled 
           ? "bg-white bg-opacity-95 backdrop-blur-sm shadow-md" 
-          : isContactPage 
-            ? "bg-gradient-to-r from-blue-800 to-blue-600 shadow-md" 
-            : isProductPage
-              ? "bg-white bg-opacity-95 backdrop-blur-sm shadow-md"
-              : "bg-white/5 backdrop-blur-sm"
+          : isHomePage
+            ? "bg-white/5 backdrop-blur-sm"
+            : "bg-white bg-opacity-95 backdrop-blur-sm shadow-md"
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
         <Link href="/" className="flex items-center gap-2">
           <img src="/images/onsat-logo.png" alt="onSAT Logo" className="h-10 w-auto" />
-          <span className={`font-bold text-2xl ${isScrolled || isProductPage ? 'text-primary' : 'text-white'}`}>
-            on<span className={isScrolled || isProductPage ? 'text-secondary' : 'text-blue-300'}>SAT</span>
+          <span className={`font-bold text-2xl ${isScrolled || isOtherPage ? 'text-primary' : 'text-white'}`}>
+            on<span className={isScrolled || isOtherPage ? 'text-secondary' : 'text-blue-300'}>SAT</span>
           </span>
         </Link>
 
@@ -96,7 +99,7 @@ const Navbar = () => {
               {link.megaMenu ? (
                 <button
                   className={`font-medium px-3 py-2 rounded-md flex items-center gap-1 ${
-                    isScrolled || isProductPage ? 'text-gray-700 hover:text-primary' : 'text-white hover:text-blue-300'
+                    isScrolled || isOtherPage ? 'text-gray-700 hover:text-primary' : 'text-white hover:text-blue-300'
                   } transition-colors`}
                   onClick={() => toggleMegaMenu(index)}
                 >
@@ -107,7 +110,7 @@ const Navbar = () => {
                 <Link 
                   href={link.path} 
                   className={`font-medium px-3 py-2 rounded-md flex items-center gap-1 ${
-                    isScrolled || isProductPage ? 'text-gray-700 hover:text-primary' : 'text-white hover:text-blue-300'
+                    isScrolled || isOtherPage ? 'text-gray-700 hover:text-primary' : 'text-white hover:text-blue-300'
                   } transition-colors`}
                 >
                   {link.title}
@@ -150,7 +153,7 @@ const Navbar = () => {
 
         {/* Language Switcher and Buttons */}
         <div className="hidden lg:flex items-center gap-3">
-          <LanguageSwitcher className={isScrolled || isProductPage ? "text-primary" : "text-white"} />
+          <LanguageSwitcher className={isScrolled || isOtherPage ? "text-primary" : "text-white"} />
           <a
             href="http://portal.myonsat.com/jsp/zuoix_login.jsp"
             target="_blank"
@@ -158,7 +161,7 @@ const Navbar = () => {
           >
             <GlassButton 
               variant="default" 
-              className={`${isScrolled || isProductPage ? 
+              className={`${isScrolled || isOtherPage ? 
                 "bg-primary text-white hover:bg-primary/90 shadow-lg" : 
                 "bg-white/10 text-white hover:bg-white/20 border-white/30 shadow-lg backdrop-blur-md"
               } font-semibold transition-all duration-300 hover:shadow-xl hover:scale-105`}
