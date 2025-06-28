@@ -2552,7 +2552,19 @@ export default FleetAnalytics;`,
               >
                 Get API Access
               </Button>
-              <Button size="lg" variant="outline">
+              <Button 
+                size="lg" 
+                variant="outline"
+                onClick={() => {
+                  const link = document.createElement('a');
+                  link.href = '/brochures/onSAT-API-Documentation.pdf';
+                  link.download = 'onSAT-API-Documentation.pdf';
+                  document.body.appendChild(link);
+                  link.click();
+                  document.body.removeChild(link);
+                }}
+              >
+                <Download className="h-4 w-4 mr-2" />
                 View Documentation
               </Button>
             </div>
