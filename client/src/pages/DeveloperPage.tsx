@@ -2870,7 +2870,7 @@ export default FleetAnalytics;`,
             >
               Get API Key
             </Button>
-            <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-primary">
+            <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-primary bg-[#991818]">
               Contact Developer Support
             </Button>
           </div>
