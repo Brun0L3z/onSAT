@@ -164,7 +164,7 @@ const ContactPage = () => {
                   <GlassButton
                     variant="default"
                     size="lg"
-                    className="w-full"
+                    className="w-full bg-[#0d0afa33] text-[#0a0000]"
                     type="submit"
                     disabled={isSubmitting}
                   >
