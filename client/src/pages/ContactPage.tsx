@@ -218,7 +218,7 @@ const ContactPage = () => {
                   <GlassButton 
                     variant="outline" 
                     size="lg" 
-                    className="flex-1 w-full flex items-center justify-center gap-2"
+                    className="flex-1 w-full flex items-center justify-center gap-2 bg-black text-white hover:bg-gray-800"
                     onClick={() => {
                       const link = document.createElement('a');
                       link.href = '/brochures/onSAT-Company-Profile.pdf';
@@ -236,7 +236,7 @@ const ContactPage = () => {
                     rel="noopener noreferrer"
                     className="flex-1"
                   >
-                    <GlassButton variant="outline" size="lg" className="w-full flex items-center justify-center gap-2">
+                    <GlassButton variant="outline" size="lg" className="w-full flex items-center justify-center gap-2 bg-black text-white hover:bg-gray-800">
                       <Download className="h-5 w-5" /> Solutions Guide
                     </GlassButton>
                   </a>
