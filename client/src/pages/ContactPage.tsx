@@ -90,14 +90,14 @@ const ContactPage = () => {
       <main className="pt-28 pb-20 bg-gray-50 relative z-10">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white contact-item opacity-0">Contact Us</h1>
-            <p className="text-lg text-blue-100 contact-item opacity-0">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white contact-item">Contact Us</h1>
+            <p className="text-lg text-blue-100 contact-item">
               Reach out to our team for more information about our fleet management solutions
             </p>
           </div>
 
           <div className="flex flex-col lg:flex-row gap-12">
-            <div className="w-full lg:w-1/2 bg-white rounded-xl shadow-lg p-8 contact-item opacity-0">
+            <div className="w-full lg:w-1/2 bg-white rounded-xl shadow-lg p-8 contact-item">
               <h2 className="text-2xl font-bold mb-6">Send Us a Message</h2>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -175,7 +175,7 @@ const ContactPage = () => {
             </div>
 
             <div className="w-full lg:w-1/2">
-              <div className="bg-white rounded-xl shadow-lg p-8 mb-8 contact-item opacity-0">
+              <div className="bg-white rounded-xl shadow-lg p-8 mb-8 contact-item">
                 <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
                 <div className="space-y-4">
                   {contactInfo.map((info, index) => (
@@ -192,7 +192,7 @@ const ContactPage = () => {
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl shadow-lg p-8 contact-item opacity-0 mb-8">
+              <div className="bg-white rounded-xl shadow-lg p-8 contact-item mb-8">
                 <h2 className="text-2xl font-bold mb-6">Global Offices</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {globalOffices.map((office, index) => (
@@ -211,20 +211,25 @@ const ContactPage = () => {
                 </div>
               </div>
               
-              <div className="bg-white rounded-xl shadow-lg p-8 contact-item opacity-0">
+              <div className="bg-white rounded-xl shadow-lg p-8 contact-item">
                 <h2 className="text-2xl font-bold mb-6">Download Brochures</h2>
                 <p className="mb-4">Learn more about onSAT with our detailed brochures.</p>
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <a 
-                    href="/brochures/onSAT-Company-Profile.pdf" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="flex-1"
+                  <GlassButton 
+                    variant="outline" 
+                    size="lg" 
+                    className="flex-1 w-full flex items-center justify-center gap-2"
+                    onClick={() => {
+                      const link = document.createElement('a');
+                      link.href = '/brochures/onSAT-Company-Profile.pdf';
+                      link.download = 'onSAT-Company-Profile.pdf';
+                      document.body.appendChild(link);
+                      link.click();
+                      document.body.removeChild(link);
+                    }}
                   >
-                    <GlassButton variant="outline" size="lg" className="w-full flex items-center justify-center gap-2">
-                      <FileText className="h-5 w-5" /> Company Profile
-                    </GlassButton>
-                  </a>
+                    <FileText className="h-5 w-5" /> Company Profile
+                  </GlassButton>
                   <a 
                     href="/brochures/onSAT-Solutions-Brochure.pdf" 
                     target="_blank" 

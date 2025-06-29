@@ -117,15 +117,12 @@
     @apply bg-center bg-cover transition-all duration-1000;
   }
 
-  .slide-in {
-    @apply opacity-0 translate-y-8;
-    animation: slide-in-animation 0.6s forwards;
+  .contact-item {
+    @apply opacity-0 translate-y-8 transition-all duration-700;
   }
 
-  @keyframes slide-in-animation {
-    to {
-      @apply opacity-100 translate-y-0;
-    }
+  .contact-item.slide-in {
+    @apply opacity-100 translate-y-0;
   }
 
   /* 3D Card Flip Effect */
