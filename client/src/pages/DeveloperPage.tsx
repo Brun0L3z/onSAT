@@ -607,8 +607,8 @@ class OnSATApiService {
     this.baseUrl = 'http://YOUR_SERVER_IP/webservice';
     this.credentials = {
       username: 'demo@myonsat.com',
-      password: 'YOUR_PASSWORD',
-      company: 'YOUR_COMPANY'
+      password: 'Demo123*',
+      company: 'onSATDemo'
     };
   }
 
@@ -863,7 +863,7 @@ class _FleetTrackingScreenState extends State<FleetTrackingScreen> {
   Future<void> fetchVehicleData() async {
     try {
       final response = await http.get(
-        Uri.parse('http://YOUR_SERVER/webservice?token=getLiveData&user=USER&pass=PASS&company=COMPANY&format=json'),
+        Uri.parse('http://YOUR_SERVER/webservice?token=getLiveData&user=demo@myonsat.com&pass=Demo123*&company=onSATDemo&format=json'),
         headers: {'User-Agent': 'FlutterApp/1.0'},
       ).timeout(Duration(seconds: 10));
 
@@ -1304,9 +1304,9 @@ class OnSATETLPipeline:
 if __name__ == "__main__":
     config = {
         'api_base_url': 'http://YOUR_SERVER_IP',
-        'username': 'YOUR_USERNAME',
-        'password': 'YOUR_PASSWORD',
-        'company': 'YOUR_COMPANY',
+        'username': 'demo@myonsat.com',
+        'password': 'Demo123*',
+        'company': 'onSATDemo',
         'database_url': 'mysql://user:pass@localhost/analytics_db'
     }
     
