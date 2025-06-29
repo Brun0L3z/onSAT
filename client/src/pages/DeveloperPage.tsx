@@ -93,7 +93,7 @@ function getOnsatLiveData(serverIp, username, password, companyName) {
 }
 
 // Usage example
-getOnsatLiveData('YOUR_SERVER_IP', 'yourusername', 'yourpassword', 'COMPANY_NAME')
+getOnsatLiveData('YOUR_SERVER_IP', 'demo@myonsat.com', 'Demo123*', 'onSATDemo')
   .then(data => {
     console.log('Vehicle data:', data.root.VehicleData);
   })
@@ -144,7 +144,7 @@ def get_onsat_live_data(server_ip, username, password, company_name):
 
 # Usage example
 if __name__ == "__main__":
-    data = get_onsat_live_data("YOUR_SERVER_IP", "username", "password", "COMPANY")
+    data = get_onsat_live_data("YOUR_SERVER_IP", "demo@myonsat.com", "Demo123*", "onSATDemo")
     
     if "error" in data:
         print(f"API Error: {data['error']}")
@@ -154,7 +154,7 @@ if __name__ == "__main__":
         for vehicle in vehicles:
             print(f"Vehicle: {vehicle.get('Vehicle_No')}, Status: {vehicle.get('Status')}")`,
     curl: `# onSAT Live Data API - cURL
-curl -X GET "http://YOUR_SERVER_IP/webservice?token=getLiveData&user=yourusername&pass=yourpassword&company=COMPANY_NAME&format=json" \\
+curl -X GET "http://YOUR_SERVER_IP/webservice?token=getLiveData&user=demo@myonsat.com&pass=Demo123*&company=onSATDemo&format=json" \\
   --connect-timeout 10 \\
   --max-time 30
 
@@ -164,7 +164,7 @@ curl -X GET "http://YOUR_SERVER_IP/webservice?token=getLiveData&user=yourusernam
 #     "VehicleData": [
 #       {
 #         "Vehicle_Name": "Fleet001",
-#         "Company": "COMPANY_NAME",
+#         "Company": "onSATDemo",
 #         "Latitude": "22.2991333",
 #         "Longitude": "70.8080594",
 #         "GPS": "ON",
@@ -606,7 +606,7 @@ class OnSATApiService {
   constructor() {
     this.baseUrl = 'http://YOUR_SERVER_IP/webservice';
     this.credentials = {
-      username: 'YOUR_USERNAME',
+      username: 'demo@myonsat.com',
       password: 'YOUR_PASSWORD',
       company: 'YOUR_COMPANY'
     };
