@@ -920,7 +920,7 @@ export const caseStudies = [
     client: 'National Emergency Services',
     industry: 'Emergency Services',
     logoImage: 'https://images.unsplash.com/photo-1517677129300-07b130802f46?q=80&w=2070&auto=format&fit=crop',
-    featuredImage: 'https://images.unsplash.com/photo-1543269664-7eef42226a21?q=80&w=2070&auto=format&fit=crop',
+    featuredImage: '/emergency-response.jpg',
     summary: 'How National Emergency Services reduced response times by 41% and improved resource allocation with onSAT\'s emergency services solution.',
     challenge: 'National Emergency Services manages ambulances, fire trucks, and other emergency vehicles across an entire country. They faced critical challenges with response time optimization, resource allocation during major incidents, vehicle readiness issues, and coordination between different emergency service branches.',
     solution: 'onSAT deployed a specialized emergency services management platform with real-time tracking, intelligent dispatch assistance, emergency vehicle maintenance prediction, and inter-agency coordination features.',
