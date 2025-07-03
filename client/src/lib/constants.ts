@@ -477,7 +477,7 @@ export const industryItems = [
     icon: 'hammer',
     title: 'Mining',
     description: 'Optimize mining operations with advanced vehicle and equipment tracking.',
-    image: 'https://www.mining.com/wp-content/uploads/2023/09/AdobeStock_310088430-1024x728.jpeg',
+    image: '/mining-fleet.jpg',
     fullDescription: 'Our mining solutions are specifically designed for the challenging environments and specialized equipment used in mining operations. With ruggedized hardware and satellite connectivity, we provide continuous tracking and monitoring even in the most remote mining locations.',
     benefits: [
       'Enhance safety with real-time personnel and vehicle tracking',
@@ -838,7 +838,7 @@ export const caseStudies = [
     client: 'African Mineral Resources',
     industry: 'Mining',
     logoImage: 'https://images.unsplash.com/photo-1507409613952-518459ac8e43?q=80&w=2069&auto=format&fit=crop',
-    featuredImage: 'https://images.unsplash.com/photo-1605257399596-60a5162c720e?q=80&w=2070&auto=format&fit=crop',
+    featuredImage: '/mining-fleet.jpg',
     summary: 'How African Mineral Resources improved safety metrics by 89% and reduced operational costs by 21% with onSAT\'s remote tracking solutions.',
     challenge: 'African Mineral Resources operates mining vehicles in harsh, remote environments across four countries. They faced significant safety incidents, vehicle damage due to harsh terrain, inadequate visibility in remote areas, and high maintenance costs for specialized equipment.',
     solution: 'onSAT deployed ruggedized tracking devices with satellite connectivity, specialized sensors for mining equipment monitoring, AI-driven driver behavior analysis, and preventive maintenance systems designed for heavy-duty vehicles.',
