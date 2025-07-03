@@ -879,7 +879,7 @@ export const caseStudies = [
     client: 'MetroTransit Authority',
     industry: 'Public Transportation',
     logoImage: '/metrotransit-logo.svg',
-    featuredImage: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2069&auto=format&fit=crop',
+    featuredImage: '/smart-city.jpg',
     summary: 'How MetroTransit Authority improved on-time performance by 56% and passenger satisfaction by 78% with onSAT\'s transit management system.',
     challenge: 'MetroTransit Authority operates 1,200 buses and 300 light rail vehicles in a major metropolitan area. They struggled with unpredictable traffic patterns causing schedule adherence issues, poor passenger communication during delays, and inefficient maintenance scheduling that reduced fleet availability.',
     solution: 'onSAT implemented a comprehensive transit management system featuring real-time GPS tracking, AI-driven schedule optimization, passenger information systems integration, and a predictive maintenance platform designed specifically for transit fleets.',
