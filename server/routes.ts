@@ -7,6 +7,47 @@ import { getZohoAccessToken, createZohoLead } from "./zoho-helper";
 import { sendContactFormEmail } from "./email-helper";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  console.log("Registering API routes...");
+  
+  // Test route for SMTP email
+  app.post("/api/test-email", async (req, res) => {
+    console.log("Test email endpoint hit with body:", req.body);
+    try {
+      const { to } = req.body;
+      if (!to) {
+        return res.status(400).json({ success: false, message: "Email address is required" });
+      }
+
+      const testEmailData = {
+        name: "SMTP Test",
+        email: to,
+        company: "onSAT Test",
+        message: "This is a test email to verify SMTP configuration is working correctly."
+      };
+
+      const emailSent = await sendContactFormEmail(testEmailData);
+      
+      if (emailSent) {
+        return res.json({ 
+          success: true, 
+          message: `Test email sent successfully to ${to}` 
+        });
+      } else {
+        return res.status(500).json({ 
+          success: false, 
+          message: "Failed to send test email. Please check SMTP configuration." 
+        });
+      }
+    } catch (error) {
+      console.error("Error sending test email:", error);
+      return res.status(500).json({ 
+        success: false, 
+        message: "Error sending test email",
+        error: error instanceof Error ? error.message : "Unknown error"
+      });
+    }
+  });
+
   // Test route for Zoho token
   app.get("/api/zoho/test-token", async (req, res) => {
     try {
