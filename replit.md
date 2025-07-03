@@ -101,6 +101,7 @@ This repository contains a full-stack web application for onSAT, a fleet managem
 - July 3, 2025. Fixed IndustriesSection and TestimonialsSection content visibility by adding missing animation CSS classes
 - July 3, 2025. Updated case study images with authentic onSAT fleet photos and created professional company logos for case study clients
 - July 3, 2025. Created comprehensive Culture page with company values, work environment, benefits, and diversity sections, linked from About page
+- July 3, 2025. Improved navigation dropdown behavior with 150ms hover delay and better persistence when moving between menu items
 
 ## User Preferences
 

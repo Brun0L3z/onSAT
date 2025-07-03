@@ -13,6 +13,7 @@ const Navbar = () => {
   const [activeMenu, setActiveMenu] = useState<number | null>(null);
   const [isZohoFormOpen, setIsZohoFormOpen] = useState(false);
   const menuRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [location] = useLocation();
   const isHomePage = location === "/";
   const isContactPage = location === "/contact";
@@ -57,6 +58,9 @@ const Navbar = () => {
     return () => {
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("mousedown", handleClickOutside);
+      if (hoverTimeoutRef.current) {
+        clearTimeout(hoverTimeoutRef.current);
+      }
     };
   }, [activeMenu]);
 
@@ -66,6 +70,25 @@ const Navbar = () => {
 
   const toggleMegaMenu = (index: number) => {
     setActiveMenu(activeMenu === index ? null : index);
+  };
+
+  const handleMouseEnter = (index: number) => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+    }
+    setActiveMenu(index);
+  };
+
+  const handleMouseLeave = () => {
+    hoverTimeoutRef.current = setTimeout(() => {
+      setActiveMenu(null);
+    }, 150); // 150ms delay before closing
+  };
+
+  const clearHoverTimeout = () => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+    }
   };
 
   return (
@@ -93,8 +116,8 @@ const Navbar = () => {
               key={index}
               ref={(el) => (menuRefs.current[index] = el)}
               className="relative"
-              onMouseEnter={() => link.megaMenu && setActiveMenu(index)}
-              onMouseLeave={() => setActiveMenu(-1)}
+              onMouseEnter={() => link.megaMenu && handleMouseEnter(index)}
+              onMouseLeave={() => link.megaMenu && handleMouseLeave()}
             >
               {link.megaMenu ? (
                 <button
@@ -122,8 +145,8 @@ const Navbar = () => {
                 <div 
                   className="absolute left-0 mt-2 w-max bg-white rounded-lg shadow-xl p-6 grid grid-cols-3 gap-6 z-50"
                   style={{ minWidth: '600px' }}
-                  onMouseEnter={() => setActiveMenu(index)}
-                  onMouseLeave={() => setActiveMenu(-1)}
+                  onMouseEnter={clearHoverTimeout}
+                  onMouseLeave={handleMouseLeave}
                 >
                   {link.megaMenu.map((section, sectionIndex) => (
                     <div key={sectionIndex} className="space-y-3">
