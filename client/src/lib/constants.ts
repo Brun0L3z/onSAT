@@ -639,7 +639,7 @@ export const contactInfo = [
   {
     icon: 'phone',
     title: 'Phone',
-    content: '+1 (555) 123-4567',
+    content: '+1 206 222 6808',
   },
   {
     icon: 'mail',
