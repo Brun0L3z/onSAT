@@ -14,8 +14,8 @@ const IndustriesSection = () => {
     <section id="industries" className="py-20 bg-gradient-to-b from-blue-50 to-white">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 industry-card opacity-0 text-blue-900">Industries We Serve</h2>
-          <p className="text-lg text-blue-700 industry-card opacity-0">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 industry-card text-blue-900">Industries We Serve</h2>
+          <p className="text-lg text-blue-700 industry-card">
             Tailored solutions for diverse fleet management needs across multiple sectors
           </p>
         </div>
@@ -24,7 +24,7 @@ const IndustriesSection = () => {
           {industryItems.map((industry, index) => (
             <div
               key={index}
-              className="industry-card opacity-0 bg-white rounded-xl overflow-hidden group shadow-md hover:shadow-xl transition-all duration-300"
+              className="industry-card bg-white rounded-xl overflow-hidden group shadow-md hover:shadow-xl transition-all duration-300"
             >
               {/* Image at the top */}
               <div className="w-full h-40 overflow-hidden">
