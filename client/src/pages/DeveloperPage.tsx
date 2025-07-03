@@ -4,12 +4,12 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useState } from 'react';
-import { ZohoForm } from '@/components/ui/zoho-form';
+import { DeveloperForm } from '@/components/ui/developer-form';
 import { IntegrationGuideDialog, IntegrationGuideData } from '@/components/ui/integration-guide-dialog';
 import { ApiTestingConsole } from '@/components/ui/api-testing-console';
 
 export default function DeveloperPage() {
-  const [isZohoFormOpen, setIsZohoFormOpen] = useState(false);
+  const [isDeveloperFormOpen, setIsDeveloperFormOpen] = useState(false);
   const [selectedGuide, setSelectedGuide] = useState<IntegrationGuideData | null>(null);
   const [isGuideDialogOpen, setIsGuideDialogOpen] = useState(false);
   const [isApiConsoleOpen, setIsApiConsoleOpen] = useState(false);
@@ -2547,7 +2547,7 @@ export default FleetAnalytics;`,
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg" 
-                onClick={() => setIsZohoFormOpen(true)}
+                onClick={() => setIsDeveloperFormOpen(true)}
                 className="bg-primary hover:bg-primary/90"
               >
                 Get API Access
@@ -2878,7 +2878,7 @@ export default FleetAnalytics;`,
             <Button 
               size="lg" 
               variant="secondary"
-              onClick={() => setIsZohoFormOpen(true)}
+              onClick={() => setIsDeveloperFormOpen(true)}
             >
               Get API Key
             </Button>
@@ -2890,7 +2890,7 @@ export default FleetAnalytics;`,
       </section>
 
       {/* Zoho Form Dialog */}
-      <ZohoForm open={isZohoFormOpen} onOpenChange={setIsZohoFormOpen} />
+      <DeveloperForm open={isDeveloperFormOpen} onOpenChange={setIsDeveloperFormOpen} />
       
       {/* Integration Guide Dialog */}
       <IntegrationGuideDialog 

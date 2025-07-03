@@ -96,6 +96,8 @@ This repository contains a full-stack web application for onSAT, a fleet managem
 - July 3, 2025. Implemented SMTP email functionality for contact form with nodemailer integration
 - July 3, 2025. Fixed SMTP SSL configuration issue - port 465 now correctly uses SSL, email delivery working
 - July 3, 2025. Implemented beautiful HTML email templates for all forms with professional design, responsive layouts, and comprehensive auto-replies
+- July 3, 2025. Fixed home page content visibility issue by adding missing animation CSS classes for all components
+- July 3, 2025. Added Developer form email functionality with dedicated API endpoint and beautiful HTML templates
 
 ## User Preferences
 

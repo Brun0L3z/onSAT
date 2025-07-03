@@ -278,6 +278,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Developer Form Submission
+  app.post("/api/developer", async (req, res) => {
+    try {
+      // Validate form data
+      const developerSchema = z.object({
+        name: z.string().min(2, "Name is required"),
+        email: z.string().email("Invalid email address"),
+        company: z.string().optional(),
+        message: z.string().min(10, "Please provide more details about your integration needs"),
+      });
+
+      const formData = developerSchema.parse(req.body);
+      console.log("Developer form submission:", formData);
+
+      // Send emails
+      const emailSent = await sendDeveloperFormEmail(formData);
+      console.log("Developer form emails sent successfully");
+
+      if (emailSent) {
+        res.status(200).json({ 
+          success: true, 
+          message: "Thank you for your interest in our API! You should receive a confirmation email shortly. Our developer relations team will contact you within 4 hours." 
+        });
+      } else {
+        res.status(500).json({ 
+          success: false, 
+          message: "An error occurred while sending the email. Please try again." 
+        });
+      }
+    } catch (error) {
+      console.error("Developer form error:", error);
+      
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "Invalid form data", 
+          errors: error.errors 
+        });
+      }
+      
+      res.status(500).json({ 
+        success: false, 
+        message: "An error occurred while processing your request" 
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
