@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "wouter";
 import { stats, globalOffices } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { GlassButton } from "@/components/ui/glass-button";
@@ -272,9 +273,11 @@ export default function AboutPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <GlassButton size="lg">View Open Positions</GlassButton>
-            <Button variant="outline" size="lg" className="bg-transparent border-white text-white hover:bg-white/10">
-              Our Culture
-            </Button>
+            <Link href="/culture">
+              <Button variant="outline" size="lg" className="bg-transparent border-white text-white hover:bg-white/10">
+                Our Culture
+              </Button>
+            </Link>
           </div>
         </div>
       </div>

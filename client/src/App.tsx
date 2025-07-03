@@ -10,6 +10,7 @@ import ServicesPage from "@/pages/ServicesPage";
 import IndustriesPage from "@/pages/IndustriesPage";
 import SolutionsPage from "@/pages/SolutionsPage";
 import AboutPage from "@/pages/AboutPage";
+import CulturePage from "@/pages/CulturePage";
 import CaseStudiesPage from "@/pages/CaseStudiesPage";
 import TermsPage from "@/pages/TermsPage";
 import DeveloperPage from "@/pages/DeveloperPage";
@@ -77,6 +78,7 @@ function Router() {
       <Switch>
         <Route path="/" component={HomePage} />
         <Route path="/about" component={AboutPage} />
+        <Route path="/culture" component={CulturePage} />
         <Route path="/services" component={ServicesPage} />
         <Route path="/products/gps-tracking" component={GpsTrackingPage} />
         <Route path="/products/satellite-communication" component={SatelliteCommunicationPage} />
