@@ -3,7 +3,9 @@ import {
   createContactFormNotificationEmail, 
   createContactFormConfirmationEmail,
   createLeadFormNotificationEmail,
-  createLeadFormConfirmationEmail 
+  createLeadFormConfirmationEmail,
+  createDeveloperFormNotificationEmail,
+  createDeveloperFormConfirmationEmail 
 } from './email-templates';
 
 interface EmailConfig {
@@ -136,6 +138,42 @@ export async function sendLeadFormEmail(formData: {
     return companyEmailResult && userEmailResult;
   } catch (error) {
     console.error('Error sending lead form emails:', error);
+    return false;
+  }
+}
+
+export async function sendDeveloperFormEmail(formData: {
+  name: string;
+  email: string;
+  company?: string;
+  message: string;
+}): Promise<boolean> {
+  // Notification email to the company
+  const companyEmailData: EmailData = {
+    from: process.env.SMTP_FROM || process.env.SMTP_USER || 'noreply@onsat.com',
+    to: process.env.CONTACT_EMAIL || 'dev@myonsat.com',
+    subject: `🚀 New Developer API Inquiry from ${formData.name}`,
+    text: `New developer API inquiry from ${formData.name} at ${formData.company}`,
+    html: createDeveloperFormNotificationEmail(formData)
+  };
+
+  // Confirmation email to the developer
+  const userEmailData: EmailData = {
+    from: process.env.SMTP_FROM || process.env.SMTP_USER || 'noreply@onsat.com',
+    to: formData.email,
+    subject: 'Welcome to onSAT Developer Program - API Access Coming Soon!',
+    text: `Dear ${formData.name}, welcome to the onSAT Developer Program! Our team will contact you within 4 hours with API documentation and access keys.`,
+    html: createDeveloperFormConfirmationEmail(formData)
+  };
+
+  try {
+    // Send both emails
+    const companyEmailResult = await sendEmail(companyEmailData);
+    const userEmailResult = await sendEmail(userEmailData);
+    
+    return companyEmailResult && userEmailResult;
+  } catch (error) {
+    console.error('Error sending developer form emails:', error);
     return false;
   }
 }

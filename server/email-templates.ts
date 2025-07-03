@@ -229,7 +229,7 @@ export function createContactFormConfirmationEmail(data: {
           <p>Our fleet management experts will review your inquiry and respond within <strong>24 hours</strong>. In the meantime, feel free to explore our solutions:</p>
           
           <p style="text-align: center;">
-            <a href="https://myonsat.com/solutions" class="cta-button">
+            <a href="https://myonsat.com/" class="cta-button">
               Explore Our Solutions
             </a>
           </p>
@@ -443,7 +443,7 @@ export function createLeadFormConfirmationEmail(data: {
           </div>
           
           <p style="text-align: center;">
-            <a href="https://myonsat.com/solutions" class="cta-button">
+            <a href="https://myonsat.com/" class="cta-button">
               Explore Our Solutions
             </a>
           </p>
@@ -480,6 +480,200 @@ export function createLeadFormConfirmationEmail(data: {
           <p>254 Chapman Rd, Ste 208 #22301, Newark, Delaware 19702</p>
           <p>📞 <a href="tel:+12062226808">+1 206 222 6808</a> | 📧 <a href="mailto:info@myonsat.com">info@myonsat.com</a></p>
           <p style="margin-top: 20px; font-size: 12px;">This is an automated welcome email.</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+}
+export function createDeveloperFormNotificationEmail(data: {
+  name: string;
+  email: string;
+  company?: string;
+  message: string;
+}): string {
+  return `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>New Developer API Inquiry - onSAT</title>
+      ${EMAIL_STYLES}
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <h1>🚀 New Developer Inquiry</h1>
+          <div class="tagline">API Integration & Development</div>
+        </div>
+        
+        <div class="content">
+          <div style="text-align: center; margin-bottom: 20px;">
+            <span class="badge">Developer API Request</span>
+          </div>
+          
+          <h2>Developer Details</h2>
+          <div class="info-grid">
+            <div class="info-row">
+              <div class="info-label">👤 Name:</div>
+              <div class="info-value"><strong>${data.name}</strong></div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">📧 Email:</div>
+              <div class="info-value"><a href="mailto:${data.email}">${data.email}</a></div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">🏢 Company:</div>
+              <div class="info-value">${data.company || 'Not provided'}</div>
+            </div>
+          </div>
+          
+          <h2>API Integration Request</h2>
+          <div class="message-box">
+            ${data.message.replace(/\n/g, '<br>')}
+          </div>
+          
+          <div class="divider"></div>
+          
+          <h2>Next Steps</h2>
+          <div class="info-grid">
+            <div class="info-row">
+              <div class="info-label">📋 Priority:</div>
+              <div class="info-value"><strong>High - Developer API</strong></div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">⏱️ Response Time:</div>
+              <div class="info-value">Within 4 hours</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">📚 Resources:</div>
+              <div class="info-value">Send API documentation</div>
+            </div>
+          </div>
+          
+          <p style="text-align: center;">
+            <a href="mailto:${data.email}?subject=Re: Your API integration inquiry - onSAT Developer Access" class="cta-button">
+              Reply to Developer
+            </a>
+          </p>
+        </div>
+        
+        <div class="footer">
+          <p><strong>onSAT Developer Relations</strong></p>
+          <p>254 Chapman Rd, Ste 208 #22301, Newark, Delaware 19702</p>
+          <p>📞 <a href="tel:+12062226808">+1 206 222 6808</a> | 📧 <a href="mailto:dev@myonsat.com">dev@myonsat.com</a></p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+}
+
+export function createDeveloperFormConfirmationEmail(data: {
+  name: string;
+  email: string;
+  company?: string;
+  message: string;
+}): string {
+  return `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Welcome to onSAT Developer Program</title>
+      ${EMAIL_STYLES}
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <h1>🎉 Welcome Developer!</h1>
+          <div class="tagline">API Integration & Development Resources</div>
+        </div>
+        
+        <div class="content">
+          <h2>Hello ${data.name}!</h2>
+          <p>Welcome to the onSAT Developer Program! We're excited to help you integrate our fleet management APIs into your applications.</p>
+          
+          <div class="info-grid">
+            <div class="info-row">
+              <div class="info-label">📧 Your Email:</div>
+              <div class="info-value">${data.email}</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">🏢 Company:</div>
+              <div class="info-value">${data.company || 'Not provided'}</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">📅 Submitted:</div>
+              <div class="info-value">${new Date().toLocaleString()}</div>
+            </div>
+          </div>
+          
+          <h2>Your API Request</h2>
+          <div class="message-box">
+            ${data.message.replace(/\n/g, '<br>')}
+          </div>
+          
+          <div class="divider"></div>
+          
+          <h2>What's Next?</h2>
+          <p>Our developer relations team will contact you within <strong>4 hours</strong> with:</p>
+          
+          <div class="info-grid">
+            <div class="info-row">
+              <div class="info-label">📚 API Documentation</div>
+              <div class="info-value">Complete integration guides</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">🔑 Access Keys</div>
+              <div class="info-value">Sandbox & production credentials</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">💬 Support Channel</div>
+              <div class="info-value">Direct developer support</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">🛠️ SDK Resources</div>
+              <div class="info-value">Code samples & SDKs</div>
+            </div>
+          </div>
+          
+          <p style="text-align: center;">
+            <a href="https://myonsat.com/" class="cta-button">
+              Explore Developer Resources
+            </a>
+          </p>
+          
+          <div class="divider"></div>
+          
+          <h2>API Capabilities</h2>
+          <div class="info-grid">
+            <div class="info-row">
+              <div class="info-label">🚛 Fleet Tracking</div>
+              <div class="info-value">Real-time GPS & telematics</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">📊 Analytics APIs</div>
+              <div class="info-value">Reports & data insights</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">🛰️ Satellite Data</div>
+              <div class="info-value">Global coverage APIs</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">🔔 Webhooks</div>
+              <div class="info-value">Real-time notifications</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="footer">
+          <p><strong>onSAT Developer Relations</strong></p>
+          <p>254 Chapman Rd, Ste 208 #22301, Newark, Delaware 19702</p>
+          <p>📞 <a href="tel:+12062226808">+1 206 222 6808</a> | 📧 <a href="mailto:dev@myonsat.com">dev@myonsat.com</a></p>
+          <p style="margin-top: 20px; font-size: 12px;">This is an automated confirmation email.</p>
         </div>
       </div>
     </body>

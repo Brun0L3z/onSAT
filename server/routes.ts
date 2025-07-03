@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { z } from "zod";
 import fetch from "node-fetch";
 import { getZohoAccessToken, createZohoLead } from "./zoho-helper";
-import { sendContactFormEmail, sendLeadFormEmail } from "./email-helper";
+import { sendContactFormEmail, sendLeadFormEmail, sendDeveloperFormEmail } from "./email-helper";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   console.log("Registering API routes...");
