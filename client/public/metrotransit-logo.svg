@@ -1,0 +1,11 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="20" cy="20" r="18" fill="#059669" stroke="#047857" stroke-width="2"/>
+  <text x="20" y="13" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="6" font-weight="bold">METRO</text>
+  <text x="20" y="20" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="6" font-weight="bold">TRANSIT</text>
+  <text x="20" y="27" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="4">AUTHORITY</text>
+  <rect x="8" y="30" width="24" height="3" rx="1.5" fill="#10B981"/>
+  <rect x="10" y="31" width="4" height="1" fill="white"/>
+  <rect x="16" y="31" width="4" height="1" fill="white"/>
+  <rect x="22" y="31" width="4" height="1" fill="white"/>
+  <rect x="28" y="31" width="2" height="1" fill="white"/>
+</svg>
