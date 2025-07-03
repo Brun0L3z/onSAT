@@ -124,6 +124,7 @@
   .industry-card,
   .solution-item,
   .testimonial-item,
+  .testimonial-card,
   .case-study-item,
   .feature-item,
   .cta-item {
@@ -137,6 +138,7 @@
   .industry-card.slide-in,
   .solution-item.slide-in,
   .testimonial-item.slide-in,
+  .testimonial-card.slide-in,
   .case-study-item.slide-in,
   .feature-item.slide-in,
   .cta-item.slide-in {

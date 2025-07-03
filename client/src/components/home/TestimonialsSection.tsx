@@ -88,24 +88,12 @@ const TestimonialsSection = () => {
     <section className="py-20 bg-gradient-to-b from-gray-50 to-white relative">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.h2 
-            className="text-3xl md:text-4xl font-bold mb-4 testimonial-card opacity-0"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 testimonial-card">
             What Our Clients Say
-          </motion.h2>
-          <motion.p 
-            className="text-lg text-gray-600 testimonial-card opacity-0"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
+          </h2>
+          <p className="text-lg text-gray-600 testimonial-card">
             Hear from businesses that have transformed their fleet operations with onSAT
-          </motion.p>
+          </p>
         </div>
         
         {/* Slider navigation buttons */}
@@ -149,7 +137,7 @@ const TestimonialsSection = () => {
             {testimonials.map((testimonial, index) => (
               <div
                 key={index}
-                className="testimonial-card opacity-0 bg-white rounded-xl shadow-lg p-8 relative flex-shrink-0 w-80 mx-3 scroll-snap-align-start flex flex-col"
+                className="testimonial-card bg-white rounded-xl shadow-lg p-8 relative flex-shrink-0 w-80 mx-3 scroll-snap-align-start flex flex-col"
                 style={{ scrollSnapAlign: 'start', height: '320px' }}
               >
                 <div className="text-primary text-4xl absolute -top-5 -left-2">"</div>
