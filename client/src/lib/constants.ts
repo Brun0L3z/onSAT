@@ -797,7 +797,7 @@ export const caseStudies = [
     client: 'TransGlobal Logistics',
     industry: 'Logistics & Transportation',
     logoImage: 'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?q=80&w=2070&auto=format&fit=crop',
-    featuredImage: 'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?q=80&w=2071&auto=format&fit=crop',
+    featuredImage: '/logistics-fleet.jpg',
     summary: 'How TransGlobal Logistics optimized their 2,500-vehicle fleet across 6 continents with onSAT\'s satellite tracking and AI analytics.',
     challenge: 'TransGlobal Logistics manages a diverse fleet of 2,500 vehicles across 6 continents. They struggled with visibility gaps in remote areas, fuel wastage, maintenance delays, and security concerns that were costing them millions annually.',
     solution: 'onSAT implemented a comprehensive fleet management solution featuring satellite tracking for global coverage, AI-powered route optimization, predictive maintenance scheduling, and advanced security monitoring.',
