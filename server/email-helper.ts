@@ -1,4 +1,10 @@
 import nodemailer from 'nodemailer';
+import { 
+  createContactFormNotificationEmail, 
+  createContactFormConfirmationEmail,
+  createLeadFormNotificationEmail,
+  createLeadFormConfirmationEmail 
+} from './email-templates';
 
 interface EmailConfig {
   host: string;
@@ -64,62 +70,22 @@ export async function sendContactFormEmail(formData: {
   company?: string;
   message: string;
 }): Promise<boolean> {
-  const { name, email, company, message } = formData;
-  
   // Email to the company
   const companyEmailData: EmailData = {
     from: process.env.SMTP_FROM || process.env.SMTP_USER || 'noreply@onsat.com',
     to: process.env.CONTACT_EMAIL || 'contact@onsat.com',
-    subject: `New Contact Form Submission from ${name}`,
-    text: `
-New contact form submission:
-
-Name: ${name}
-Email: ${email}
-Company: ${company || 'Not provided'}
-
-Message:
-${message}
-
-Sent from onSAT website contact form.
-    `,
-    html: `
-      <h2>New Contact Form Submission</h2>
-      <p><strong>Name:</strong> ${name}</p>
-      <p><strong>Email:</strong> ${email}</p>
-      <p><strong>Company:</strong> ${company || 'Not provided'}</p>
-      <h3>Message:</h3>
-      <p>${message.replace(/\n/g, '<br>')}</p>
-      <hr>
-      <p><em>Sent from onSAT website contact form</em></p>
-    `
+    subject: `🚨 New Contact Inquiry from ${formData.name}`,
+    text: `New contact form submission from ${formData.name} (${formData.email})`,
+    html: createContactFormNotificationEmail(formData)
   };
 
   // Confirmation email to the user
   const userEmailData: EmailData = {
     from: process.env.SMTP_FROM || process.env.SMTP_USER || 'noreply@onsat.com',
-    to: email,
-    subject: 'Thank you for contacting onSAT',
-    text: `
-Dear ${name},
-
-Thank you for contacting onSAT. We have received your message and will get back to you as soon as possible.
-
-Your message:
-${message}
-
-Best regards,
-The onSAT Team
-    `,
-    html: `
-      <h2>Thank you for contacting onSAT</h2>
-      <p>Dear ${name},</p>
-      <p>Thank you for contacting onSAT. We have received your message and will get back to you as soon as possible.</p>
-      <h3>Your message:</h3>
-      <p>${message.replace(/\n/g, '<br>')}</p>
-      <br>
-      <p>Best regards,<br>The onSAT Team</p>
-    `
+    to: formData.email,
+    subject: 'Thank you for contacting onSAT - We will respond within 24 hours',
+    text: `Dear ${formData.name}, thank you for contacting onSAT. We will respond within 24 hours.`,
+    html: createContactFormConfirmationEmail(formData)
   };
 
   try {
@@ -130,6 +96,46 @@ The onSAT Team
     return companyEmailResult && userEmailResult;
   } catch (error) {
     console.error('Error sending contact form emails:', error);
+    return false;
+  }
+}
+
+export async function sendLeadFormEmail(formData: {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  company: string;
+  role: string;
+  fleetSize: string;
+  message?: string;
+}): Promise<boolean> {
+  // Email to the company
+  const companyEmailData: EmailData = {
+    from: process.env.SMTP_FROM || process.env.SMTP_USER || 'noreply@onsat.com',
+    to: process.env.CONTACT_EMAIL || 'contact@onsat.com',
+    subject: `🎯 High Priority Lead: ${formData.firstName} ${formData.lastName} from ${formData.company}`,
+    text: `New qualified lead from ${formData.firstName} ${formData.lastName} at ${formData.company}`,
+    html: createLeadFormNotificationEmail(formData)
+  };
+
+  // Confirmation email to the user
+  const userEmailData: EmailData = {
+    from: process.env.SMTP_FROM || process.env.SMTP_USER || 'noreply@onsat.com',
+    to: formData.email,
+    subject: 'Welcome to onSAT - Our expert will contact you within 1 hour',
+    text: `Dear ${formData.firstName}, welcome to onSAT! Our expert will contact you within 1 hour.`,
+    html: createLeadFormConfirmationEmail(formData)
+  };
+
+  try {
+    // Send both emails
+    const companyEmailResult = await sendEmail(companyEmailData);
+    const userEmailResult = await sendEmail(userEmailData);
+    
+    return companyEmailResult && userEmailResult;
+  } catch (error) {
+    console.error('Error sending lead form emails:', error);
     return false;
   }
 }

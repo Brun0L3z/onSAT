@@ -4,45 +4,56 @@ import { storage } from "./storage";
 import { z } from "zod";
 import fetch from "node-fetch";
 import { getZohoAccessToken, createZohoLead } from "./zoho-helper";
-import { sendContactFormEmail } from "./email-helper";
+import { sendContactFormEmail, sendLeadFormEmail } from "./email-helper";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   console.log("Registering API routes...");
   
-  // Test route for SMTP email
-  app.post("/api/test-email", async (req, res) => {
-    console.log("Test email endpoint hit with body:", req.body);
+  // Test route for sample emails
+  app.post("/api/test-samples", async (req, res) => {
+    console.log("Sending sample emails...");
     try {
       const { to } = req.body;
       if (!to) {
         return res.status(400).json({ success: false, message: "Email address is required" });
       }
 
-      const testEmailData = {
-        name: "SMTP Test",
+      // Sample contact form email
+      const contactSample = {
+        name: "John Smith",
         email: to,
-        company: "onSAT Test",
-        message: "This is a test email to verify SMTP configuration is working correctly."
+        company: "ABC Logistics Corp",
+        message: "We are interested in implementing a comprehensive fleet management solution for our 50+ delivery trucks. We need real-time tracking, fuel monitoring, and driver behavior analytics. Please provide more information about your services and pricing."
       };
 
-      const emailSent = await sendContactFormEmail(testEmailData);
+      // Sample lead form email
+      const leadSample = {
+        firstName: "Sarah",
+        lastName: "Johnson",
+        email: to,
+        phone: "+1 555 987 6543",
+        company: "Global Transport Solutions",
+        role: "Fleet Operations Manager",
+        fleetSize: "100-500 vehicles",
+        message: "Looking to upgrade our current fleet management system. Interested in satellite tracking capabilities for international routes and comprehensive analytics dashboard for our executive team."
+      };
+
+      const contactEmailResult = await sendContactFormEmail(contactSample);
+      const leadEmailResult = await sendLeadFormEmail(leadSample);
       
-      if (emailSent) {
-        return res.json({ 
-          success: true, 
-          message: `Test email sent successfully to ${to}` 
-        });
-      } else {
-        return res.status(500).json({ 
-          success: false, 
-          message: "Failed to send test email. Please check SMTP configuration." 
-        });
-      }
+      return res.json({ 
+        success: true, 
+        message: `Sample emails sent successfully to ${to}`,
+        results: {
+          contactForm: contactEmailResult,
+          leadForm: leadEmailResult
+        }
+      });
     } catch (error) {
-      console.error("Error sending test email:", error);
+      console.error("Error sending sample emails:", error);
       return res.status(500).json({ 
         success: false, 
-        message: "Error sending test email",
+        message: "Error sending sample emails",
         error: error instanceof Error ? error.message : "Unknown error"
       });
     }
@@ -174,6 +185,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Log the received form data
       console.log("Received lead form submission:", formData);
 
+      // Send email notification
+      let emailSent = false;
+      try {
+        emailSent = await sendLeadFormEmail(formData);
+        if (emailSent) {
+          console.log("Lead form emails sent successfully");
+        } else {
+          console.log("Failed to send lead form emails");
+        }
+      } catch (emailError) {
+        console.error("Error sending lead form emails:", emailError);
+      }
+
       // Check if we have Zoho credentials
       const zohoClientId = process.env.ZOHO_CLIENT_ID;
       const zohoClientSecret = process.env.ZOHO_CLIENT_SECRET;
@@ -218,9 +242,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Create the lead in Zoho CRM
         const zohoData = await createZohoLead(leadData);
         
+        let message = "Thank you for your interest! Our expert will contact you within 1 hour.";
+        if (emailSent) {
+          message = "Thank you! You should receive a confirmation email shortly. Our expert will contact you within 1 hour.";
+        }
+        
         return res.json({ 
           success: true, 
-          message: "Lead created successfully in Zoho CRM",
+          message,
           data: zohoData
         });
       } catch (zohoError) {
