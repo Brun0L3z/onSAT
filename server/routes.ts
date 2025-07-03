@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { z } from "zod";
 import fetch from "node-fetch";
 import { getZohoAccessToken, createZohoLead } from "./zoho-helper";
+import { sendContactFormEmail } from "./email-helper";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Test route for Zoho token
@@ -38,16 +39,65 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const validatedData = contactSchema.parse(req.body);
       
-      // In a real app, you might want to save this to a database
-      // or send an email. For now, we'll just log it.
       console.log("Contact form submission:", validatedData);
       
-      // Return a success response
+      // Send email notification
+      let emailSent = false;
+      try {
+        emailSent = await sendContactFormEmail(validatedData);
+        if (emailSent) {
+          console.log("Contact form emails sent successfully");
+        } else {
+          console.log("Failed to send contact form emails");
+        }
+      } catch (emailError) {
+        console.error("Error sending contact form emails:", emailError);
+      }
+      
+      // Try to create a lead in Zoho CRM
+      let zohoCreated = false;
+      try {
+        const accessToken = await getZohoAccessToken();
+        
+        if (accessToken && validatedData.name && validatedData.email) {
+          // Split name into first and last name
+          const nameParts = validatedData.name.trim().split(' ');
+          const firstName = nameParts[0] || '';
+          const lastName = nameParts.slice(1).join(' ') || 'Contact';
+          
+          // Prepare the lead data for Zoho CRM
+          const leadData = {
+            First_Name: firstName,
+            Last_Name: lastName,
+            Email: validatedData.email,
+            Company: validatedData.company || 'Contact Form Submission',
+            Description: validatedData.message,
+            Lead_Source: "Website Contact Form"
+          };
+
+          const zohoResponse = await createZohoLead(leadData);
+          console.log("Created lead in Zoho CRM:", zohoResponse);
+          zohoCreated = true;
+        }
+      } catch (zohoError) {
+        console.error("Failed to create Zoho lead from contact form:", zohoError);
+      }
+      
+      // Return appropriate success message
+      let message = "Your message has been received. Our team will get back to you soon.";
+      if (emailSent && zohoCreated) {
+        message = "Your message has been sent successfully. You should receive a confirmation email shortly.";
+      } else if (emailSent) {
+        message = "Your message has been sent successfully. You should receive a confirmation email shortly.";
+      }
+      
       res.status(200).json({ 
         success: true, 
-        message: "Contact form submitted successfully" 
+        message 
       });
     } catch (error) {
+      console.error("Contact form error:", error);
+      
       if (error instanceof z.ZodError) {
         return res.status(400).json({ 
           success: false, 
