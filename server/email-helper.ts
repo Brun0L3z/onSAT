@@ -5,7 +5,9 @@ import {
   createLeadFormNotificationEmail,
   createLeadFormConfirmationEmail,
   createDeveloperFormNotificationEmail,
-  createDeveloperFormConfirmationEmail 
+  createDeveloperFormConfirmationEmail,
+  createDemoRequestNotificationEmail,
+  createDemoRequestConfirmationEmail
 } from './email-templates';
 
 interface EmailConfig {
@@ -174,6 +176,59 @@ export async function sendDeveloperFormEmail(formData: {
     return companyEmailResult && userEmailResult;
   } catch (error) {
     console.error('Error sending developer form emails:', error);
+    return false;
+  }
+}
+
+export async function sendDemoRequestEmail(formData: {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  company: string;
+  jobTitle: string;
+  fleetSize: string;
+  vehicleTypes: string[];
+  industry: string;
+  currentSolution?: string;
+  country: string;
+  operatingRegions: string[];
+  primaryChallenges: string[];
+  specificRequirements?: string;
+  timeframe: string;
+  budget: string;
+  demoType: string;
+  preferredDate: string;
+  specificFeatures?: string;
+  additionalInfo?: string;
+  marketingConsent: boolean;
+}): Promise<boolean> {
+  // Email to the company
+  const companyEmailData: EmailData = {
+    from: process.env.SMTP_FROM || process.env.SMTP_USER || 'noreply@onsat.com',
+    to: process.env.CONTACT_EMAIL || 'info@myonsat.com',
+    subject: `🎯 Demo Request: ${formData.company} (${formData.fleetSize} fleet) - ${formData.industry}`,
+    text: `New demo request from ${formData.firstName} ${formData.lastName} at ${formData.company}`,
+    html: createDemoRequestNotificationEmail(formData)
+  };
+
+  // Confirmation email to the user
+  const userEmailData: EmailData = {
+    from: process.env.SMTP_FROM || process.env.SMTP_USER || 'noreply@onsat.com',
+    to: formData.email,
+    subject: 'Your onSAT Demo Request Confirmed - We\'ll Contact You Within 24 Hours',
+    text: `Dear ${formData.firstName}, thank you for requesting an onSAT demo! Our team will contact you within 24 hours to schedule your personalized demonstration.`,
+    html: createDemoRequestConfirmationEmail(formData)
+  };
+
+  try {
+    // Send both emails
+    const companyEmailResult = await sendEmail(companyEmailData);
+    const userEmailResult = await sendEmail(userEmailData);
+    
+    return companyEmailResult && userEmailResult;
+  } catch (error) {
+    console.error('Error sending demo request emails:', error);
     return false;
   }
 }

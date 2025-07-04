@@ -7,11 +7,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { DemoRequestForm } from '@/components/ui/demo-request-form';
 
 export default function CaseStudiesPage() {
   const [location, setLocation] = useLocation();
   const [selectedCaseStudy, setSelectedCaseStudy] = useState(caseStudies[0]);
   const [activeTab, setActiveTab] = useState('overview');
+  const [isDemoFormOpen, setIsDemoFormOpen] = useState(false);
 
   // Check if a specific case study is requested in the URL
   useEffect(() => {
@@ -365,7 +367,7 @@ export default function CaseStudiesPage() {
                 <p className="text-gray-600">Want to achieve similar results for your organization?</p>
               </div>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button variant="default">Request a Demo</Button>
+                <Button variant="default" onClick={() => setIsDemoFormOpen(true)}>Request a Demo</Button>
                 <Link href="/contact">
                   <Button variant="outline">Contact Sales</Button>
                 </Link>
@@ -383,7 +385,7 @@ export default function CaseStudiesPage() {
             Join the hundreds of organizations that have revolutionized their operations with onSAT's industry-leading telematics solutions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <GlassButton size="lg">Request a Demo</GlassButton>
+            <GlassButton size="lg" onClick={() => setIsDemoFormOpen(true)}>Request a Demo</GlassButton>
             <Link href="/contact">
               <Button variant="outline" className="bg-transparent border-white text-white hover:bg-white/10">
                 Contact Sales
@@ -392,6 +394,12 @@ export default function CaseStudiesPage() {
           </div>
         </div>
       </div>
+
+      {/* Demo Request Form */}
+      <DemoRequestForm 
+        open={isDemoFormOpen} 
+        onOpenChange={setIsDemoFormOpen} 
+      />
     </div>
   );
 }

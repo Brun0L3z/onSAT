@@ -680,3 +680,243 @@ export function createDeveloperFormConfirmationEmail(data: {
     </html>
   `;
 }
+
+export function createDemoRequestNotificationEmail(data: {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  company: string;
+  jobTitle: string;
+  fleetSize: string;
+  vehicleTypes: string[];
+  industry: string;
+  currentSolution?: string;
+  country: string;
+  operatingRegions: string[];
+  primaryChallenges: string[];
+  specificRequirements?: string;
+  timeframe: string;
+  budget: string;
+  demoType: string;
+  preferredDate: string;
+  specificFeatures?: string;
+  additionalInfo?: string;
+  marketingConsent: boolean;
+}): string {
+  return `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Demo Request - ${data.company}</title>
+  <style>
+    ${EMAIL_STYLES}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎯 New Demo Request - High Priority</h1>
+    </div>
+    
+    <div class="content">
+      <div class="greeting">
+        <h2>New Demo Request from ${data.company}</h2>
+        <p><strong>${data.firstName} ${data.lastName}</strong> has requested a personalized demo of onSAT's fleet management solution.</p>
+      </div>
+      
+      <div class="details-box">
+        <h3>👤 Contact Information</h3>
+        <table>
+          <tr><td><strong>Name:</strong></td><td>${data.firstName} ${data.lastName}</td></tr>
+          <tr><td><strong>Email:</strong></td><td><a href="mailto:${data.email}">${data.email}</a></td></tr>
+          <tr><td><strong>Phone:</strong></td><td>${data.phone}</td></tr>
+          <tr><td><strong>Company:</strong></td><td>${data.company}</td></tr>
+          <tr><td><strong>Job Title:</strong></td><td>${data.jobTitle}</td></tr>
+          <tr><td><strong>Country:</strong></td><td>${data.country}</td></tr>
+        </table>
+      </div>
+      
+      <div class="info-box">
+        <h3>🚛 Fleet Information</h3>
+        <table>
+          <tr><td><strong>Fleet Size:</strong></td><td>${data.fleetSize}</td></tr>
+          <tr><td><strong>Industry:</strong></td><td>${data.industry}</td></tr>
+          <tr><td><strong>Vehicle Types:</strong></td><td>${data.vehicleTypes.join(', ')}</td></tr>
+          <tr><td><strong>Operating Regions:</strong></td><td>${data.operatingRegions.join(', ')}</td></tr>
+          ${data.currentSolution ? `<tr><td><strong>Current Solution:</strong></td><td>${data.currentSolution}</td></tr>` : ''}
+        </table>
+      </div>
+      
+      <div class="urgent-box">
+        <h3>🚨 Primary Challenges</h3>
+        <ul>
+          ${data.primaryChallenges.map(challenge => `<li>${challenge}</li>`).join('')}
+        </ul>
+      </div>
+      
+      <div class="details-box">
+        <h3>📅 Demo Preferences</h3>
+        <table>
+          <tr><td><strong>Demo Type:</strong></td><td>${data.demoType}</td></tr>
+          <tr><td><strong>Preferred Timeframe:</strong></td><td>${data.preferredDate}</td></tr>
+          <tr><td><strong>Implementation Timeline:</strong></td><td>${data.timeframe}</td></tr>
+          <tr><td><strong>Budget Range:</strong></td><td>${data.budget}</td></tr>
+        </table>
+      </div>
+      
+      ${data.specificRequirements ? `
+      <div class="info-box">
+        <h3>📋 Specific Requirements</h3>
+        <p>${data.specificRequirements}</p>
+      </div>
+      ` : ''}
+      
+      ${data.specificFeatures ? `
+      <div class="info-box">
+        <h3>🎯 Features to Focus On</h3>
+        <p>${data.specificFeatures}</p>
+      </div>
+      ` : ''}
+      
+      ${data.additionalInfo ? `
+      <div class="info-box">
+        <h3>💬 Additional Information</h3>
+        <p>${data.additionalInfo}</p>
+      </div>
+      ` : ''}
+      
+      <div class="cta-section">
+        <h3>🎯 Next Steps</h3>
+        <ul>
+          <li><strong>Contact within 24 hours</strong> to schedule the demo</li>
+          <li><strong>Prepare customized demo</strong> focusing on their specific challenges and industry</li>
+          <li><strong>Review their requirements</strong> and prepare relevant case studies</li>
+          <li><strong>Marketing consent:</strong> ${data.marketingConsent ? 'Yes - can be added to marketing lists' : 'No - demo contact only'}</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>This demo request was submitted via the onSAT website and requires immediate attention.</p>
+      <p><strong>Response SLA:</strong> Contact within 24 hours | <strong>Priority:</strong> High Value Lead</p>
+    </div>
+  </div>
+</body>
+</html>
+  `;
+}
+
+export function createDemoRequestConfirmationEmail(data: {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  company: string;
+  jobTitle: string;
+  fleetSize: string;
+  vehicleTypes: string[];
+  industry: string;
+  currentSolution?: string;
+  country: string;
+  operatingRegions: string[];
+  primaryChallenges: string[];
+  specificRequirements?: string;
+  timeframe: string;
+  budget: string;
+  demoType: string;
+  preferredDate: string;
+  specificFeatures?: string;
+  additionalInfo?: string;
+  marketingConsent: boolean;
+}): string {
+  return `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your onSAT Demo Request Confirmed</title>
+  <style>
+    ${EMAIL_STYLES}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Your Demo Request is Confirmed!</h1>
+    </div>
+    
+    <div class="content">
+      <div class="greeting">
+        <h2>Hi ${data.firstName},</h2>
+        <p>Thank you for requesting a personalized demo of onSAT's fleet management solution! We're excited to show you how our technology can help ${data.company} optimize your ${data.fleetSize} fleet.</p>
+      </div>
+      
+      <div class="info-box">
+        <h3>🚀 What happens next?</h3>
+        <ul>
+          <li><strong>Within 24 hours:</strong> A member of our sales team will contact you to schedule your personalized demo</li>
+          <li><strong>Demo preparation:</strong> We'll customize the demo to focus on your specific industry (${data.industry}) and challenges</li>
+          <li><strong>Live demonstration:</strong> See onSAT in action with real-world scenarios relevant to your fleet</li>
+          <li><strong>Q&A session:</strong> Get all your questions answered by our technical experts</li>
+          <li><strong>Next steps:</strong> Discuss implementation timeline and pricing options</li>
+        </ul>
+      </div>
+      
+      <div class="details-box">
+        <h3>📋 Your demo request summary:</h3>
+        <table>
+          <tr><td><strong>Company:</strong></td><td>${data.company}</td></tr>
+          <tr><td><strong>Industry:</strong></td><td>${data.industry}</td></tr>
+          <tr><td><strong>Fleet Size:</strong></td><td>${data.fleetSize}</td></tr>
+          <tr><td><strong>Preferred Demo Type:</strong></td><td>${data.demoType}</td></tr>
+          <tr><td><strong>Preferred Timeframe:</strong></td><td>${data.preferredDate}</td></tr>
+          <tr><td><strong>Implementation Timeline:</strong></td><td>${data.timeframe}</td></tr>
+        </table>
+      </div>
+      
+      <div class="urgent-box">
+        <h3>🎯 We'll focus on solving these challenges:</h3>
+        <ul>
+          ${data.primaryChallenges.map(challenge => `<li>${challenge}</li>`).join('')}
+        </ul>
+      </div>
+      
+      <div class="cta-section">
+        <h3>🔗 Resources to explore before your demo</h3>
+        <p>While you wait for our team to contact you, here are some resources that might interest you:</p>
+        <ul>
+          <li><strong>Customer Success Stories:</strong> Read how similar companies in ${data.industry} have benefited from onSAT</li>
+          <li><strong>Product Overview:</strong> Learn about our comprehensive fleet management features</li>
+          <li><strong>Global Coverage:</strong> See how our satellite technology works in ${data.operatingRegions.join(' and ')}</li>
+          <li><strong>ROI Calculator:</strong> Estimate potential savings for your ${data.fleetSize} fleet</li>
+        </ul>
+      </div>
+      
+      ${data.specificFeatures ? `
+      <div class="info-box">
+        <h3>✨ Special focus areas for your demo:</h3>
+        <p>${data.specificFeatures}</p>
+      </div>
+      ` : ''}
+    </div>
+    
+    <div class="footer">
+      <p>Best regards,<br>
+      The onSAT Sales Team</p>
+      
+      <div class="contact-info">
+        <p><strong>Questions before your demo?</strong> Reply to this email or contact us at <a href="mailto:sales@myonsat.com">sales@myonsat.com</a></p>
+        <p>📞 +1 206 222 6808 | 🌐 <a href="https://myonsat.com">myonsat.com</a></p>
+      </div>
+      
+      <p class="disclaimer">This email was sent to ${data.email} because you requested a demo from onSAT. We're excited to show you how our solution can transform your fleet operations!</p>
+    </div>
+  </div>
+</body>
+</html>
+  `;
+}

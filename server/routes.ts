@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { z } from "zod";
 import fetch from "node-fetch";
 import { getZohoAccessToken, createZohoLead } from "./zoho-helper";
-import { sendContactFormEmail, sendLeadFormEmail, sendDeveloperFormEmail } from "./email-helper";
+import { sendContactFormEmail, sendLeadFormEmail, sendDeveloperFormEmail, sendDemoRequestEmail } from "./email-helper";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   console.log("Registering API routes...");
@@ -309,6 +309,70 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
     } catch (error) {
       console.error("Developer form error:", error);
+      
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "Invalid form data", 
+          errors: error.errors 
+        });
+      }
+      
+      res.status(500).json({ 
+        success: false, 
+        message: "An error occurred while processing your request" 
+      });
+    }
+  });
+
+  // Demo Request Submission
+  app.post("/api/demo-request", async (req, res) => {
+    try {
+      // Validate form data
+      const demoRequestSchema = z.object({
+        firstName: z.string().min(2, "First name is required"),
+        lastName: z.string().min(2, "Last name is required"),
+        email: z.string().email("Invalid email address"),
+        phone: z.string().min(10, "Phone number is required"),
+        company: z.string().min(2, "Company name is required"),
+        jobTitle: z.string().min(2, "Job title is required"),
+        fleetSize: z.string().min(1, "Fleet size is required"),
+        vehicleTypes: z.array(z.string()).min(1, "At least one vehicle type is required"),
+        industry: z.string().min(1, "Industry is required"),
+        currentSolution: z.string().optional(),
+        country: z.string().min(1, "Country is required"),
+        operatingRegions: z.array(z.string()).min(1, "At least one operating region is required"),
+        primaryChallenges: z.array(z.string()).min(1, "At least one challenge is required"),
+        specificRequirements: z.string().optional(),
+        timeframe: z.string().min(1, "Timeframe is required"),
+        budget: z.string().min(1, "Budget range is required"),
+        demoType: z.string().min(1, "Demo type is required"),
+        preferredDate: z.string().min(1, "Preferred date is required"),
+        specificFeatures: z.string().optional(),
+        additionalInfo: z.string().optional(),
+        marketingConsent: z.boolean().default(false)
+      });
+
+      const formData = demoRequestSchema.parse(req.body);
+      console.log("Demo request submission:", formData);
+
+      // Send emails
+      const emailSent = await sendDemoRequestEmail(formData);
+      console.log("Demo request emails sent successfully");
+
+      if (emailSent) {
+        res.status(200).json({ 
+          success: true, 
+          message: "Thank you for your demo request! You should receive a confirmation email shortly. Our team will contact you within 24 hours to schedule your personalized demo." 
+        });
+      } else {
+        res.status(500).json({ 
+          success: false, 
+          message: "An error occurred while sending the email. Please try again." 
+        });
+      }
+    } catch (error) {
+      console.error("Demo request error:", error);
       
       if (error instanceof z.ZodError) {
         return res.status(400).json({ 
