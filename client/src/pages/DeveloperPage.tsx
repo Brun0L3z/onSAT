@@ -26,159 +26,595 @@ export default function DeveloperPage() {
     {
       icon: <Database className="h-8 w-8 text-primary" />,
       title: "Live Vehicle Data API",
-      description: "Access real-time vehicle location, status, GPS data, and telemetry information for your entire fleet."
+      description: "Access real-time vehicle location, status, GPS data, and telemetry information with token-based authentication."
     },
     {
       icon: <Shield className="h-8 w-8 text-primary" />,
-      title: "Company-Based Access",
-      description: "Secure authentication with username/password credentials and company-specific data access control."
+      title: "Driver Behavior Analytics",
+      description: "Retrieve comprehensive driver behavior data including harsh braking, acceleration, and speeding events."
     },
     {
       icon: <Zap className="h-8 w-8 text-primary" />,
-      title: "Real-time Updates",
-      description: "Get live updates every 2 minutes with current vehicle positions, speed, ignition status, and more."
+      title: "Fuel Management Data",
+      description: "Monitor fuel consumption, efficiency metrics, and fuel tank levels across your fleet."
     },
     {
       icon: <Code className="h-8 w-8 text-primary" />,
-      title: "Multiple Languages",
-      description: "Complete code examples in Python, JavaScript, PHP, and cURL for easy integration."
+      title: "Token-Based Security",
+      description: "Secure two-step authentication with access tokens and company-specific data isolation."
     }
   ];
 
   const endpoints = [
     {
-      method: "GET",
-      endpoint: "ServerIP/webservice?token=getLiveData&user={UserName}&pass={Password}&company={CompanyName}&format=json",
-      description: "Retrieve live vehicle data for your company",
-      response: "JSON object with VehicleData array containing real-time tracking information"
+      method: "POST",
+      endpoint: "13.245.46.90/webservice?token=generateAccessToken",
+      description: "Generate authentication token for API access",
+      response: "JSON object with access_token for subsequent requests"
+    },
+    {
+      method: "POST", 
+      endpoint: "13.245.46.90/webservice?token=getTokenBaseLiveData&ProjectId=37",
+      description: "Retrieve live vehicle data using access token",
+      response: "JSON object with real-time vehicle tracking information"
+    },
+    {
+      method: "POST",
+      endpoint: "13.245.46.90/webservice?token=getDriverBehavior&ProjectId=37", 
+      description: "Get driver behavior analytics for specified date range",
+      response: "JSON object with driver behavior events and metrics"
+    },
+    {
+      method: "POST",
+      endpoint: "13.245.46.90/webservice?token=getFuelData&ProjectId=37",
+      description: "Retrieve fuel consumption and management data",
+      response: "JSON object with fuel metrics and consumption data"
     }
   ];
 
   const codeExamples = {
-    javascript: `// onSAT Live Data API - JavaScript/Node.js
-const https = require('https');
+    javascript: `// onSAT Token-Based API - JavaScript/Node.js
+const fetch = require('node-fetch');
 
-function getOnsatLiveData(serverIp, username, password, companyName) {
-  return new Promise((resolve, reject) => {
-    const apiUrl = \`http://\${serverIp}/webservice?token=getLiveData&user=\${encodeURIComponent(username)}&pass=\${encodeURIComponent(password)}&company=\${encodeURIComponent(companyName)}&format=json\`;
-    
-    https.get(apiUrl, { timeout: 10000 }, (response) => {
-      let data = '';
-      
-      response.on('data', (chunk) => {
-        data += chunk;
-      });
-      
-      response.on('end', () => {
-        try {
-          const jsonData = JSON.parse(data);
-          resolve(jsonData);
-        } catch (error) {
-          const trimmedData = data.trim();
-          if (trimmedData === "No Company Found") {
-            reject(new Error("Authentication Failed: No Company Found"));
-          } else if (trimmedData === "No User Found") {
-            reject(new Error("Authentication Failed: Invalid credentials"));
-          } else if (trimmedData === "License Expired") {
-            reject(new Error("License Expired"));
-          } else {
-            reject(new Error(\`Unexpected response: \${trimmedData}\`));
-          }
-        }
-      });
-    }).on('error', (error) => {
-      reject(error);
+class OnSATAPI {
+  constructor() {
+    this.baseUrl = 'http://13.245.46.90/webservice';
+    this.accessToken = null;
+  }
+
+  async generateAccessToken(username, password) {
+    const response = await fetch(\`\${this.baseUrl}?token=generateAccessToken\`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        username: username,
+        password: password
+      })
     });
-  });
+
+    const data = await response.json();
+    if (data.access_token) {
+      this.accessToken = data.access_token;
+      return data.access_token;
+    }
+    throw new Error('Failed to generate access token');
+  }
+
+  async getLiveVehicleData(companyName, vehicleNos, imeiNos) {
+    if (!this.accessToken) {
+      throw new Error('Access token required. Call generateAccessToken first.');
+    }
+
+    const response = await fetch(\`\${this.baseUrl}?token=getTokenBaseLiveData&ProjectId=37\`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'auth-code': this.accessToken
+      },
+      body: JSON.stringify({
+        company_names: companyName,
+        vehicle_nos: vehicleNos,
+        imei_nos: imeiNos,
+        format: 'json'
+      })
+    });
+
+    return await response.json();
+  }
+
+  async getDriverBehavior(companyName, vehicleNos, imeiNos, startDate, endDate) {
+    if (!this.accessToken) {
+      throw new Error('Access token required. Call generateAccessToken first.');
+    }
+
+    const response = await fetch(\`\${this.baseUrl}?token=getDriverBehavior&ProjectId=37\`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'auth-code': this.accessToken
+      },
+      body: JSON.stringify({
+        company_names: companyName,
+        vehicle_nos: vehicleNos,
+        imei_nos: imeiNos,
+        start_date: startDate,
+        end_date: endDate,
+        format: 'json'
+      })
+    });
+
+    return await response.json();
+  }
+
+  async getFuelData(companyName, vehicleNos, imeiNos, startDate, endDate) {
+    if (!this.accessToken) {
+      throw new Error('Access token required. Call generateAccessToken first.');
+    }
+
+    const response = await fetch(\`\${this.baseUrl}?token=getFuelData&ProjectId=37\`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'auth-code': this.accessToken
+      },
+      body: JSON.stringify({
+        company_names: companyName,
+        vehicle_nos: vehicleNos,
+        imei_nos: imeiNos,
+        start_date: startDate,
+        end_date: endDate,
+        format: 'json'
+      })
+    });
+
+    return await response.json();
+  }
 }
 
 // Usage example
-getOnsatLiveData('YOUR_SERVER_IP', 'demo@myonsat.com', 'Demo123*', 'onSATDemo')
-  .then(data => {
-    console.log('Vehicle data:', data.root.VehicleData);
-  })
-  .catch(error => {
+async function main() {
+  const api = new OnSATAPI();
+  
+  try {
+    // Step 1: Generate access token
+    await api.generateAccessToken('demo@myonsat.com', 'Demo123*');
+    
+    // Step 2: Get live vehicle data
+    const liveData = await api.getLiveVehicleData(
+      'onSATDemo',
+      'SW 557 BL,KIA SORENTO | SW 556 BL',
+      '8603050576375240,860305057616590'
+    );
+    console.log('Live Vehicle Data:', liveData);
+    
+    // Step 3: Get driver behavior (today's date)
+    const today = new Date().toISOString().split('T')[0];
+    const driverData = await api.getDriverBehavior(
+      'onSATDemo',
+      'SW 557 BL,KIA SORENTO | SW 556 BL',
+      '8603050576375240,860305057616590',
+      today,
+      today
+    );
+    console.log('Driver Behavior:', driverData);
+    
+    // Step 4: Get fuel data
+    const fuelData = await api.getFuelData(
+      'onSATDemo',
+      'SW 557 BL,KIA SORENTO | SW 556 BL',
+      '8603050576375240,860305057616590',
+      today,
+      today
+    );
+    console.log('Fuel Data:', fuelData);
+    
+  } catch (error) {
     console.error('API Error:', error.message);
-  });`,
-    python: `# onSAT Live Data API - Python
+  }
+}
+
+main();`,
+    python: `# onSAT Token-Based API - Python
 import requests
 import json
+from datetime import datetime
 
-def get_onsat_live_data(server_ip, username, password, company_name):
-    """
-    Retrieves live vehicle data from the onSAT API.
-    """
-    api_url = (
-        f"http://{server_ip}/webservice?"
-        f"token=getLiveData&"
-        f"user={username}&"
-        f"pass={password}&"
-        f"company={company_name}&"
-        f"format=json"
-    )
+class OnSATAPI:
+    def __init__(self):
+        self.base_url = 'http://13.245.46.90/webservice'
+        self.access_token = None
     
-    try:
-        response = requests.get(api_url, timeout=10)
-        response.raise_for_status()
+    def generate_access_token(self, username, password):
+        """Generate access token for API authentication"""
+        url = f"{self.base_url}?token=generateAccessToken"
         
-        content_type = response.headers.get('Content-Type', '')
-        if 'application/json' in content_type:
-            return response.json()
-        else:
-            response_text = response.text.strip()
-            if response_text == "No Company Found":
-                return {"error": "Authentication Failed: No Company Found"}
-            elif response_text == "No User Found":
-                return {"error": "Authentication Failed: Invalid credentials"}
-            elif response_text == "License Expired":
-                return {"error": "License Expired"}
+        payload = {
+            "username": username,
+            "password": password
+        }
+        
+        headers = {
+            'Content-Type': 'application/json'
+        }
+        
+        try:
+            response = requests.post(url, json=payload, headers=headers, timeout=30)
+            response.raise_for_status()
+            
+            data = response.json()
+            if 'access_token' in data:
+                self.access_token = data['access_token']
+                return data['access_token']
             else:
-                return {"error": f"Unexpected response: {response_text}"}
+                raise Exception("Failed to generate access token")
                 
-    except requests.exceptions.Timeout:
-        return {"error": "Request timed out"}
-    except requests.exceptions.ConnectionError:
-        return {"error": "Could not connect to onSAT server"}
-    except Exception as e:
-        return {"error": f"An error occurred: {e}"}
+        except requests.exceptions.RequestException as e:
+            raise Exception(f"Token generation failed: {str(e)}")
+    
+    def get_live_vehicle_data(self, company_name, vehicle_nos, imei_nos):
+        """Get live vehicle data using access token"""
+        if not self.access_token:
+            raise Exception("Access token required. Call generate_access_token first.")
+        
+        url = f"{self.base_url}?token=getTokenBaseLiveData&ProjectId=37"
+        
+        payload = {
+            "company_names": company_name,
+            "vehicle_nos": vehicle_nos,
+            "imei_nos": imei_nos,
+            "format": "json"
+        }
+        
+        headers = {
+            'Content-Type': 'application/json',
+            'auth-code': self.access_token
+        }
+        
+        try:
+            response = requests.post(url, json=payload, headers=headers, timeout=30)
+            response.raise_for_status()
+            return response.json()
+            
+        except requests.exceptions.RequestException as e:
+            raise Exception(f"Live data request failed: {str(e)}")
+    
+    def get_driver_behavior(self, company_name, vehicle_nos, imei_nos, start_date, end_date):
+        """Get driver behavior data for date range"""
+        if not self.access_token:
+            raise Exception("Access token required. Call generate_access_token first.")
+        
+        url = f"{self.base_url}?token=getDriverBehavior&ProjectId=37"
+        
+        payload = {
+            "company_names": company_name,
+            "vehicle_nos": vehicle_nos,
+            "imei_nos": imei_nos,
+            "start_date": start_date,
+            "end_date": end_date,
+            "format": "json"
+        }
+        
+        headers = {
+            'Content-Type': 'application/json',
+            'auth-code': self.access_token
+        }
+        
+        try:
+            response = requests.post(url, json=payload, headers=headers, timeout=30)
+            response.raise_for_status()
+            return response.json()
+            
+        except requests.exceptions.RequestException as e:
+            raise Exception(f"Driver behavior request failed: {str(e)}")
+    
+    def get_fuel_data(self, company_name, vehicle_nos, imei_nos, start_date, end_date):
+        """Get fuel management data for date range"""
+        if not self.access_token:
+            raise Exception("Access token required. Call generate_access_token first.")
+        
+        url = f"{self.base_url}?token=getFuelData&ProjectId=37"
+        
+        payload = {
+            "company_names": company_name,
+            "vehicle_nos": vehicle_nos,
+            "imei_nos": imei_nos,
+            "start_date": start_date,
+            "end_date": end_date,
+            "format": "json"
+        }
+        
+        headers = {
+            'Content-Type': 'application/json',
+            'auth-code': self.access_token
+        }
+        
+        try:
+            response = requests.post(url, json=payload, headers=headers, timeout=30)
+            response.raise_for_status()
+            return response.json()
+            
+        except requests.exceptions.RequestException as e:
+            raise Exception(f"Fuel data request failed: {str(e)}")
 
 # Usage example
 if __name__ == "__main__":
-    data = get_onsat_live_data("YOUR_SERVER_IP", "demo@myonsat.com", "Demo123*", "onSATDemo")
+    api = OnSATAPI()
     
-    if "error" in data:
-        print(f"API Error: {data['error']}")
-    else:
-        print("Vehicle data retrieved successfully!")
-        vehicles = data.get("root", {}).get("VehicleData", [])
-        for vehicle in vehicles:
-            print(f"Vehicle: {vehicle.get('Vehicle_No')}, Status: {vehicle.get('Status')}")`,
-    curl: `# onSAT Live Data API - cURL
-curl -X GET "http://YOUR_SERVER_IP/webservice?token=getLiveData&user=demo@myonsat.com&pass=Demo123*&company=onSATDemo&format=json" \\
-  --connect-timeout 10 \\
-  --max-time 30
+    try:
+        # Step 1: Generate access token
+        print("Generating access token...")
+        token = api.generate_access_token('demo@myonsat.com', 'Demo123*')
+        print(f"Access token generated successfully")
+        
+        # Step 2: Get live vehicle data
+        print("Fetching live vehicle data...")
+        live_data = api.get_live_vehicle_data(
+            'onSATDemo',
+            'SW 557 BL,KIA SORENTO | SW 556 BL',
+            '8603050576375240,860305057616590'
+        )
+        print("Live Vehicle Data:", json.dumps(live_data, indent=2))
+        
+        # Step 3: Get driver behavior (today's date)
+        today = datetime.now().strftime('%Y-%m-%d')
+        print(f"Fetching driver behavior data for {today}...")
+        driver_data = api.get_driver_behavior(
+            'onSATDemo',
+            'SW 557 BL,KIA SORENTO | SW 556 BL',
+            '8603050576375240,860305057616590',
+            today,
+            today
+        )
+        print("Driver Behavior Data:", json.dumps(driver_data, indent=2))
+        
+        # Step 4: Get fuel data
+        print(f"Fetching fuel data for {today}...")
+        fuel_data = api.get_fuel_data(
+            'onSATDemo',
+            'SW 557 BL,KIA SORENTO | SW 556 BL',
+            '8603050576375240,860305057616590',
+            today,
+            today
+        )
+        print("Fuel Data:", json.dumps(fuel_data, indent=2))
+        
+    except Exception as e:
+        print(f"API Error: {str(e)}")`,
+    curl: `# onSAT Token-Based API - cURL Commands
 
-# Example response (successful):
-# {
-#   "root": {
-#     "VehicleData": [
-#       {
-#         "Vehicle_Name": "Fleet001",
-#         "Company": "onSATDemo",
-#         "Latitude": "22.2991333",
-#         "Longitude": "70.8080594",
-#         "GPS": "ON",
-#         "Vehicle_No": "010203",
-#         "Status": "MOVING",
-#         "Speed": "45",
-#         "Location": "Mumbai",
-#         "IGN": "ON",
-#         "Power": "ON",
-#         "battery_percentage": 95
-#       }
-#     ]
-#   }
-# }`
+# Step 1: Generate Access Token
+curl -X POST 'http://13.245.46.90/webservice?token=generateAccessToken' \\
+  -H 'Content-Type: application/json' \\
+  -d '{"username": "demo@myonsat.com", "password": "Demo123*"}'
+
+# Save the access_token from response for next steps
+
+# Step 2: Get Live Vehicle Data
+curl -X POST 'http://13.245.46.90/webservice?token=getTokenBaseLiveData&ProjectId=37' \\
+  -H 'auth-code: YOUR_ACCESS_TOKEN_HERE' \\
+  -H 'Content-Type: application/json' \\
+  -d '{
+    "company_names": "onSATDemo",
+    "vehicle_nos": "SW 557 BL,KIA SORENTO | SW 556 BL",
+    "imei_nos": "8603050576375240,860305057616590",
+    "format": "json"
+  }'
+
+# Step 3: Get Driver Behavior Data
+curl -X POST 'http://13.245.46.90/webservice?token=getDriverBehavior&ProjectId=37' \\
+  -H 'auth-code: YOUR_ACCESS_TOKEN_HERE' \\
+  -H 'Content-Type: application/json' \\
+  -d '{
+    "company_names": "onSATDemo",
+    "vehicle_nos": "SW 557 BL,KIA SORENTO | SW 556 BL",
+    "imei_nos": "8603050576375240,860305057616590",
+    "start_date": "2025-07-03",
+    "end_date": "2025-07-03",
+    "format": "json"
+  }'
+
+# Step 4: Get Fuel Management Data
+curl -X POST 'http://13.245.46.90/webservice?token=getFuelData&ProjectId=37' \\
+  -H 'auth-code: YOUR_ACCESS_TOKEN_HERE' \\
+  -H 'Content-Type: application/json' \\
+  -d '{
+    "company_names": "onSATDemo",
+    "vehicle_nos": "SW 557 BL,KIA SORENTO | SW 556 BL",
+    "imei_nos": "8603050576375240,860305057616590",
+    "start_date": "2025-07-03",
+    "end_date": "2025-07-03",
+    "format": "json"
+  }'
+
+# Important: Replace YOUR_ACCESS_TOKEN_HERE with actual token from Step 1
+# Adjust dates as needed for historical data queries`,
+    php: `<?php
+// onSAT Token-Based API - PHP Class
+
+class OnSATAPI {
+    private $baseUrl = 'http://13.245.46.90/webservice';
+    private $accessToken = null;
+    
+    public function generateAccessToken($username, $password) {
+        $url = $this->baseUrl . '?token=generateAccessToken';
+        
+        $data = json_encode([
+            'username' => $username,
+            'password' => $password
+        ]);
+        
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_POST, 1);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            'Content-Type: application/json',
+            'Content-Length: ' . strlen($data)
+        ]);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+        
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        
+        if (curl_errno($ch)) {
+            throw new Exception('cURL Error: ' . curl_error($ch));
+        }
+        
+        curl_close($ch);
+        
+        if ($httpCode !== 200) {
+            throw new Exception("HTTP Error: Status Code $httpCode");
+        }
+        
+        $responseData = json_decode($response, true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            throw new Exception('Invalid JSON response');
+        }
+        
+        if (!isset($responseData['access_token'])) {
+            throw new Exception('Access token not found in response');
+        }
+        
+        $this->accessToken = $responseData['access_token'];
+        return $this->accessToken;
+    }
+    
+    public function getLiveVehicleData($companyName, $vehicleNos, $imeiNos) {
+        if (!$this->accessToken) {
+            throw new Exception('Access token required. Call generateAccessToken first.');
+        }
+        
+        $url = $this->baseUrl . '?token=getTokenBaseLiveData&ProjectId=37';
+        
+        $data = json_encode([
+            'company_names' => $companyName,
+            'vehicle_nos' => $vehicleNos,
+            'imei_nos' => $imeiNos,
+            'format' => 'json'
+        ]);
+        
+        return $this->makeRequest($url, $data);
+    }
+    
+    public function getDriverBehavior($companyName, $vehicleNos, $imeiNos, $startDate, $endDate) {
+        if (!$this->accessToken) {
+            throw new Exception('Access token required. Call generateAccessToken first.');
+        }
+        
+        $url = $this->baseUrl . '?token=getDriverBehavior&ProjectId=37';
+        
+        $data = json_encode([
+            'company_names' => $companyName,
+            'vehicle_nos' => $vehicleNos,
+            'imei_nos' => $imeiNos,
+            'start_date' => $startDate,
+            'end_date' => $endDate,
+            'format' => 'json'
+        ]);
+        
+        return $this->makeRequest($url, $data);
+    }
+    
+    public function getFuelData($companyName, $vehicleNos, $imeiNos, $startDate, $endDate) {
+        if (!$this->accessToken) {
+            throw new Exception('Access token required. Call generateAccessToken first.');
+        }
+        
+        $url = $this->baseUrl . '?token=getFuelData&ProjectId=37';
+        
+        $data = json_encode([
+            'company_names' => $companyName,
+            'vehicle_nos' => $vehicleNos,
+            'imei_nos' => $imeiNos,
+            'start_date' => $startDate,
+            'end_date' => $endDate,
+            'format' => 'json'
+        ]);
+        
+        return $this->makeRequest($url, $data);
+    }
+    
+    private function makeRequest($url, $data) {
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_POST, 1);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            'Content-Type: application/json',
+            'auth-code: ' . $this->accessToken,
+            'Content-Length: ' . strlen($data)
+        ]);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+        
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        
+        if (curl_errno($ch)) {
+            throw new Exception('cURL Error: ' . curl_error($ch));
+        }
+        
+        curl_close($ch);
+        
+        if ($httpCode !== 200) {
+            throw new Exception("HTTP Error: Status Code $httpCode - Response: $response");
+        }
+        
+        $responseData = json_decode($response, true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            throw new Exception('Invalid JSON response: ' . $response);
+        }
+        
+        return $responseData;
+    }
+}
+
+// Usage Example
+try {
+    $api = new OnSATAPI();
+    
+    // Step 1: Generate access token
+    echo "Generating access token...\\n";
+    $token = $api->generateAccessToken('demo@myonsat.com', 'Demo123*');
+    echo "Access token generated successfully\\n";
+    
+    // Step 2: Get live vehicle data
+    echo "Fetching live vehicle data...\\n";
+    $liveData = $api->getLiveVehicleData(
+        'onSATDemo',
+        'SW 557 BL,KIA SORENTO | SW 556 BL',
+        '8603050576375240,860305057616590'
+    );
+    echo "Live Vehicle Data: " . json_encode($liveData, JSON_PRETTY_PRINT) . "\\n";
+    
+    // Step 3: Get driver behavior (today's date)
+    $today = date('Y-m-d');
+    echo "Fetching driver behavior data for $today...\\n";
+    $driverData = $api->getDriverBehavior(
+        'onSATDemo',
+        'SW 557 BL,KIA SORENTO | SW 556 BL',
+        '8603050576375240,860305057616590',
+        $today,
+        $today
+    );
+    echo "Driver Behavior Data: " . json_encode($driverData, JSON_PRETTY_PRINT) . "\\n";
+    
+    // Step 4: Get fuel data
+    echo "Fetching fuel data for $today...\\n";
+    $fuelData = $api->getFuelData(
+        'onSATDemo',
+        'SW 557 BL,KIA SORENTO | SW 556 BL',
+        '8603050576375240,860305057616590',
+        $today,
+        $today
+    );
+    echo "Fuel Data: " . json_encode($fuelData, JSON_PRETTY_PRINT) . "\\n";
+    
+} catch (Exception $e) {
+    echo "API Error: " . $e->getMessage() . "\\n";
+}
+?>`
   };
 
   const vehicleDataFields = [
@@ -2703,9 +3139,10 @@ export default FleetAnalytics;`,
 
             <TabsContent value="examples">
               <Tabs defaultValue="javascript" className="w-full">
-                <TabsList className="grid w-full grid-cols-3 mb-6">
+                <TabsList className="grid w-full grid-cols-4 mb-6">
                   <TabsTrigger value="javascript">JavaScript</TabsTrigger>
                   <TabsTrigger value="python">Python</TabsTrigger>
+                  <TabsTrigger value="php">PHP</TabsTrigger>
                   <TabsTrigger value="curl">cURL</TabsTrigger>
                 </TabsList>
 
