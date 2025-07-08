@@ -35,13 +35,11 @@ export default function AgentPage() {
       
       if (sessionId && storedAgentNumber) {
         try {
-          const response = await apiRequest('/api/agent/verify', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ sessionId }),
-          });
+          const response = await apiRequest(
+            'POST',
+            '/api/agent/verify',
+            { sessionId }
+          );
 
           const data = await response.json();
           
@@ -76,13 +74,11 @@ export default function AgentPage() {
     
     if (sessionId) {
       try {
-        await apiRequest('/api/agent/logout', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ sessionId }),
-        });
+        await apiRequest(
+          'POST',
+          '/api/agent/logout',
+          { sessionId }
+        );
       } catch (error) {
         console.error('Logout error:', error);
       }

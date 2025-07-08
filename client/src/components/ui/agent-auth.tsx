@@ -28,13 +28,11 @@ export function AgentAuth({ onAuthenticated }: AgentAuthProps) {
     setError("");
 
     try {
-      const response = await apiRequest("/api/agent/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ agentNumber: agentNumber.trim() }),
-      });
+      const response = await apiRequest(
+        "POST",
+        "/api/agent/login",
+        { agentNumber: agentNumber.trim() }
+      );
 
       const data = await response.json();
 
