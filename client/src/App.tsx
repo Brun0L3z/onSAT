@@ -14,6 +14,7 @@ import CulturePage from "@/pages/CulturePage";
 import CaseStudiesPage from "@/pages/CaseStudiesPage";
 import TermsPage from "@/pages/TermsPage";
 import DeveloperPage from "@/pages/DeveloperPage";
+import AgentPage from "@/pages/AgentPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 import CookiesPage from "@/pages/CookiesPage";
 import SecurityPage from "@/pages/SecurityPage";
@@ -101,6 +102,7 @@ function Router() {
         <Route path="/contact" component={ContactPage} />
         <Route path="/terms" component={TermsPage} />
         <Route path="/developer" component={DeveloperPage} />
+        <Route path="/agent" component={AgentPage} />
         <Route path="/privacy" component={PrivacyPage} />
         <Route path="/cookies" component={CookiesPage} />
         <Route path="/gdpr" component={GdprPage} />

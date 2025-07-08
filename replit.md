@@ -104,6 +104,7 @@ This repository contains a full-stack web application for onSAT, a fleet managem
 - July 3, 2025. Improved navigation dropdown behavior with 150ms hover delay and better persistence when moving between menu items
 - July 3, 2025. Created comprehensive demo request form with onboarding questions, email functionality, and integrated popup dialog on case studies page
 - July 7, 2025. Redesigned Developer page with working API documentation - updated from old getLiveData to new token-based authentication system with generateAccessToken, getTokenBaseLiveData, getDriverBehavior, and getFuelData endpoints
+- July 7, 2025. Created comprehensive Agent page for people who activate installed assets - includes certification program, installation process, technical requirements, and training modules with footer navigation link
 
 ## User Preferences
 

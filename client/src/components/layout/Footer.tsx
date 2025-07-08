@@ -96,6 +96,9 @@ const Footer = () => {
               <Link href="/developer" className="text-gray-500 hover:text-white transition-colors">
                 Developer
               </Link>
+              <Link href="/agent" className="text-gray-500 hover:text-white transition-colors">
+                Agent
+              </Link>
               <Link href="/terms" className="text-gray-500 hover:text-white transition-colors">
                 Terms
               </Link>
