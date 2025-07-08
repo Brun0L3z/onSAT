@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { AgentAuth } from '@/components/ui/agent-auth';
+import { apiRequest } from '@/lib/queryClient';
 import { 
   Settings, 
   Wrench, 
@@ -15,11 +17,99 @@ import {
   Users,
   Award,
   BookOpen,
-  Phone
+  Phone,
+  LogOut
 } from 'lucide-react';
 
 export default function AgentPage() {
   const [activeTab, setActiveTab] = useState('overview');
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  const [agentNumber, setAgentNumber] = useState('');
+
+  // Check for existing authentication on component mount
+  useEffect(() => {
+    const checkExistingAuth = async () => {
+      const sessionId = localStorage.getItem('agentSessionId');
+      const storedAgentNumber = localStorage.getItem('agentNumber');
+      
+      if (sessionId && storedAgentNumber) {
+        try {
+          const response = await apiRequest('/api/agent/verify', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ sessionId }),
+          });
+
+          const data = await response.json();
+          
+          if (data.success) {
+            setIsAuthenticated(true);
+            setAgentNumber(storedAgentNumber);
+          } else {
+            // Session expired or invalid, clear localStorage
+            localStorage.removeItem('agentSessionId');
+            localStorage.removeItem('agentNumber');
+          }
+        } catch (error) {
+          console.error('Auth check error:', error);
+          localStorage.removeItem('agentSessionId');
+          localStorage.removeItem('agentNumber');
+        }
+      }
+      
+      setIsCheckingAuth(false);
+    };
+
+    checkExistingAuth();
+  }, []);
+
+  const handleAuthenticated = (sessionId: string, agentNum: string) => {
+    setIsAuthenticated(true);
+    setAgentNumber(agentNum);
+  };
+
+  const handleLogout = async () => {
+    const sessionId = localStorage.getItem('agentSessionId');
+    
+    if (sessionId) {
+      try {
+        await apiRequest('/api/agent/logout', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ sessionId }),
+        });
+      } catch (error) {
+        console.error('Logout error:', error);
+      }
+    }
+    
+    localStorage.removeItem('agentSessionId');
+    localStorage.removeItem('agentNumber');
+    setIsAuthenticated(false);
+    setAgentNumber('');
+  };
+
+  // Show loading state while checking authentication
+  if (isCheckingAuth) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Checking authentication...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show authentication form if not authenticated
+  if (!isAuthenticated) {
+    return <AgentAuth onAuthenticated={handleAuthenticated} />;
+  }
 
   const agentServices = [
     {
@@ -144,19 +234,41 @@ export default function AgentPage() {
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-blue-900 to-blue-700 text-white">
         <div className="container mx-auto px-4 py-16">
+          {/* Agent Header with Logout */}
+          <div className="flex justify-between items-center mb-8">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                <Users className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <p className="text-sm opacity-80">Logged in as Agent</p>
+                <p className="font-semibold">{agentNumber}</p>
+              </div>
+            </div>
+            <Button 
+              onClick={handleLogout}
+              variant="outline" 
+              size="sm"
+              className="border-white/30 text-white hover:bg-white/10"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              Logout
+            </Button>
+          </div>
+          
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              onSAT Agent Program
+              onSAT Agent Portal
             </h1>
             <p className="text-xl md:text-2xl mb-8 opacity-90">
               Professional installation and activation of fleet tracking assets
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" className="bg-white text-blue-900 hover:bg-gray-100">
-                Become an Agent
+                View Tools & Equipment
               </Button>
               <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-                Find an Agent
+                Training Resources
               </Button>
             </div>
           </div>

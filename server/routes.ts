@@ -389,6 +389,116 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Agent authentication routes
+  const agentLoginSchema = z.object({
+    agentNumber: z.string().min(1, "Agent number is required")
+  });
+
+  app.post("/api/agent/login", async (req, res) => {
+    try {
+      const { agentNumber } = agentLoginSchema.parse(req.body);
+      
+      // Validate the agent number
+      const agent = await storage.validateAgent(agentNumber);
+      
+      if (!agent) {
+        return res.status(401).json({
+          success: false,
+          message: "Invalid agent number or agent is not active"
+        });
+      }
+
+      // Create a session
+      const sessionId = `agent_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours from now
+      
+      const session = await storage.createAgentSession({
+        sessionId,
+        agentNumber,
+        expiresAt
+      });
+
+      return res.json({
+        success: true,
+        message: "Agent authenticated successfully",
+        sessionId: session.sessionId
+      });
+      
+    } catch (error) {
+      console.error("Agent login error:", error);
+      
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid request data",
+          errors: error.errors
+        });
+      }
+      
+      return res.status(500).json({
+        success: false,
+        message: "An error occurred during authentication"
+      });
+    }
+  });
+
+  app.post("/api/agent/verify", async (req, res) => {
+    try {
+      const { sessionId } = req.body;
+      
+      if (!sessionId) {
+        return res.status(400).json({
+          success: false,
+          message: "Session ID is required"
+        });
+      }
+
+      const session = await storage.getValidAgentSession(sessionId);
+      
+      if (!session) {
+        return res.status(401).json({
+          success: false,
+          message: "Invalid or expired session"
+        });
+      }
+
+      return res.json({
+        success: true,
+        message: "Session is valid",
+        agentNumber: session.agentNumber
+      });
+      
+    } catch (error) {
+      console.error("Agent verify error:", error);
+      return res.status(500).json({
+        success: false,
+        message: "An error occurred during verification"
+      });
+    }
+  });
+
+  app.post("/api/agent/logout", async (req, res) => {
+    try {
+      const { sessionId } = req.body;
+      
+      if (sessionId) {
+        await storage.deleteAgentSession(sessionId);
+      }
+
+      return res.json({
+        success: true,
+        message: "Logged out successfully"
+      });
+      
+    } catch (error) {
+      console.error("Agent logout error:", error);
+      return res.status(500).json({
+        success: false,
+        message: "An error occurred during logout"
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
